@@ -1,0 +1,19 @@
+<html>
+<body>
+<center>
+<table style="width: 100vw;" border="1" cellpadding="25" cellspacing="25">
+<tr>
+{% for q in qr %}
+<td align="center">
+<b>{{ q.tail }}</b><br>
+<img border="0" width="100" src="qr/{{ q.tail }}.png"></img>
+</td>
+{% if loop.index % 6 == 0 %}
+</tr><tr>
+{% endif %}
+{% endfor %}
+</tr>
+</center>
+</table>
+</body>
+</html>
