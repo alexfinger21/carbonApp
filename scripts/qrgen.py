@@ -1,3 +1,4 @@
+import datetime
 import os
 import requests
 import json
@@ -9,14 +10,15 @@ from dotenv import load_dotenv
 load_dotenv()
 
 apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
-apiKey = os.getenv("apiKey")
+apiKey = os.getenv("API_KEY")
 
 #makes a directory with the date and time under qrcodegenerator/name
 def addTimestampDir(name):
     parent = str(Path(__file__).parent.resolve()) + f"\{name}"
     if not os.path.exists(parent):
         os.mkdir(parent, 0o666)
-    timestamp = strftime("%Y%m%d-%H%M%S")
+    now = datetime.now()
+    timestamp = now.strftime("%Y%m%d-%H%M%S")
     path = os.path.join(parent, timestamp)
     os.mkdir(path, 0o666)
     return path

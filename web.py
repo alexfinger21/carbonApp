@@ -5,6 +5,8 @@ import requests
 import json
 import pathlib
 import glob
+import os
+import re
 import qrcode
 
 from operator import itemgetter
@@ -17,6 +19,12 @@ from flask import session
 
 from flask_session import Session
 from flask_cors import CORS
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+apiKey = os.getenv("API_KEY")
 
 app = flask.Flask(__name__,
     static_url_path='',
@@ -45,9 +53,21 @@ def default():
 
     return render_template('examples.html', qr=qr)
 
+@app.route('/createQR', methods=['GET', 'POST'])
+def createQR():
+    if request.method == 'POST':
+        print("npc")
+        name = request.form.get("name")
+        match_object = re.match("[a-zA-Z]+", name)
+    else:
+        # Filter the name argument to letters only using regular expressions. URL arguments
+    # can contain arbitrary text, so we restrict to safe characters only.
+        render_template("createQR.html")
+        
+
+
 @app.route('/<ident>', methods=['GET', 'POST'])
 def lookup(ident):
-    apiKey = "FKO49ifP9JWzYvAG9oqsMYTwx4yGEJYa"
     apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 
     payload = {'max_pages': 1}
@@ -81,7 +101,7 @@ def lookup(ident):
             duration=duration,
             cost=cost,
             jtxt=json.dumps(j, indent=4))
-
+        
     return render_template('notfound.html', ident=ident)
 
 if __name__ == "__main__":
