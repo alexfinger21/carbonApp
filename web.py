@@ -9,7 +9,7 @@ import os
 import re
 import qrcode
 
-from views import login_required
+from views.helpers import login_required
 
 from operator import itemgetter
 
@@ -22,7 +22,12 @@ from flask import session
 from flask_session import Session
 from flask_cors import CORS
 
+from flask_sqlalchemy import SQLAlchemy
+
 from dotenv import load_dotenv
+
+from utils.dbManager import setupDB
+
 
 load_dotenv()
 
@@ -32,6 +37,8 @@ app = flask.Flask(__name__,
     static_url_path='',
     static_folder='web/static',
     template_folder='web/templates')
+
+setupDB()
 
 def createQRCode():
     data = "NNN999"
