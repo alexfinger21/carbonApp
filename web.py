@@ -9,6 +9,8 @@ import os
 import re
 import qrcode
 
+from views import login_required
+
 from operator import itemgetter
 
 from flask import render_template
@@ -54,6 +56,7 @@ def default():
     return render_template('examples.html', qr=qr)
 
 @app.route('/createQR', methods=['GET', 'POST'])
+@login_required
 def createQR():
     if request.method == 'POST':
         print("npc")
