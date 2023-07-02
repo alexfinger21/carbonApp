@@ -26,7 +26,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 from dotenv import load_dotenv
 
-from utils.dbManager import setupDB
+from db import setupDB
 
 
 load_dotenv()
