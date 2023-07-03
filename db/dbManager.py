@@ -1,10 +1,7 @@
 from flask import Flask, current_app as app
 from flask_sqlalchemy import SQLAlchemy
 
-
-
 def setupDB():
-
     
     with app.app_context():
         db = SQLAlchemy(app)
@@ -18,6 +15,6 @@ def setupDB():
 
     def getUser():
         pass
-
+        
     
 

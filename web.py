@@ -1,4 +1,5 @@
 import time
+from datetime import timedelta
 import flask
 import datetime
 import requests
@@ -9,7 +10,7 @@ import os
 import re
 import qrcode
 
-from views.helpers import login_required
+from utils.helpers import login_required
 
 from operator import itemgetter
 
@@ -26,7 +27,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 from dotenv import load_dotenv
 
-from db import setupDB
+import db
 
 
 load_dotenv()
@@ -38,7 +39,15 @@ app = flask.Flask(__name__,
     static_folder='web/static',
     template_folder='web/templates')
 
-setupDB()
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.sqlite3"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.permanent_session_lifetime = timedelta(minutes=5)
+
+
+with app.app_context():
+    db.dbManager.setupDB()
+
+
 
 def createQRCode():
     data = "NNN999"
