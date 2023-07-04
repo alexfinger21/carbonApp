@@ -14,7 +14,7 @@ from utils.helpers import login_required
 
 from operator import itemgetter
 
-from flask import render_template
+from flask import render_template, g
 from flask import request
 from flask import Response
 from flask import redirect
@@ -43,10 +43,11 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.sqlite3"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.permanent_session_lifetime = timedelta(minutes=5)
 
-
 with app.app_context():
-    db.dbManager.setupDB()
-
+    newDb = SQLAlchemy()
+    
+    db.dbManager.initDb(newDb)
+    db.dbManager.initApp(app)
 
 
 def createQRCode():

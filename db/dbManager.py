@@ -1,20 +1,21 @@
-from flask import Flask, current_app as app
+from flask import Flask, current_app, g
 from flask_sqlalchemy import SQLAlchemy
 
-def setupDB():
-    
-    with app.app_context():
-        db = SQLAlchemy(app)
-        db.create_all()
+db = None
 
-        db.session.add(User(username="example"))
-        
-    class User(db.Model):
-        id = db.Column(db.Integer, primary_key=True)
-        username = db.Column(db.String, unique=True, nullable=False)
+def get_db():    
+    return db
 
-    def getUser():
-        pass
-        
-    
 
+def closeDb(e=None):
+    if db is not None:
+        db.dispose()
+
+
+def initDb(database):
+    db = database
+ 
+    db.create_all()
+
+def initApp(app):
+    app.teardown_appcontext(closeDb)
