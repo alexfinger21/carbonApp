@@ -1,4 +1,3 @@
-import time
 from datetime import timedelta
 import flask
 import datetime
@@ -29,7 +28,6 @@ from dotenv import load_dotenv
 
 import db
 
-
 load_dotenv()
 
 apiKey = os.getenv("API_KEY")
@@ -39,15 +37,8 @@ app = flask.Flask(__name__,
     static_folder='web/static',
     template_folder='web/templates')
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.sqlite3"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.permanent_session_lifetime = timedelta(minutes=5)
-
 with app.app_context():
-    newDb = SQLAlchemy()
-    
-    db.dbManager.initDb(newDb)
-    db.dbManager.initApp(app)
+    pass
 
 
 def createQRCode():

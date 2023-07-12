@@ -1,21 +1,40 @@
 from flask import Flask, current_app, g
-from flask_sqlalchemy import SQLAlchemy
+import sqlalchemy
+from sqlalchemy.orm import sessionmaker, scoped_session
 
-db = None
+from os import getenv
+from dotenv import load_dotenv
+from models import Base
 
-def get_db():    
-    return db
+load_dotenv()
 
+def getEngine():   
+    """ 
+    database = getenv("DB")
+    db_host = getenv("DB_HOST")
+    db_user = getenv("DB_USER")
+    db_port = getenv("DB_PORT")
+    db_password = getenv("DB_PASS")
+    """
+    
+    db_host = "127.0.0.1"
+    db_user = "alex"
+    db_password = "alexfinger21"
+    db_port = 3306
+    database = "test"
+    
+    new_engine = sqlalchemy.create_engine(url="mysql+pymysql://{0}:{1}@{2}:{3}/{4}".format(
+        db_user, db_password, db_host, db_port, database
+    ), echo=True)
+    Base.metadata.create_all(new_engine)
+    
+    return new_engine
 
-def closeDb(e=None):
-    if db is not None:
-        db.dispose()
+engine = getEngine()
+    
+def newSession():
+    session = scoped_session(sessionmaker(bind=engine, expire_on_commit=True))
+    return session
 
-
-def initDb(database):
-    db = database
- 
-    db.create_all()
-
-def initApp(app):
-    app.teardown_appcontext(closeDb)
+with newSession().begin() as session:
+    pass
