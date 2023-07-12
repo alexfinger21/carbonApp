@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker, scoped_session
 
 from os import getenv
 from dotenv import load_dotenv
-from models import Base
+from models import Base, User
 
 load_dotenv()
 
@@ -33,8 +33,13 @@ def getEngine():
 engine = getEngine()
     
 def newSession():
-    session = scoped_session(sessionmaker(bind=engine, expire_on_commit=True))
+    session = sessionmaker(bind=engine, expire_on_commit=True)
     return session
 
-with newSession().begin() as session:
-    pass
+def add_user(name, mail):
+    with newSession().begin() as session:
+        new_user = User(u_name=name, u_email=mail)
+        session.add(new_user)
+        session.commit()
+        
+add_user("goofer", "omagad@gmail.com")
