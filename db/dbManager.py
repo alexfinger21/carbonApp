@@ -8,7 +8,7 @@ from models import Base, User
 
 load_dotenv()
 
-def getEngine():   
+def getSession():   
     """ 
     database = getenv("DB")
     db_host = getenv("DB_HOST")
@@ -28,18 +28,16 @@ def getEngine():
     ), echo=True)
     Base.metadata.create_all(new_engine)
     
-    return new_engine
-
-engine = getEngine()
+    session = scoped_session(sessionmaker(bind=new_engine, expire_on_commit=True))
     
-def newSession():
-    session = sessionmaker(bind=engine, expire_on_commit=True)
     return session
+    
+db = getSession()
 
 def add_user(name=None, mail=None):
-    with newSession().begin() as session:
+    with db() as session:
         new_user = User(u_name=name, u_email=mail)
         session.add(new_user)
         session.commit()
         
-add_user(name="alex", mail="cdx9933@gmail.com")
+add_user(name="dote", mail="dtan@gmail.com")
