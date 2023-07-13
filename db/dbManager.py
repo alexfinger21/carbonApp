@@ -36,10 +36,10 @@ def newSession():
     session = sessionmaker(bind=engine, expire_on_commit=True)
     return session
 
-def add_user(name, mail):
+def add_user(name=None, mail=None):
     with newSession().begin() as session:
         new_user = User(u_name=name, u_email=mail)
         session.add(new_user)
         session.commit()
         
-add_user("goofer", "omagad@gmail.com")
+add_user(name="alex", mail="cdx9933@gmail.com")
