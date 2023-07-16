@@ -1,12 +1,13 @@
 import urllib
-from flask import session, redirect, current_app as app
+from flask import session, redirect, request
 from functools import wraps
 
 def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        name = "" #change this later
-        if (name):
+        print(request.path)
+        if (False):
             return f(*args, **kwargs)
-        else:
+        elif request.path != "/login":
             return redirect("login")
+    return decorated_function

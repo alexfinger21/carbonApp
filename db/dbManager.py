@@ -55,4 +55,22 @@ def add_user(name=None, mail=None, password=None):
         session.add(new_user)
         session.commit()
         
-add_user(name="alex", mail="cdx9933@gmail.com", password="123")
+def check_user(name, password):
+    with db() as session:
+        try:
+            userRes = session.execute(sqlalchemy.select(User).filter_by(u_name=name)).scalars()
+            res = None
+            
+            for u in userRes:
+                res = checkpw(password.encode(), u.u_password) #check if password matches with salt
+                break
+            
+            if res:
+                return True
+            else: 
+                return False
+        except Exception as e:
+            print("There was an error: " + str(e))
+            
+print(check_user("alex", "123"))
+#add_user(name="alex", mail="cdx9933@gmail.com", password="123")

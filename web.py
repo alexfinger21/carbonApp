@@ -40,6 +40,11 @@ app = flask.Flask(__name__,
 with app.app_context():
     pass
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == "POST":
+        name = re.match("[a-zA-Z]+", request.form.get("name"))
+        password = re.match("[a-zA-Z]", request.form.get("password"))
 
 def createQRCode():
     data = "NNN999"
@@ -55,6 +60,7 @@ def createQRCode():
 createQRCode()
 
 @app.route('/', methods=['GET', 'POST'])
+@login_required
 def default():
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
@@ -62,22 +68,9 @@ def default():
     qr = sorted(qr, key = itemgetter("tail"), reverse=True)
 
     return render_template('examples.html', qr=qr)
-
-@app.route('/createQR', methods=['GET', 'POST'])
-@login_required
-def createQR():
-    if request.method == 'POST':
-        print("npc")
-        name = request.form.get("name")
-        match_object = re.match("[a-zA-Z]+", name)
-    else:
-        # Filter the name argument to letters only using regular expressions. URL arguments
-    # can contain arbitrary text, so we restrict to safe characters only.
-        render_template("createQR.html")
         
-
-
 @app.route('/<ident>', methods=['GET', 'POST'])
+@login_required
 def lookup(ident):
     apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 
