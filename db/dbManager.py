@@ -1,4 +1,3 @@
-from flask import Flask, current_app, g
 import sqlalchemy
 from sqlalchemy.orm import sessionmaker, scoped_session
 from bcrypt import gensalt, hashpw, checkpw
@@ -6,7 +5,11 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime
 
-from models import Base, User
+#for testing purposes
+if __name__ == "__main__":
+    from models import Base, User
+else:
+    from .models import Base, User
 
 
 load_dotenv()
@@ -19,7 +22,6 @@ def getSession():
     db_port = getenv("DB_PORT")
     db_password = getenv("DB_PASS")
     """
-    
     db_host = "127.0.0.1"
     db_user = "alex"
     db_password = "alexfinger21"
@@ -44,7 +46,7 @@ def add_user(name=None, mail=None, password=None):
     with db() as session:
         
         if not password or type(password) != str:
-            return ValueError("password needs to be a string")
+            return Exception("password needs to be a string")
         
         passwordBytes = password.encode() #encode to UTF-8
         salt = gensalt()
@@ -55,22 +57,44 @@ def add_user(name=None, mail=None, password=None):
         session.add(new_user)
         session.commit()
         
-def check_user(name, password):
+def check_user(name, password, session):
     with db() as session:
         try:
-            userRes = session.execute(sqlalchemy.select(User).filter_by(u_name=name)).scalars()
-            res = None
+            userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
+            res = False
             
-            for u in userRes:
-                res = checkpw(password.encode(), u.u_password) #check if password matches with salt
-                break
+            if len(userRes) > 1: return "There's a bug - More than 1 result returned"
             
-            if res:
-                return True
-            else: 
-                return False
+            res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
+            
+            return res
+            
         except Exception as e:
-            print("There was an error: " + str(e))
-            
-print(check_user("alex", "123"))
+            print("There was an error on checking user step: " + str(e))
+        
+def reset_session(name, session):
+    try:
+        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
+        
+        if len(userRes) > 1: return "There's a bug - More than 1 result returned"
+        
+        timestamp = datetime.utcnow()
+        
+        userRes[0].u_timeout = timestamp
+        
+        return timestamp
+    except Exception as e:
+        print("There was error on the reset session step: " + str(e))
+        
+        
+        
+        
+def login(name, password):
+    with db() as session:
+        if check_user(name, password, session): 
+            timestamp = reset_session(name, session)
+            print("success for login! Timestamp: " + str(timestamp))
+            session.commit()
+
+login("cdx9933@gmail.com", "123")
 #add_user(name="alex", mail="cdx9933@gmail.com", password="123")
