@@ -75,19 +75,19 @@ def check_user(name, password, session):
             res = False
             
             if len(userRes) < 1:
-                return {"success": False, "message": "Username/Email Does Not Exist"}
+                return {"success": False, "usernameError": "Username/Email Does Not Exist"}
             elif len(userRes) > 1:
-                return {"success": False, "message": "An error occured on the server: more than one response for username"}
+                return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
             
             res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
 
             if(res):
-                return {"success": True, "message": "Logged in Successfully" }
+                return {"success": True}
             
-            return {"success": False, "message": "Username or Password is Incorrect" }
+            return {"success": False, "passwordError": "Username or Password is Incorrect" }
         except Exception as e:
             print("There was an error on checking user step: " + str(e))
-            return {"success": False, "message": "An Error Occured on the Server" }
+            return {"success": False, "passwordError": "An Error Occured on the Server" }
         
 def reset_session(name, session):
     try:
