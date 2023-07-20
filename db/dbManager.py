@@ -23,8 +23,8 @@ def getSession():
     db_password = getenv("DB_PASS")
     """
     db_host = "127.0.0.1"
-    db_user = "alex"
-    db_password = "alexfinger21"
+    db_user = "dotan"
+    db_password = "1979"
     db_port = 3306
     database = "test"
     

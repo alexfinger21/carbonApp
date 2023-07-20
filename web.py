@@ -60,7 +60,7 @@ def createQRCode():
 createQRCode()
 
 @app.route('/', methods=['GET', 'POST'])
-@login_required
+#@login_required
 def default():
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
@@ -68,9 +68,15 @@ def default():
     qr = sorted(qr, key = itemgetter("tail"), reverse=True)
 
     return render_template('examples.html', qr=qr)
+
+@app.route("/api/test", methods=["POST"])
+def remoteLogin():
+    inputJson = request.get_json(force=True)
+    print("\n API CALL RECEIVED \n")
+    return "Received login request"
         
-@app.route('/<ident>', methods=['GET', 'POST'])
-@login_required
+@app.route('/find/<ident>', methods=['GET', 'POST'])
+#@login_required
 def lookup(ident):
     apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 
