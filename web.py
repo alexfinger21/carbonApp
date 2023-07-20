@@ -77,6 +77,7 @@ def remoteLogin():
     username = data["username"]
     password = data["password"]
     db.dbManager.login(name=username, password=password)
+    
     return "Received login request"
         
 @app.route('/find/<ident>', methods=['GET', 'POST'])

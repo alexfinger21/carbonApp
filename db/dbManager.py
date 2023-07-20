@@ -15,18 +15,19 @@ else:
 load_dotenv()
 
 def getSession():   
-    """ 
+    
     database = getenv("DB")
     db_host = getenv("DB_HOST")
     db_user = getenv("DB_USER")
     db_port = getenv("DB_PORT")
     db_password = getenv("DB_PASS")
-    """
+    """"
     db_host = "127.0.0.1"
     db_user = "dotan"
     db_password = "1979"
     db_port = 3306
     database = "test"
+    """
     
     #Connect to DB
     
@@ -97,4 +98,4 @@ def login(name, password):
             session.commit()
 
 #login("cdx9933@gmail.com", "123")
-add_user(name="dotan", mail="thedarthdot@gmail.com", password="321")
+#dd_user(name="dotan", mail="thedarthdot@gmail.com", password="321")
