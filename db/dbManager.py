@@ -96,5 +96,5 @@ def login(name, password):
             print("success for login! Timestamp: " + str(timestamp))
             session.commit()
 
-login("cdx9933@gmail.com", "123")
-#add_user(name="alex", mail="cdx9933@gmail.com", password="123")
+#login("cdx9933@gmail.com", "123")
+add_user(name="dotan", mail="thedarthdot@gmail.com", password="321")

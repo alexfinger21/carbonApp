@@ -26,6 +26,8 @@ from flask_sqlalchemy import SQLAlchemy
 
 from dotenv import load_dotenv
 
+import json
+
 import db
 
 load_dotenv()
@@ -69,10 +71,12 @@ def default():
 
     return render_template('examples.html', qr=qr)
 
-@app.route("/api/test", methods=["POST"])
+@app.route("/api/remote_login", methods=["POST"])
 def remoteLogin():
-    inputJson = request.get_json(force=True)
-    print("\n API CALL RECEIVED \n")
+    data = request.get_json(force=True)
+    username = data["username"]
+    password = data["password"]
+    db.dbManager.login(name=username, password=password)
     return "Received login request"
         
 @app.route('/find/<ident>', methods=['GET', 'POST'])
