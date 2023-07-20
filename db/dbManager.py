@@ -45,18 +45,28 @@ db = getSession()
 
 def add_user(name=None, mail=None, password=None):
     with db() as session:
-        
-        if not password or type(password) != str:
-            return Exception("password needs to be a string")
-        
-        passwordBytes = password.encode() #encode to UTF-8
-        salt = gensalt()
-        
-        hash = hashpw(passwordBytes, salt) #create hash with salt
-        
-        new_user = User(u_name=name, u_email=mail, u_password = hash)
-        session.add(new_user)
-        session.commit()
+        try:
+            if not password or type(password) != str:
+                return Exception("password needs to be a string")
+            
+            passwordBytes = password.encode() #encode to UTF-8
+            salt = gensalt()
+            
+            hash = hashpw(passwordBytes, salt) #create hash with salt
+            
+            userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == mail))).scalars())
+            
+            if len(userRes) >= 1:
+                return {"success": False, "message": "Username/Email Already Exists"}
+            
+            new_user = User(u_name=name, u_email=mail, u_password = hash)
+            session.add(new_user)
+            session.commit()
+            
+            return {"success": True, "message": "Account successfuly created!"}
+        except Exception as e:
+            print("There was an error with creating the user: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server"} 
         
 def check_user(name, password, session):
     with db() as session:
@@ -64,14 +74,20 @@ def check_user(name, password, session):
             userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
             res = False
             
-            if len(userRes) > 1: return "There's a bug - More than 1 result returned"
+            if len(userRes) < 1:
+                return {"success": False, "message": "Username/Email Does Not Exist"}
+            elif len(userRes) > 1:
+                return {"success": False, "message": "An error occured on the server: more than one response for username"}
             
             res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
+
+            if(res):
+                return {"success": True, "message": "Logged in Successfully" }
             
-            return res
-            
+            return {"success": False, "message": "Username or Password is Incorrect" }
         except Exception as e:
             print("There was an error on checking user step: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server" }
         
 def reset_session(name, session):
     try:
@@ -92,10 +108,13 @@ def reset_session(name, session):
         
 def login(name, password):
     with db() as session:
-        if check_user(name, password, session): 
+        loginResult = check_user(name, password, session)
+        print(loginResult)
+        if (loginResult["success"] == True):
             timestamp = reset_session(name, session)
             print("success for login! Timestamp: " + str(timestamp))
             session.commit()
+        return loginResult
 
-#login("cdx9933@gmail.com", "123")
-#dd_user(name="dotan", mail="thedarthdot@gmail.com", password="321")
+#print(login("cdx9933@gmail.com", "123"))
+#print(add_user(name="dotan", mail="thedarthdot@gmail.com", password="321"))

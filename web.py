@@ -76,9 +76,9 @@ def remoteLogin():
     data = request.get_json(force=True)
     username = data["username"]
     password = data["password"]
-    db.dbManager.login(name=username, password=password)
+    response = db.dbManager.login(name=username, password=password)
     
-    return "Received login request"
+    return json.dumps(response)
         
 @app.route('/find/<ident>', methods=['GET', 'POST'])
 #@login_required
