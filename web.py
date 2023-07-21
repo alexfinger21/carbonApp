@@ -42,12 +42,6 @@ app = flask.Flask(__name__,
 with app.app_context():
     pass
 
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == "POST":
-        name = re.match("[a-zA-Z]+", request.form.get("name"))
-        password = re.match("[a-zA-Z]", request.form.get("password"))
-
 def createQRCode():
     data = "NNN999"
     qr = qrcode.QRCode(border = 1, version = 1, box_size=10)
@@ -74,8 +68,8 @@ def default():
 @app.route("/api/remote_login", methods=["POST"])
 def remoteLogin():
     data = request.get_json(force=True)
-    username = data["username"]
-    password = data["password"]
+    username = re.match("[a-zA-Z0-9@.]+", data["username"])
+    password = re.match("[a-zA-Z0-9!@#$%]+", data["password"])
     response = db.dbManager.login(name=username, password=password)
     
     return json.dumps(response)
