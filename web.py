@@ -9,7 +9,7 @@ import os
 import re
 import qrcode
 
-from utils.helpers import login_required
+from utils.helpers import api_login_required
 
 from operator import itemgetter
 
@@ -18,6 +18,7 @@ from flask import request
 from flask import Response
 from flask import redirect
 from flask import session
+from flask import request
 
 from flask_session import Session
 from flask_cors import CORS
@@ -32,7 +33,9 @@ import db
 
 load_dotenv()
 
+apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 apiKey = os.getenv("API_KEY")
+
 
 app = flask.Flask(__name__,
     static_url_path='',
@@ -68,17 +71,26 @@ def default():
 @app.route("/api/remote_login", methods=["POST"])
 def remoteLogin():
     data = request.get_json(force=True)
-    username = re.match("[a-zA-Z0-9@.]+", data["username"])
-    password = re.match("[a-zA-Z0-9!@#$%]+", data["password"])
+    username = re.match("[a-zA-Z0-9@.]+", data["username"]).group()
+    password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
     response = db.dbManager.login(name=username, password=password)
     
     return json.dumps(response)
-        
-@app.route('/find/<ident>', methods=['GET', 'POST'])
-#@login_required
-def lookup(ident):
-    apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 
+@app.route("/api/validate", methods=["POST"])
+#@api_login_required
+def validate():
+    return True
+   
+@app.route('/api/find/<ident>', methods=["POST"])
+@api_login_required
+def lookup():
+    ident = request.args.ident # not safe? fix later
+    if(ident == None):
+        return {
+            "success": False,
+            "message": "Tail/flight number is formatted incorrectly",
+        }
     payload = {'max_pages': 1}
     auth_header = {'x-apikey':apiKey}
 
@@ -86,15 +98,22 @@ def lookup(ident):
 
     if response.status_code == 200:
         j = response.json()
-        print(j)
+
         jtxt=json.dumps(j, indent=4)
+
         print("***************************************************")
         print("***************************************************")
         print("***************************************************")
         print(jtxt)
+
         flightcount = len(j["flights"])
+
         if (flightcount < 1):
-            return render_template('notfound.html', ident=ident, jtxt=jtxt)
+            return {
+                "success": False,
+                "message": "Not found",
+            }
+        
         tripdate = j["flights"][0]["scheduled_off"][:10]
         origin = j["flights"][0]["origin"]
         destination = j["flights"][0]["destination"]
@@ -102,14 +121,32 @@ def lookup(ident):
         otxt = origin["code"] + "/" + origin["city"]
         dtxt = destination["code"] + "/" + destination["city"]
         duration = str(datetime.timedelta(seconds=int(filed_ete)))
+
         cost = '$' + '{:.2f}'.format(int(0.1 * int(filed_ete)) / 4)
-        return render_template('found.html',
-            tripdate=tripdate,
-            otxt=otxt,
-            dtxt=dtxt,
-            duration=duration,
-            cost=cost,
-            jtxt=json.dumps(j, indent=4))
+
+
+
+        def handleData(filed_ete):
+            return {
+                tripdate: j["flights"][0]["scheduled_off"][:10],
+                origin: j["flights"][0]["origin"],
+                destination: j["flights"][0]["destination"],
+                duration: str(datetime.timedelta(seconds=int(filed_ete))),
+                cost: '$' + '{:.2f}'.format(int(0.1 * int(filed_ete)) / 4),
+            }
+
+        data = [handleData(flight["file_ete"]) for flight in j["flights"]]
+
+
+        return {
+            "success": True,
+            "flights":  data
+        }
+    else:
+        return {
+            "success": False,
+            "message": "There was a problem on the server"
+        }
         
     return render_template('notfound.html', ident=ident)
 
