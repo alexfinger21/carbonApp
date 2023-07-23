@@ -1,6 +1,9 @@
 import urllib
 from flask import session, redirect, request
 from functools import wraps
+import json
+
+from db import dbManager
 
 def login_required(f):
     @wraps(f)
@@ -10,4 +13,14 @@ def login_required(f):
             return f(*args, **kwargs)
         elif request.path != "/login":
             return redirect("login")
+    return decorated_function
+
+def api_login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        checked_session = dbManager.check_session()
+        if (checked_session["success"] == True):
+            return f(*args, **kwargs)
+        else:
+            return json.dumps(checked_session)
     return decorated_function

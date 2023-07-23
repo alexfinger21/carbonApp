@@ -3,7 +3,9 @@ from sqlalchemy.orm import sessionmaker, scoped_session
 from bcrypt import gensalt, hashpw, checkpw
 from os import getenv
 from dotenv import load_dotenv
-from datetime import datetime
+from datetime import datetime, timedelta
+
+from uuid import uuid4
 
 #for testing purposes
 if __name__ == "__main__":
@@ -11,8 +13,9 @@ if __name__ == "__main__":
 else:
     from .models import Base, User
 
-
 load_dotenv()
+
+EXPIRATION_DATE_DAYS = 7
 
 def getSession():   
     
@@ -67,7 +70,23 @@ def add_user(name=None, mail=None, password=None):
         except Exception as e:
             print("There was an error with creating the user: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"} 
-        
+
+def check_session(name, session):
+    with db() as session:
+        try:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars()) #check if user matches email or username
+            
+            timeoutTime = datetime.strptime(userRes[0].u_timeout, "%Y-%m-%d %H:%M:%S.%f") + timedelta(days = EXPIRATION_DATE_DAYS)
+            
+            if (userRes[0].u_session == session and len(session) > 0 and timeoutTime >= datetime.utcnow()):
+                return {"success": True, "message": "Session authenticated!"}
+            else:
+                return {"success": False, "message": "Session is incorrect or expired!"}
+        except Exception as e:
+            print("There was an error with checking the session: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server"} 
+                
+ 
 def check_user(name, password, session):
     with db() as session:
         try:
@@ -82,7 +101,7 @@ def check_user(name, password, session):
             res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
 
             if(res):
-                return {"success": True}
+                return {"success": True, "username": userRes[0].u_name}
             
             return {"success": False, "passwordError": "Username or Password is Incorrect" }
         except Exception as e:
@@ -99,21 +118,24 @@ def reset_session(name, session):
         
         userRes[0].u_timeout = timestamp
         
-        return timestamp
+        session = str(uuid4())
+        
+        userRes[0].u_session = session
+        
+        return session
     except Exception as e:
         print("There was error on the reset session step: " + str(e))
         
-        
-        
-        
 def login(name, password):
     with db() as session:
+        print(name, password)
         loginResult = check_user(name, password, session)
         print(loginResult)
         if (loginResult["success"] == True):
-            timestamp = reset_session(name, session)
-            print("success for login! Timestamp: " + str(timestamp))
+            sessionRes = reset_session(name, session)
+            print("success for login! Session: " + sessionRes)
             session.commit()
+            loginResult["session"] = sessionRes
         return loginResult
 
 #print(login("cdx9933@gmail.com", "123"))

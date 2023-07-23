@@ -13,6 +13,7 @@ class User(Base):
     u_timeout = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_updated_at = Column(DateTime(timezone=True), default=datetime.utcnow)
+    u_session = Column(String(100))
     
     def __repr__(self):
-        return "<User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated-at='%s')>" % (self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at)
+        return "<User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s')>" % (self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at, self.u_session)
