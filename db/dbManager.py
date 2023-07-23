@@ -71,17 +71,21 @@ def add_user(name=None, mail=None, password=None):
             print("There was an error with creating the user: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"} 
 
-def check_session(name, session):
+def check_session(name, user_session):
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars()) #check if user matches email or username
             
-            timeoutTime = datetime.strptime(userRes[0].u_timeout, "%Y-%m-%d %H:%M:%S.%f") + timedelta(days = EXPIRATION_DATE_DAYS)
+            timeoutTime = userRes[0].u_timeout + timedelta(days = EXPIRATION_DATE_DAYS)
             
-            if (userRes[0].u_session == session and len(session) > 0 and timeoutTime >= datetime.utcnow()):
+            print(userRes[0].u_session == user_session)
+            print(len(user_session) > 0)
+            print(timeoutTime >= datetime.utcnow())
+            
+            if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow()):
                 return {"success": True, "message": "Session authenticated!"}
             else:
-                return {"success": False, "message": "Session is incorrect or expired!"}
+                return {"success": False, "session": False, "message": "Session is incorrect or expired!"}
         except Exception as e:
             print("There was an error with checking the session: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"} 

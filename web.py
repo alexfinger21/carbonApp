@@ -78,9 +78,11 @@ def remoteLogin():
     return json.dumps(response)
 
 @app.route("/api/validate", methods=["POST"])
-#@api_login_required
+@api_login_required
 def validate():
-    return True
+    return json.dumps({
+            "success": True,
+        })
    
 @app.route('/api/find/<ident>', methods=["POST"])
 @api_login_required

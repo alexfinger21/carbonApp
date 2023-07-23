@@ -3,6 +3,8 @@ from flask import session, redirect, request
 from functools import wraps
 import json
 
+from operator import itemgetter
+
 from db import dbManager
 
 def login_required(f):
@@ -18,7 +20,8 @@ def login_required(f):
 def api_login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        checked_session = dbManager.check_session()
+        data = request.get_json(force=True)
+        checked_session = dbManager.check_session(data.get("username"), data.get("session"))
         if (checked_session["success"] == True):
             return f(*args, **kwargs)
         else:
