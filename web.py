@@ -84,10 +84,10 @@ def validate():
             "success": True,
         })
    
-@app.route('/api/find/<ident>', methods=["POST"])
+@app.route('/api/find', methods=["POST"])
 @api_login_required
 def lookup():
-    ident = request.args.ident # not safe? fix later
+    ident = request.get_json(force=True)["ident"] # not safe? fix later
     if(ident == None):
         return {
             "success": False,
@@ -130,14 +130,16 @@ def lookup():
 
         def handleData(filed_ete):
             return {
-                tripdate: j["flights"][0]["scheduled_off"][:10],
-                origin: j["flights"][0]["origin"],
-                destination: j["flights"][0]["destination"],
-                duration: str(datetime.timedelta(seconds=int(filed_ete))),
-                cost: '$' + '{:.2f}'.format(int(0.1 * int(filed_ete)) / 4),
+                "tripdate": j["flights"][0]["scheduled_off"][:10],
+                "origin": j["flights"][0]["origin"],
+                "destination": j["flights"][0]["destination"],
+                "duration": str(datetime.timedelta(seconds=int(filed_ete))),
+                "cost": '$' + '{:.2f}'.format(int(0.1 * int(filed_ete)) / 4),
             }
 
-        data = [handleData(flight["file_ete"]) for flight in j["flights"]]
+        print(handleData(j["flights"][0]["filed_ete"]))
+
+        data = [handleData(flight["filed_ete"]) for flight in j["flights"]]
 
 
         return {
