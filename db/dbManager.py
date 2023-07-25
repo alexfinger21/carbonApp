@@ -141,6 +141,23 @@ def login(name, password):
             session.commit()
             loginResult["session"] = sessionRes
         return loginResult
+    
+def logout(name, session_val):
+    with db() as session:
+        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) & (User.u_session == session_val))).scalars())
+        if len(userRes) == 1:
+            userRes[0].u_timeout = None
+            userRes[0].u_session = None
+            session.commit()
+            return {
+               "success": True,
+                "message": "Logged out successfully!"
+            }
+        return {
+            "success": False,
+            "message": "Couldn't find user!"
+        }
 
 #print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="dotan", mail="thedarthdot@gmail.com", password="321"))
+print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
