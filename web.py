@@ -123,6 +123,7 @@ def lookup():
                 "tripdate": str(flight["scheduled_off"]),
                 "origin": flight["origin"]["name"],
                 "destination": flight["destination"]["name"],
+                "distance": flight["route_distance"],
                 "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                 "cost": '$' + '{:.2f}'.format(int(0.1 * int(flight["filed_ete"])) / 4),
             }
