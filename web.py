@@ -87,7 +87,7 @@ def validate():
 @app.route('/api/find', methods=["POST"])
 @api_login_required
 def lookup():
-    ident = request.get_json(force=True)["ident"] # not safe? fix later
+    ident = re.match("[a-zA-Z0-9]+", request.get_json(force=True)["ident"]).group().capitalize()
     if(ident == None):
         return {
             "success": False,
@@ -101,12 +101,12 @@ def lookup():
     if response.status_code == 200:
         j = response.json()
 
-        jtxt=json.dumps(j, indent=4)
+        """jtxt=json.dumps(j, indent=4)
 
         print("***************************************************")
         print("***************************************************")
         print("***************************************************")
-        print(jtxt)
+        print(jtxt)"""
 
         flightcount = len(j["flights"])
 
@@ -116,31 +116,30 @@ def lookup():
                 "message": "Not found",
             }
         
-        tripdate = j["flights"][0]["scheduled_off"][:10]
-        origin = j["flights"][0]["origin"]
-        destination = j["flights"][0]["destination"]
-        filed_ete = j["flights"][0]["filed_ete"]
-        otxt = origin["code"] + "/" + origin["city"]
-        dtxt = destination["code"] + "/" + destination["city"]
-        duration = str(datetime.timedelta(seconds=int(filed_ete)))
-
-        cost = '$' + '{:.2f}'.format(int(0.1 * int(filed_ete)) / 4)
-
-
-
-        def handleData(filed_ete):
-            return {
-                "tripdate": j["flights"][0]["scheduled_off"][:10],
-                "origin": j["flights"][0]["origin"],
-                "destination": j["flights"][0]["destination"],
-                "duration": str(datetime.timedelta(seconds=int(filed_ete))),
-                "cost": '$' + '{:.2f}'.format(int(0.1 * int(filed_ete)) / 4),
+        data = []
+        for flight in j["flights"]:
+            d = {
+                "registration": flight["registration"],
+                "tripdate": str(flight["scheduled_off"]),
+                "origin": flight["origin"]["name"],
+                "destination": flight["destination"]["name"],
+                "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
+                "cost": '$' + '{:.2f}'.format(int(0.1 * int(flight["filed_ete"])) / 4),
             }
+            print(flight["ident_icao"], flight["ident_iata"], ident)
+            if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
+                return {"success": True,  "flights": [d]}
+            
+            data.append(d)
+            
 
-        print(handleData(j["flights"][0]["filed_ete"]))
+        #debugging
+        def printDict(d):
+            print("\n".join(f"{k}: {v}" for k, v in d.items()))
 
-        data = [handleData(flight["filed_ete"]) for flight in j["flights"]]
-
+        for d in data:
+            printDict(d)
+            print("\n")
 
         return {
             "success": True,
