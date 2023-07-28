@@ -127,8 +127,8 @@ def lookup():
                 "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                 "cost": '$' + '{:.2f}'.format(int(0.1 * int(flight["filed_ete"])) / 4),
             }
-            print(flight["ident_icao"], flight["ident_iata"], ident)
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
+                print(d)
                 return {"success": True,  "flights": [d]}
             
             data.append(d)
