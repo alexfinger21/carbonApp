@@ -159,5 +159,5 @@ def logout(name, session_val):
         }
 
 #print(login("cdx9933@gmail.com", "123"))
-print(add_user(name="dotan", mail="dotan@gmail.com", password="123"))
+#print(add_user(name="alex", mail="cdx9933@gmail.com", password="123"))
 #print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
