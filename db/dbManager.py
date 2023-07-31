@@ -17,7 +17,7 @@ load_dotenv()
 
 EXPIRATION_DATE_DAYS = 7
 
-BANNED_NAMES = ["guest"]
+BANNED_NAMES = ["guest", "greensky"]
 
 def getSession():   
     
@@ -74,6 +74,8 @@ def add_user(name=None, mail=None, password=None):
             return {"success": False, "message": "An Error Occured on the Server"} 
 
 def check_session(name, user_session):
+    if name == "guest" and user_session == "guest":
+        return {"success": True, "username": name}
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars()) #check if user matches email or username
@@ -93,9 +95,7 @@ def check_session(name, user_session):
             return {"success": False, "message": "An Error Occured on the Server"} 
                 
  
-def check_user(name, password, session):
-    if name == "guest" and session == "guest":
-        return {"success": True, "username": name}
+def check_user(name, password, user_session):
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
@@ -163,5 +163,5 @@ def logout(name, session_val):
         }
 
 #print(login("cdx9933@gmail.com", "123"))
-#print(add_user(name="alex", mail="cdx9933@gmail.com", password="123"))
+#print(add_user(name="test", mail="test@gmail.com", password="123"))
 #print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
