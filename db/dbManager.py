@@ -17,6 +17,8 @@ load_dotenv()
 
 EXPIRATION_DATE_DAYS = 7
 
+BANNED_NAMES = ["guest"]
+
 def getSession():   
     
     database = getenv("DB")
@@ -59,7 +61,7 @@ def add_user(name=None, mail=None, password=None):
             
             userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == mail))).scalars())
             
-            if len(userRes) >= 1:
+            if len(userRes) >= 1 or name in BANNED_NAMES:
                 return {"success": False, "message": "Username/Email Already Exists"}
             
             new_user = User(u_name=name, u_email=mail, u_password = hash)
@@ -92,6 +94,8 @@ def check_session(name, user_session):
                 
  
 def check_user(name, password, session):
+    if name == "guest" and session == "guest":
+        return {"success": True, "username": name}
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
