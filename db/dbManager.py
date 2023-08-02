@@ -17,7 +17,9 @@ load_dotenv()
 
 EXPIRATION_DATE_DAYS = 7
 
-BANNED_NAMES = ["guest", "greensky"]
+BANNED_NAMES = ["","guest", "greensky"]
+BANNED_EMAILS = [""]
+
 
 def getSession():   
     
@@ -60,9 +62,12 @@ def add_user(name=None, mail=None, password=None):
             hash = hashpw(passwordBytes, salt) #create hash with salt
             
             userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == mail))).scalars())
-            
+            emailRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == mail))).scalars())
+
             if len(userRes) >= 1 or name in BANNED_NAMES:
-                return {"success": False, "message": "Username/Email Already Exists"}
+                return {"success": False, "username": "Username Already Exists"}
+            if len(emailRes) >= 1 or name in BANNED_EMAILS:
+                return {"success": False, "email": "Email Already Exists"}
             
             new_user = User(u_name=name, u_email=mail, u_password = hash)
             session.add(new_user)
@@ -71,7 +76,7 @@ def add_user(name=None, mail=None, password=None):
             return {"success": True, "message": "Account successfuly created!"}
         except Exception as e:
             print("There was an error with creating the user: " + str(e))
-            return {"success": False, "message": "An Error Occured on the Server"} 
+            return {"success": False, "password": "An Error Occured on the Server"} 
 
 def check_session(name, user_session):
     if name == "guest" and user_session == "guest":

@@ -71,9 +71,33 @@ def default():
 @app.route("/api/remote_login", methods=["POST"])
 def remoteLogin():
     data = request.get_json(force=True)
+    if data == None:
+        return {"success": False, "username": "Issue sending data"}
+    if data["username"] == None or data["username"] == "":
+        return {"success": False, "username": "Username cannot be empty"}
+    if data["password"] == None or data["password"] == "":
+        return {"success": False, "password": "Password cannot be empty"}
     username = re.match("[a-zA-Z0-9@.]+", data["username"]).group()
     password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
     response = db.dbManager.login(name=username, password=password)
+    
+    return json.dumps(response)
+
+@app.route("/api/new_account", methods=["POST"])
+def newAccount():
+    data = request.get_json(force=True)
+    if data == None:
+        return {"success": False, "username": "Issue sending data"}
+    if data["username"] == None or data["username"] == "":
+        return {"success": False, "username": "Username cannot be empty"}
+    if data["email"] == None or data["email"] == "":
+        return {"success": False, "email": "Email cannot be empty"}
+    if data["password"] == None or data["password"] == "":
+        return {"success": False, "password": "Password cannot be empty"}
+    username = re.match("[a-zA-Z0-9.]+", data["username"]).group()
+    email = re.match("[a-zA-Z0-9@.]+", data["email"]).group()
+    password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
+    response = db.dbManager.add_user(name=username, mail=email, password=password)
     
     return json.dumps(response)
 
