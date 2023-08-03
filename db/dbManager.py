@@ -61,22 +61,25 @@ def add_user(name=None, mail=None, password=None):
             
             hash = hashpw(passwordBytes, salt) #create hash with salt
             
-            userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == mail))).scalars())
-            emailRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == mail))).scalars())
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
+            emailRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == mail)).scalars())
 
             if len(userRes) >= 1 or name in BANNED_NAMES:
-                return {"success": False, "username": "Username Already Exists"}
+                return {"success": False, "usernameError": "Username Already Exists"}
             if len(emailRes) >= 1 or name in BANNED_EMAILS:
-                return {"success": False, "email": "Email Already Exists"}
+                return {"success": False, "emailError": "Email Already Exists"}
             
             new_user = User(u_name=name, u_email=mail, u_password = hash)
-            session.add(new_user)
-            session.commit()
+            session.add(new_user)            
+            sessionRes = reset_session(name, session)
             
-            return {"success": True, "message": "Account successfuly created!"}
+            session.commit()
+
+            
+            return {"success": True, "username": name, "session": sessionRes}
         except Exception as e:
             print("There was an error with creating the user: " + str(e))
-            return {"success": False, "password": "An Error Occured on the Server"} 
+            return {"success": False, "passwordError": "An Error Occured on the Server"} 
 
 def check_session(name, user_session):
     if name == "guest" and user_session == "guest":

@@ -87,13 +87,13 @@ def remoteLogin():
 def newAccount():
     data = request.get_json(force=True)
     if data == None:
-        return {"success": False, "username": "Issue sending data"}
+        return {"success": False, "usernameError": "Issue sending data"}
     if data["username"] == None or data["username"] == "":
-        return {"success": False, "username": "Username cannot be empty"}
+        return {"success": False, "usernameError": "Username cannot be empty"}
     if data["email"] == None or data["email"] == "":
-        return {"success": False, "email": "Email cannot be empty"}
+        return {"success": False, "emailError": "Email cannot be empty"}
     if data["password"] == None or data["password"] == "":
-        return {"success": False, "password": "Password cannot be empty"}
+        return {"success": False, "passwordError": "Password cannot be empty"}
     username = re.match("[a-zA-Z0-9.]+", data["username"]).group()
     email = re.match("[a-zA-Z0-9@.]+", data["email"]).group()
     password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
@@ -142,15 +142,23 @@ def lookup():
         
         data = []
         for flight in j["flights"]:
-            d = {
-                "registration": flight["registration"],
-                "tripdate": str(flight["scheduled_off"]),
-                "origin": flight["origin"]["name"],
-                "destination": flight["destination"]["name"],
-                "distance": flight["route_distance"],
-                "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
-                "cost": '$' + '{:.2f}'.format(int(0.1 * int(flight["filed_ete"])) / 4),
-            }
+            d = {}
+
+            try:
+                d = {
+                    "registration": flight["registration"],
+                    "tripdate": str(flight["scheduled_off"]),
+                    "origin": flight["origin"]["name"] if flight["origin"] != None else "?",
+                    "destination": flight["destination"]["name"] if flight["destination"] != None else "?",
+                    "distance": flight["route_distance"],
+                    "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
+                    "cost": '$' + '{:.2f}'.format(int(0.1 * int(flight["filed_ete"])) / 4),
+                }
+            except:
+                return {
+                    "success": False,
+                    "message": "Flight Info Is Not Complete",
+                }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
                 print(d)
                 return {"success": True,  "flights": [d]}
