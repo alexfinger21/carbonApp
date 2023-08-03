@@ -58,6 +58,14 @@ def createQRCode():
 
 createQRCode()
 
+@app.route('/api/logout', methods=["POST"])
+@api_login_required
+def logout():
+    data = request.get_json(force=True)
+    print(data)
+    logout_res = db.dbManager.logout(data.get("username"), data.get("session"))
+    return json.dumps(logout_res)
+
 @app.route('/', methods=['GET', 'POST'])
 #@login_required
 def default():
@@ -94,8 +102,8 @@ def newAccount():
         return {"success": False, "emailError": "Email cannot be empty"}
     if data["password"] == None or data["password"] == "":
         return {"success": False, "passwordError": "Password cannot be empty"}
-    username = re.match("[a-zA-Z0-9.]+", data["username"]).group()
-    email = re.match("[a-zA-Z0-9@.]+", data["email"]).group()
+    username = re.match("[a-zA-Z0-9_]+", data["username"]).group()
+    email = re.match("[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+", data["email"]).group()
     password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
     response = db.dbManager.add_user(name=username, mail=email, password=password)
     

@@ -88,6 +88,9 @@ def check_session(name, user_session):
         try:
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars()) #check if user matches email or username
             
+            if len(userRes) < 1:
+                return {"success": False, "message": "User could not be found!"}
+            
             timeoutTime = userRes[0].u_timeout + timedelta(days = EXPIRATION_DATE_DAYS)
             
             print(userRes[0].u_session == user_session)
@@ -156,19 +159,23 @@ def login(name, password):
     
 def logout(name, session_val):
     with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) & (User.u_session == session_val))).scalars())
-        if len(userRes) == 1:
-            userRes[0].u_timeout = None
-            userRes[0].u_session = None
-            session.commit()
+        try:
+            userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) & (User.u_session == session_val))).scalars())
+            if len(userRes) == 1:
+                userRes[0].u_timeout = None
+                userRes[0].u_session = None
+                session.commit()
+                return {
+                    "success": True,
+                    "message": "Logged out successfully!"
+                }
             return {
-               "success": True,
-                "message": "Logged out successfully!"
+                "success": False,
+                "message": "Couldn't find user!"
             }
-        return {
-            "success": False,
-            "message": "Couldn't find user!"
-        }
+        except Exception as e:
+            print("There was an error on logging out the user: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server" }
 
 #print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="test", mail="test@gmail.com", password="123"))
