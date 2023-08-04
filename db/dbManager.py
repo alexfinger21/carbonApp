@@ -149,7 +149,6 @@ def login(name, password):
     with db() as session:
         print(name, password)
         loginResult = check_user(name, password, session)
-        print("HELLO THERE")
         print(loginResult)
         if (loginResult["success"] == True):
             sessionRes = reset_session(name, session)
