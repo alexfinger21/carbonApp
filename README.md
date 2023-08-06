@@ -10,7 +10,7 @@
 ## Setting up flask and gunicorn
 
 * Firstly, make sure you're logged in the user you created above by running the command `sudo -u <user> bash`
-* Next, download the github repo in your home directory. In order to be able to git pull successfully, make sure to run the ssh-keygen command and copy rsa_key.pub key (which can be found in the `.ssh` directory of the home directory of the user) into your github settings page. Then, you will be able to clone the repo by using the code dropdown --> SSH
+* Next, download the github repo in your home directory. In order to be able to git pull successfully, make sure to run the ssh-keygen command and copy id_rsa.pub key (which can be found in the `.ssh` directory of the home directory of the user) into your github settings page. Then, you will be able to clone the repo by using the code dropdown --> SSH
 * To install python and pip, run the following commands:
     ```
         sudo apt install python3-venv
@@ -34,11 +34,11 @@
 * Now, create the service file in `/etc/systemd/system/<app_name>.service` to run the gunicorn file. These should be the contents (appn name is the github repo name):
     ```
     [Unit]
-    Description=Gunicorn instance to serve myproject
+    Description=Gunicorn instance to serve <app_name>
     After=network.target
 
     [Service]
-    User=greensky
+    User=<user>
     Group=www-data
     WorkingDirectory=/home/<user>/<app_name>
     Environment="PATH=/home/<user>/<app_name>/<env_name>/bin"
@@ -47,7 +47,57 @@
     [Install]
     WantedBy=multi-user.target
     ```
+* To start the gunicorn service, run `sudo systemctl start <app_name>.service` (.service is optional)
+* To enable the service, execute `sudo systemctl enable <app_name>` and run `sudo systemctl status <app_name>` to make sure everything is running correctly. This is the message you should see (where greenskies-flask-app is your `app_name`):
+    ```
+        greenskies-flask-app.service - Gunicorn instance to serve greenskies-flask-app
+     Loaded: loaded (/etc/systemd/system/greenskies-flask-app.service; enabled; vendor preset: enabled)
+     Active: active (running) since Fri 2023-08-04 17:01:30 UTC; 1 day 23h ago
+   Main PID: 51867 (gunicorn)
+      Tasks: 4 (limit: 9368)
+     Memory: 142.3M
+        CPU: 55.807s
+     CGroup: /system.slice/greenskies-flask-app.service
+             ├─51867 /usr/bin/python3 /home/greensky/greenskies-flask-app/greenskiesenv/bin/gunicorn --workers 3 --bind unix:gre>
+             ├─51868 /usr/bin/python3 /home/greensky/greenskies-flask-app/greenskiesenv/bin/gunicorn --workers 3 --bind unix
+    ```
+* Now that your gunicorn service is running, use an editor like nano to create the file `/etc/nginx/sites-available/<app_name>`. These should be the contents:
+    ```
+        server {
+    listen 80;
+    server_name <your_domain> <www.your_domain>;
 
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/home/<user>/<app_name>/<app_name>.sock;
+    }
+}
+    ```
+
+* Now, execute this command to create a link between your project and `sites-enabled`:
+`
+sudo ln -s /etc/nginx/sites-available/<app_name> /etc/nginx/sites-enabled
+`
+* Make sure nginx has the correct permissions by executing `sudo chmod 755 /home/<user>`
+
+* Use `sudo nginx -t` to check for any syntax errors
+
+* In order to get everything working correctly, give the www-data group the correct permissions by executing `sudo chown -R greensky:www-data greensky` 
+
+* Now run
+
+    ```
+        sudo systemctl start nginx
+        sudo systemctl enable nginx
+    ```
+* If you encounter any errors, trying checking the following:
+    ```
+        sudo less /var/log/nginx/error.log: checks the Nginx error logs.
+        sudo less /var/log/nginx/access.log: checks the Nginx access logs.
+        sudo journalctl -u nginx: checks the Nginx process logs.
+        sudo journalctl -u myproject: checks your Flask app’s Gunicorn logs.
+    ```
+* To start nginx and `sudo systemctl enable nginx` to make sure everything is working correctly. Follow the next steps to ensure that the firewall functions correctly
 
 
 ## Setting up the firewall
