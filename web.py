@@ -130,6 +130,8 @@ def lookup():
 
     response = requests.get(apiUrl + f"flights/{ident}", params=payload, headers=auth_header)
 
+    print(response)
+
     if response.status_code == 200:
         j = response.json()
 
