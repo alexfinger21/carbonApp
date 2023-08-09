@@ -142,6 +142,8 @@ def lookup():
         print("***************************************************")
         print(jtxt)"""
 
+        print(j)
+
         flightcount = len(j["flights"])
 
         if (flightcount < 1):
@@ -189,7 +191,10 @@ def lookup():
             "flights":  data
         }
     else:
-        return json.dumps(response.json())
+        return {
+            "success": False,
+            "message": "An error occured on the server"
+        }
         
     return render_template('notfound.html', ident=ident)
 
