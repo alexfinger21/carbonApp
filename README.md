@@ -2,6 +2,14 @@
 ### (NOTE) This closely resembles the server setup from the [digital ocean tutorial](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-22-04#step-3-setting-up-a-flask-application)
 ## Setting up the user
 
+
+## RESTART THE SERVER
+* To restart the server - run the commands
+    ```
+        sudo systemctl restart <app_name>
+        sudo systemctl restart nginx
+    ```
+
 * To set up the user, create a new user by calling `adduser <username>`  
 * Next, modify the permissions of the user by calling `usermod -a -G sudo <username>`  (this adds the sudo group to the user)  
 * To check if the change was successful, use an editor like nano to view the /etc/group file. You should see **`sudo:x:27:(other users),<username>`** If that's not what you see, make sure to edit the file accordingly
