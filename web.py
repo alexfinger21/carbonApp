@@ -191,7 +191,7 @@ def lookup():
     else:
         return {
             "success": False,
-            "message": "There was a problem on the server"
+            "message": response
         }
         
     return render_template('notfound.html', ident=ident)
