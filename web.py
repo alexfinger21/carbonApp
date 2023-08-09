@@ -125,7 +125,7 @@ def lookup():
             "success": False,
             "message": "Tail/flight number is formatted incorrectly",
         }
-    payload = {'max_pages': 1}
+    payload = {'max_pages': 1, 'sort_by': "last_departure_time"}
     auth_header = {'x-apikey':apiKey}
 
     response = requests.get(apiUrl + f"flights/{ident}", params=payload, headers=auth_header)
