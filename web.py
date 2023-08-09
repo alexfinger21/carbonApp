@@ -189,7 +189,7 @@ def lookup():
             "flights":  data
         }
     else:
-        return json.dumps(response)
+        return json.dumps(response.json())
         
     return render_template('notfound.html', ident=ident)
 
