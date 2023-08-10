@@ -119,8 +119,17 @@ def validate():
 @app.route('/api/find', methods=["POST"])
 @api_login_required
 def lookup():
-    ident = re.match("[a-zA-Z0-9]+", request.get_json(force=True)["ident"]).group().capitalize()
-    if(ident == None):
+    
+    ident_json = request.get_json(force=True)["ident"]
+    
+    if (not ident_json):
+        return {
+            "success": False,
+            "message": "Tail/flight number is formatted incorrectly",
+        }
+        
+    ident = re.match("[a-zA-Z0-9]+", ident_json).group().capitalize()
+    if (ident == None):
         return {
             "success": False,
             "message": "Tail/flight number is formatted incorrectly",

@@ -40,7 +40,7 @@ def getSession():
     
     new_engine = sqlalchemy.create_engine(url="mysql+pymysql://{0}:{1}@{2}:{3}/{4}".format(
         db_user, db_password, db_host, db_port, database
-    ), echo=True)
+    ), echo=True, pool_recycle=60 * 60 * 1/2)
     Base.metadata.create_all(new_engine)
     
     #thread-safe session
