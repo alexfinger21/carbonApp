@@ -9,7 +9,7 @@ import os
 import re
 import qrcode
 
-from .utils.helpers import api_login_required
+from utils.helpers import api_login_required
 
 from operator import itemgetter
 
