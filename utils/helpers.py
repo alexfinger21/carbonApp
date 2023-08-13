@@ -7,16 +7,6 @@ from operator import itemgetter
 
 from db import dbManager
 
-def login_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        print(request.path)
-        if (False):
-            return f(*args, **kwargs)
-        elif request.path != "/login":
-            return redirect("login")
-    return decorated_function
-
 def api_login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
@@ -27,4 +17,14 @@ def api_login_required(f):
             return f(*args, **kwargs)
         else:
             return json.dumps(checked_session)
+    return decorated_function
+
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        print(request.path)
+        if (False):
+            return f(*args, **kwargs)
+        elif request.path != "/login":
+            return redirect("login")
     return decorated_function
