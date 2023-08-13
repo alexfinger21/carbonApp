@@ -9,7 +9,7 @@ import os
 import re
 import qrcode
 
-from utils import api_login_required
+from .utils.helpers import api_login_required
 
 from operator import itemgetter
 
@@ -35,7 +35,6 @@ load_dotenv()
 
 apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 apiKey = os.getenv("API_KEY")
-
 
 app = flask.Flask(__name__,
     static_url_path='',
