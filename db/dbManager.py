@@ -76,14 +76,14 @@ def add_user(name=None, mail=None, password=None):
             session.commit()
 
             
-            return {"success": True, "username": name, "session": sessionRes}
+            return {"success": True, "username": name, "email": mail, "session": sessionRes}
         except Exception as e:
             print("There was an error with creating the user: " + str(e))
             return {"success": False, "passwordError": "An Error Occured on the Server"} 
 
 def check_session(name, user_session):
     if name == "guest" and user_session == "guest":
-        return {"success": True, "username": name}
+        return {"success": True, "username": name, "email": "Not available"}
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars()) #check if user matches email or username
@@ -120,7 +120,7 @@ def check_user(name, password, user_session):
             res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
 
             if(res):
-                return {"success": True, "username": userRes[0].u_name}
+                return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
             
             return {"success": False, "passwordError": "Username or Password is Incorrect" }
         except Exception as e:
