@@ -20,7 +20,7 @@ class User(Base):
     
 class Aircraft(Base):
     __tablename__ = "greenskies"
-    a_code = Column(String(10), primary_key=True, autoincrement=True)
+    a_code = Column(String(10), primary_key=True)
     a_aircraft = Column(String(30))
     a_cph = Column(DECIMAL(precision=10, scale=2))
     def __repr__(self):
