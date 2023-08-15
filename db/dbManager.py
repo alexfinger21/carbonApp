@@ -9,9 +9,9 @@ from uuid import uuid4
 
 #for testing purposes
 if __name__ == "__main__":
-    from models import Base, User
+    from models import Base, User, Aircraft
 else:
-    from .models import Base, User
+    from .models import Base, User, Aircraft
 
 load_dotenv()
 
@@ -176,6 +176,17 @@ def logout(name, session_val):
         except Exception as e:
             print("There was an error on logging out the user: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server" }
+
+def getAircraftInfo(code):
+    with db() as session:
+        try:
+            aircraftRes = list(session.execute(sqlalchemy.select(Aircraft).where( Aircraft.a_code == code )).scalars())
+            if len(aircraftRes) == 1:
+                return {"success": True, "aircraft": aircraftRes[0].a_aircraft, "CPH": aircraftRes[0].a_cph}
+            return {"success": False, "message": "An Error Occured on the Server"}
+        except Exception as e:
+            print("There was an error retrieving aircraft: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server"}
 
 #print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="test", mail="test@gmail.com", password="123"))

@@ -57,6 +57,8 @@ def createQRCode():
 
 createQRCode()
 
+def calculateCost(filed_ete, CPH):
+    return '$' + '{:.2f}'.format(int(filed_ete) / 3600 * CPH)
 @app.route('/api/logout', methods=["POST"])
 @api_login_required
 def logout():
@@ -172,7 +174,7 @@ def lookup():
                     "destination": flight["destination"]["name"] if flight["destination"] != None else "?",
                     "distance": flight["route_distance"],
                     "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
-                    "cost": '$' + '{:.2f}'.format(int(0.1 * int(flight["filed_ete"])) / 4),
+                    "cost": calculateCost(flight["filed_ete"], db.dbManager.getAircraftInfo()),
                 }
             except:
                 return {
