@@ -180,9 +180,9 @@ def logout(name, session_val):
 def getAircraftInfo(code):
     with db() as session:
         try:
-            aircraftRes = list(session.execute(sqlalchemy.select(Aircraft).where( Aircraft.a_code == code )).scalars())
+            aircraftRes = list(session.execute(sqlalchemy.select(Aircraft).where( Aircraft.Code == code )).scalars())
             if len(aircraftRes) == 1:
-                return {"success": True, "aircraft": aircraftRes[0].a_aircraft, "CPH": aircraftRes[0].a_cph}
+                return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CPH": aircraftRes[0].CostPerHour}
             return {"success": False, "message": "An Error Occured on the Server"}
         except Exception as e:
             print("There was an error retrieving aircraft: " + str(e))
