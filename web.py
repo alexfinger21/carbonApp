@@ -132,7 +132,7 @@ def lookup():
             "message": "Tail/flight number is formatted incorrectly",
         }
         
-    ident = re.match("[a-zA-Z0-9]+", ident_json).group().capitalize()
+    ident = re.match("[a-zA-Z0-9]+", ident_json).group().capitalize().strip()
     if (ident == None):
         return {
             "success": False,

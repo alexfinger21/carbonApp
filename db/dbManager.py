@@ -17,7 +17,7 @@ load_dotenv()
 
 EXPIRATION_DATE_DAYS = 7
 
-BANNED_NAMES = ["","guest", "greensky"]
+BANNED_NAMES = ["","guest", "greensky", "Guest"]
 BANNED_EMAILS = [""]
 
 
@@ -82,7 +82,7 @@ def add_user(name=None, mail=None, password=None):
             return {"success": False, "passwordError": "An Error Occured on the Server"} 
 
 def check_session(name, user_session):
-    if name == "guest" and user_session == "guest":
+    if name == "Guest" and user_session == "guest":
         return {"success": True, "username": name, "email": "Not available"}
     with db() as session:
         try:
