@@ -5,6 +5,12 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
+import random
+
+import time
+
+from cryptography.fernet import Fernet
+
 from uuid import uuid4
 
 #for testing purposes
@@ -16,6 +22,7 @@ else:
 load_dotenv()
 
 EXPIRATION_DATE_DAYS = 7
+EMAIL_EXPIRATION_MINUTES = 2
 
 BANNED_NAMES = ["","guest", "greensky", "Guest"]
 BANNED_EMAILS = [""]
@@ -49,6 +56,22 @@ def getSession():
     return session
 
 db = getSession()
+
+def generate_email_token(mail, user):
+    code = random.random() * 1_000_000
+    
+    user.u_confirmed_key = code
+    user.u_confirmed_on = datetime.utcnow()
+
+def verify_email_token(code, name, session):
+    userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
+    
+    if len(userRes) < 1:
+        return {"success": False, "message": "Token is invalid!"}
+    
+    if userRes.u_confirmed_key == code:
+        return {"success": True, "message": "Verified successfully"}
+    
 
 def add_user(name=None, mail=None, password=None):
     with db() as session:
