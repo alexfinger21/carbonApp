@@ -10,6 +10,7 @@ import re
 import qrcode
 
 from utils.helpers import api_login_required
+from utils.mail import createMail
 
 from operator import itemgetter
 
@@ -256,6 +257,16 @@ if __name__ == "__main__":
     app.config["PERMANENT_SESSION_LIFETIME"] = datetime.timedelta(hours=4)
     app.config["SESSION_FILE_THRESHOLD"] = 100
     app.config["TEMPLATES_AUTO_RELOAD"] = True
+    
+    app.config['MAIL_SERVER']= os.getenv("MAIL_SERVER")
+    app.config['MAIL_PORT'] = os.getenv("MAIL_PORT")
+    app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERMAME")
+    app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
+    app.config['MAIL_USE_TLS'] = False
+    app.config['MAIL_USE_SSL'] = True
+    app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
+
+    createMail(app)
 
     Session(app)
     CORS(app)

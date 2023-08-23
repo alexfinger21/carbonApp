@@ -13,6 +13,8 @@ from cryptography.fernet import Fernet
 
 from uuid import uuid4
 
+from utils.mail import sendMail
+
 #for testing purposes
 if __name__ == "__main__":
     from models import Base, User, Aircraft
@@ -62,6 +64,8 @@ def generate_email_token(user):
     
     user.u_confirmed_key = code
     user.u_confirmed_on = datetime.utcnow()
+    
+    sendMail(user.u_email, "Your code is " + code)
 
 def verify_email_token(code, name):
     with db() as session:
