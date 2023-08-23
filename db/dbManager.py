@@ -57,20 +57,38 @@ def getSession():
 
 db = getSession()
 
-def generate_email_token(mail, user):
+def generate_email_token(user):
     code = random.random() * 1_000_000
     
     user.u_confirmed_key = code
     user.u_confirmed_on = datetime.utcnow()
 
-def verify_email_token(code, name, session):
-    userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
-    
-    if len(userRes) < 1:
-        return {"success": False, "message": "Token is invalid!"}
-    
-    if userRes.u_confirmed_key == code:
-        return {"success": True, "message": "Verified successfully"}
+def verify_email_token(code, name):
+    with db() as session:
+        try:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
+            
+            if len(userRes) < 1:
+                return {"success": False, "message": "Token is invalid!"}
+            
+            withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(minutes = EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
+            
+            if userRes[0].u_confirmed_key == code:
+                if withinTimeLimit:
+                    userRes[0].u_confirmed = True
+                    userRes[0].u_confirmed_key = None
+                    session.commit()
+                    return {"success": True, "message": "Verification successful!"}
+                else:
+                    generate_email_token(userRes[0])
+                    session.commit()
+                    return {"success": False, "timeout": True, "message": "Token timed out; check email for new token"}
+            else: 
+                return {"success": False, "message": "Token is invalid!"}
+        except Exception as e:
+            print("There was an error with verifying the user: " + str(e))
+            return {"success": False, "passwordError": "An Error Occured on the Server"} 
+            
     
 
 def add_user(name=None, mail=None, password=None):
@@ -96,6 +114,8 @@ def add_user(name=None, mail=None, password=None):
             session.add(new_user)            
             sessionRes = reset_session(name, session)
             
+            generate_email_token(userRes[0])
+            
             session.commit()
 
             
@@ -113,6 +133,8 @@ def check_session(name, user_session):
             
             if len(userRes) < 1:
                 return {"success": False, "message": "User could not be found!"}
+            elif userRes[0].u_confirmed == False:
+                return {"success": False, "verify": False}
             
             timeoutTime = userRes[0].u_timeout + timedelta(days = EXPIRATION_DATE_DAYS)
             
@@ -139,6 +161,8 @@ def check_user(name, password, user_session):
                 return {"success": False, "usernameError": "Username/Email Does Not Exist"}
             elif len(userRes) > 1:
                 return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
+            elif userRes[0].u_confirmed == False:
+                return {"success": False, "verify": False}
             
             res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
 
