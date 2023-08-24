@@ -13,6 +13,7 @@ def createMail(app):
     APP_MAIL = Mail(app=app)
 
 def sendMail(email, content):
+    global APP_MAIL
     try:
         msg = Message("Verify email for greenskies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
         msg.body = content

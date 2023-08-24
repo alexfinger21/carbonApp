@@ -10,7 +10,7 @@ import re
 import qrcode
 
 from utils.helpers import api_login_required
-from utils.mail import createMail
+from utils.mail import createMail, sendMail
 
 from operator import itemgetter
 
@@ -89,6 +89,8 @@ def default():
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
         qr.append({'tail': qrfile[-10:][:6]})
     qr = sorted(qr, key=itemgetter("tail"), reverse=True)
+
+    print(sendMail("cdx9933@gmail.com", "test mail"))
 
     return render_template('examples.html', qr=qr)
 
@@ -259,16 +261,16 @@ if __name__ == "__main__":
     app.config["TEMPLATES_AUTO_RELOAD"] = True
     
     app.config['MAIL_SERVER']= os.getenv("MAIL_SERVER")
-    app.config['MAIL_PORT'] = os.getenv("MAIL_PORT")
-    app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERMAME")
+    app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
     app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
-    app.config['MAIL_USE_TLS'] = False
     app.config['MAIL_USE_SSL'] = True
     app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
 
-    createMail(app)
 
     Session(app)
     CORS(app)
 
+    createMail(app)
     app.run(host="0.0.0.0", port=8080)
+    
+    

@@ -1,3 +1,4 @@
+import time
 import sqlalchemy
 from sqlalchemy.orm import sessionmaker, scoped_session
 from bcrypt import gensalt, hashpw, checkpw
@@ -6,10 +7,6 @@ from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
 import random
-
-import time
-
-from cryptography.fernet import Fernet
 
 from uuid import uuid4
 
