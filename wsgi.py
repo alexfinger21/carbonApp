@@ -28,5 +28,6 @@ if __name__ == "__main__":
     Session(app)
     CORS(app)
     
+    print("working on creating mail")
     createMail(app)
     app.run()
