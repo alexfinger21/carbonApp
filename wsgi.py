@@ -27,8 +27,6 @@ if __name__ == "__main__":
 
     Session(app)
     CORS(app)
-
-    createMail(app)
-
+    
     createMail(app)
     app.run()
