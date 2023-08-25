@@ -85,6 +85,8 @@ def logout():
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
 def default():
+    app.logger.info("working on creating mail")
+    createMail(app)
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
         qr.append({'tail': qrfile[-10:][:6]})
