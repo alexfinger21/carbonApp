@@ -59,7 +59,7 @@ db = getSession()
 def generate_email_token(user):
     code = random.random() * 1_000_000
     
-    user.u_confirmed_key = code
+    user.u_confirmed_key = str(code)
     user.u_confirmed_on = datetime.utcnow()
     
     sendMail(user.u_email, "Your code is " + code)
