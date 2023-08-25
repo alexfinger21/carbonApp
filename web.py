@@ -91,8 +91,7 @@ def default():
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
         qr.append({'tail': qrfile[-10:][:6]})
-    qr = []
-    #qr = sorted(qr, key=itemgetter("tail"), reverse=True)
+    qr = sorted(qr, key=itemgetter("tail"), reverse=True)
 
     print(sendMail("cdx9933@gmail.com", "test mail"))
 
