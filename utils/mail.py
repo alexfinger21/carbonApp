@@ -13,11 +13,12 @@ APP_MAIL = None
 APP = None
 EMAIL_LOAD_WAIT_PERIOD = 0.25
 
+
 def createMail(app):
     global APP_MAIL, APP
     APP = app
     APP_MAIL = Mail(app=app)
-    print("\n CREATED MAIL \n")
+    app.logger.info("CREATED MAIL")
 
 def sendMail(email, content):
     new_thread = threading.Thread(target=sendMail_thread, args=(email, content))

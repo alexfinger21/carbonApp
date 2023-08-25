@@ -29,5 +29,5 @@ if __name__ == "__main__":
     CORS(app)
     
     app.run()
-    print("working on creating mail")
+    app.logger.info("working on creating mail")
     createMail(app)
