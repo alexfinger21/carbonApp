@@ -57,12 +57,14 @@ def getSession():
 db = getSession()
 
 def generate_email_token(user):
-    code = random.random() * 1_000_000
+    code = int(random.random() * 1_000_000)
     
     user.u_confirmed_key = str(code)
     user.u_confirmed_on = datetime.utcnow()
     
-    sendMail(user.u_email, "Your code is " + code)
+    print(user.u_email)
+    
+    sendMail(user.u_email, "Your code is " + str(code))
 
 def verify_email_token(code, name):
     with db() as session:
@@ -237,5 +239,5 @@ def getAircraftInfo(code):
             return {"success": False, "message": "An Error Occured on the Server"}
 
 #print(login("cdx9933@gmail.com", "123"))
-#print(add_user(name="test", mail="test@gmail.com", password="123"))
+#print(add_user(name="ggg", mail="cdx9933@gmail.com", password="ggg"))
 #print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))

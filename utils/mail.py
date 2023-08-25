@@ -1,4 +1,7 @@
+import time
 from flask_mail import Mail, Message
+
+import threading
 
 import os
 
@@ -7,19 +10,31 @@ from dotenv import load_dotenv
 load_dotenv()
 
 APP_MAIL = None
+APP = None
+EMAIL_LOAD_WAIT_PERIOD = 0.25
 
 def createMail(app):
-    global APP_MAIL
+    global APP_MAIL, APP
+    APP = app
     APP_MAIL = Mail(app=app)
+    print("\n CREATED MAIL \n")
 
 def sendMail(email, content):
+    new_thread = threading.Thread(target=sendMail_thread, args=(email, content))
+    new_thread.start()
+
+def sendMail_thread(email, content):
     global APP_MAIL
-    try:
-        msg = Message("Verify email for greenskies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
-        msg.body = content
-        APP_MAIL.send(msg)
+    while (APP_MAIL == None):
+        time.sleep(EMAIL_LOAD_WAIT_PERIOD)
         
-        return {"success": True, "message": "Message sent successfuly!"}  
-    except Exception as e:
-        print("Error occured on sending the mail step: " + str(e))
-        return {"success": False, "message": "An error occured"}
+    with APP.app_context():
+        try:
+            msg = Message("Verify email for greenskies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
+            msg.body = content
+            APP_MAIL.send(msg)
+            
+            return {"success": True, "message": "Message sent successfuly!"}  
+        except Exception as e:
+            print("Error occured on sending the mail step: " + str(e))
+            return {"success": False, "message": "An error occured"}
