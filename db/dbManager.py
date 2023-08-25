@@ -115,7 +115,7 @@ def add_user(name=None, mail=None, password=None):
             session.add(new_user)            
             sessionRes = reset_session(name, session)
             
-            generate_email_token(userRes[0])
+            generate_email_token(new_user)
             
             session.commit()
 
