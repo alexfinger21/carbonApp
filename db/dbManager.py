@@ -57,9 +57,11 @@ def getSession():
 db = getSession()
 
 def generate_email_token(user):
-    code = int(random.random() * 1_000_000)
+    code = str(int(random.random() * 1_000_000))
     
-    user.u_confirmed_key = str(code)
+    code = "000000"[0:6-len(code)] + code
+    
+    user.u_confirmed_key = code
     user.u_confirmed_on = datetime.utcnow()
     
     print(user.u_email)
@@ -80,8 +82,11 @@ def verify_email_token(code, name):
                 if withinTimeLimit:
                     userRes[0].u_confirmed = True
                     userRes[0].u_confirmed_key = None
+                    
+                    new_session = reset_session(name, session)
                     session.commit()
-                    return {"success": True, "message": "Verification successful!"}
+                    
+                    return {"success": True, "session" : new_session, "message": "Verification successful!"}
                 else:
                     generate_email_token(userRes[0])
                     session.commit()
@@ -121,7 +126,6 @@ def add_user(name=None, mail=None, password=None):
             
             session.commit()
 
-            
             return {"success": True, "username": name, "email": mail, "session": sessionRes}
         except Exception as e:
             print("There was an error with creating the user: " + str(e))
@@ -154,28 +158,28 @@ def check_session(name, user_session):
             return {"success": False, "message": "An Error Occured on the Server"} 
                 
  
-def check_user(name, password, user_session):
-    with db() as session:
-        try:
-            userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
-            res = False
-            
-            if len(userRes) < 1:
-                return {"success": False, "usernameError": "Username/Email Does Not Exist"}
-            elif len(userRes) > 1:
-                return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
-            elif userRes[0].u_confirmed == False:
-                return {"success": False, "verify": False}
-            
-            res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
+def check_user(name, password, session):
+    try:
+        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
+        res = False
+        
+        if len(userRes) < 1:
+            return {"success": False, "usernameError": "Username/Email Does Not Exist"}
+        elif len(userRes) > 1:
+            return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
+        
+        
+        res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt
 
-            if(res):
-                return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
-            
-            return {"success": False, "passwordError": "Username or Password is Incorrect" }
-        except Exception as e:
-            print("There was an error on checking user step: " + str(e))
-            return {"success": False, "passwordError": "An Error Occured on the Server" }
+        if(res):
+            if userRes[0].u_confirmed == False:
+                return {"success": False, "verify": False, "email": userRes[0].u_email, "username": userRes[0].u_name, "message": "Account not verified!"}
+            return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
+        
+        return {"success": False, "passwordError": "Username or Password is Incorrect" }
+    except Exception as e:
+        print("There was an error on checking user step: " + str(e))
+        return {"success": False, "passwordError": "An Error Occured on the Server" }
         
 def reset_session(name, session):
     try:
@@ -187,11 +191,11 @@ def reset_session(name, session):
         
         userRes[0].u_timeout = timestamp
         
-        session = str(uuid4())
+        sessionRes = str(uuid4())
         
-        userRes[0].u_session = session
+        userRes[0].u_session = sessionRes
         
-        return session
+        return sessionRes
     except Exception as e:
         print("There was error on the reset session step: " + str(e))
         

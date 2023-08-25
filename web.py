@@ -104,12 +104,22 @@ def remoteLogin():
         return {"success": False, "username": "Username cannot be empty"}
     if data["password"] == None or data["password"] == "":
         return {"success": False, "password": "Password cannot be empty"}
-    username = re.match("[a-zA-Z0-9@.]+", data["username"]).group()
-    password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
+    username = re.match("^[a-zA-Z0-9@.]+$", data["username"]).group()
+    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
     response = db.dbManager.login(name=username, password=password)
 
     return json.dumps(response)
 
+
+@app.route("/api/confirm_account", methods=["POST"])
+def confirm_account():
+    data = request.get_json(force=True)
+    if data["code"] == None or data["username"] == None:
+        return {"success": False, "username": "Username or code cannot be empty"}
+    
+    print(re.match("^[0-9]{6}$", data["code"]).group())
+    
+    return json.dumps(db.dbManager.verify_email_token(re.match("^[0-9]{6}$", data["code"]).group(), re.match("^[a-zA-Z0-9@.]+$", data["username"]).group()))
 
 @app.route("/api/new_account", methods=["POST"])
 def newAccount():
@@ -122,10 +132,10 @@ def newAccount():
         return {"success": False, "emailError": "Email cannot be empty"}
     if data["password"] == None or data["password"] == "":
         return {"success": False, "passwordError": "Password cannot be empty"}
-    username = re.match("[a-zA-Z0-9_]+", data["username"]).group()
+    username = re.match("^[a-zA-Z0-9_]+$", data["username"]).group()
     email = re.match(
-        "[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+", data["email"]).group()
-    password = re.match("[a-zA-Z0-9!@#$%_]+", data["password"]).group()
+        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data["email"]).group()
+    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
     response = db.dbManager.add_user(
         name=username, mail=email, password=password)
 
