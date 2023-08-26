@@ -93,7 +93,7 @@ def default():
         qr.append({'tail': qrfile[-10:][:6]})
     qr = sorted(qr, key=itemgetter("tail"), reverse=True)
 
-    print(sendMail("cdx9933@gmail.com", "test mail"))
+    #print(sendMail("cdx9933@gmail.com", "test mail"))
 
     return render_template('examples.html', qr=qr)
 
