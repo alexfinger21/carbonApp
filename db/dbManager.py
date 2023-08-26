@@ -57,6 +57,7 @@ def getSession():
 db = getSession()
 
 def generate_email_token(user):
+    """Generates email token"""
     code = str(int(random.random() * 1_000_000))
     
     code = "000000"[0:6-len(code)] + code
