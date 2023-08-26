@@ -85,9 +85,7 @@ def logout():
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
 def default():
-    app.logger.info("working on creating mail")
     print("working on creating mail", flush=True)
-    createMail(app)
     
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
@@ -284,6 +282,8 @@ if __name__ == "__main__":
     Session(app)
     CORS(app)
 
+    print(app.config, flush=True)
+    
     createMail(app)
     app.run(host="0.0.0.0", port=8080)
     
