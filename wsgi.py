@@ -22,7 +22,7 @@ app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
 app.config['MAIL_USE_SSL'] = True
 app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
 
-
+"""
 app.config.update(dict(
     MAIL_SERVER = os.getenv("MAIL_SERVER"),
     MAIL_USERNAME =  os.getenv("MAIL_USERNAME"),
@@ -30,6 +30,7 @@ app.config.update(dict(
     MAIL_USE_SSL = True,
     MAIL_PORT = int(os.getenv("MAIL_PORT")),
 ))
+"""
 
 Session(app)
 CORS(app)
