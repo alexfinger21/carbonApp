@@ -86,6 +86,7 @@ def logout():
 # @login_required
 def default():
     print("working on creating mail", flush=True)
+    print(app.config, flush=True)
     
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
@@ -282,7 +283,6 @@ if __name__ == "__main__":
     Session(app)
     CORS(app)
 
-    print(app.config, flush=True)
     
     createMail(app)
     app.run(host="0.0.0.0", port=8080)
