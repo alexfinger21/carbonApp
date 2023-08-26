@@ -25,6 +25,14 @@ if __name__ == "__main__":
     app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
 
 
+    app.config.update(dict(
+        MAIL_SERVER = os.getenv("MAIL_SERVER"),
+        MAIL_USERNAME =  os.getenv("MAIL_USERNAME"),
+        MAIL_PASSWORD = os.getenv("MAIL_PASSWORD"),
+        MAIL_USE_SSL = True,
+        MAIL_PORT = int(os.getenv("MAIL_PORT")),
+    ))
+
     Session(app)
     CORS(app)
     
