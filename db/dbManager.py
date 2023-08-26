@@ -175,7 +175,7 @@ def check_user(name, password, session):
 
         if(res):
             if userRes[0].u_confirmed == False:
-                generate_email_token(userRes)
+                generate_email_token(userRes[0])
                 session.commit()
                 return {"success": False, "verify": False, "email": userRes[0].u_email, "username": userRes[0].u_name, "message": "Account not verified!"}
             return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
