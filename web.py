@@ -86,6 +86,7 @@ def logout():
 # @login_required
 def default():
     app.logger.info("working on creating mail")
+    print("working on creating mail")
     createMail(app)
     
     qr = []
