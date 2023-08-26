@@ -78,6 +78,8 @@ def verify_email_token(code, name):
             
             withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(minutes = EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
             
+            print(f"WITHIN TIME LIMIT: {withinTimeLimit}")
+            
             if userRes[0].u_confirmed_key == code:
                 if withinTimeLimit:
                     userRes[0].u_confirmed = True
@@ -173,6 +175,8 @@ def check_user(name, password, session):
 
         if(res):
             if userRes[0].u_confirmed == False:
+                generate_email_token(userRes)
+                session.commit()
                 return {"success": False, "verify": False, "email": userRes[0].u_email, "username": userRes[0].u_name, "message": "Account not verified!"}
             return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
         
