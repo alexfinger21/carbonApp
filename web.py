@@ -109,6 +109,12 @@ def default():
 
     return render_template('splash.html')
 
+@app.route('/test', methods=['GET', 'POST'])
+# @login_required
+def test():
+
+    return render_template('splash.html')
+
 @app.route("/api/remote_login", methods=["POST"])
 def remoteLogin():
     data = request.get_json(force=True)
