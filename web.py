@@ -81,7 +81,7 @@ def logout():
     logout_res = db.dbManager.logout(data.get("username"), data.get("session"))
     return json.dumps(logout_res)
 
-
+"""
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
 def default():
@@ -96,7 +96,13 @@ def default():
     #print(sendMail("cdx9933@gmail.com", "test mail"))
 
     return render_template('examples.html', qr=qr)
+"""
 
+@app.route('/', methods=['GET', 'POST'])
+# @login_required
+def default():
+
+    return render_template('splash.html')
 
 @app.route("/api/remote_login", methods=["POST"])
 def remoteLogin():
@@ -294,6 +300,6 @@ if __name__ == "__main__":
 
     
     createMail(app)
-    app.run(host="0.0.0.0", port=8080)
+    app.run(host="0.0.0.0", port=8080, debug=True)
     
     
