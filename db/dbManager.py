@@ -241,7 +241,7 @@ def getAircraftInfo(code):
         try:
             aircraftRes = list(session.execute(sqlalchemy.select(Aircraft).where( Aircraft.Code == code )).scalars())
             if len(aircraftRes) == 1:
-                return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CPH": aircraftRes[0].CostPerHour}
+                return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CPH": aircraftRes[0].CostPerHour, "GallonsPerHour": aircraftRes[0].GallonsPerHour}
             return {"success": False, "message": "An Error Occured on the Server"}
         except Exception as e:
             print("There was an error retrieving aircraft: " + str(e))

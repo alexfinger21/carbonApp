@@ -59,11 +59,16 @@ def createQRCode():
 
 createQRCode()
 
+def calculateRecs(filed_ete, GallonsPerHour):
+    print(str(filed_ete) + " - " + str(GallonsPerHour))
+    return '{:.2f}'.format(
+        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37
+    )
 
-def calculateCost(filed_ete, CPH):
-    print(str(filed_ete) + " - " + str(CPH))
-    return '$' + '{:.2f}'.format(
-        float(filed_ete) / 3600.0 * float(CPH)
+def calculateCost(filed_ete, GallonsPerHour):
+    print(str(filed_ete) + " - " + str(GallonsPerHour))
+    return '${:.2f}'.format(
+        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
     )
 
 def findAircraftCode(flights):
@@ -223,14 +228,15 @@ def lookup():
                         else flight["scheduled_off"] if flight["scheduled_off"] != None
                         else "Unavailable",
                     "arrival":
-                            flight["actual_on"] if flight["actual_on"] != None
-                            else flight["estimated_on"] if flight["estimated_on"] != None
-                            else flight["scheduled_on"] if flight["scheduled_on"] != None
-                            else "Unavailable",
+                        flight["actual_on"] if flight["actual_on"] != None
+                        else flight["estimated_on"] if flight["estimated_on"] != None
+                        else flight["scheduled_on"] if flight["scheduled_on"] != None
+                        else "Unavailable",
                     "destination": flight["destination"]["name"] if flight["destination"] != None else "?",
                     "distance": flight["route_distance"],
                     "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
-                    "cost": calculateCost(flight["filed_ete"], info["CPH"]),
+                    "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
+                    "cost": calculateCost(flight["filed_ete"], info["GallonsPerHour"]),
                     "icao": flight["ident_icao"],
                     "iata": flight["ident_iata"],
                 }

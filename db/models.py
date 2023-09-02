@@ -28,5 +28,6 @@ class Aircraft(Base):
     Code = Column(Text(100))
     Aircraft = Column(Text(100))
     CostPerHour = Column(DECIMAL(precision=10, scale=2))
+    GallonsPerHour = Column(DECIMAL(precision=10, scale=2))
     def __repr__(self):
-        return "<Aircraft (Code='%s', Aircraft='%a', CostPerHour='%d')>" % (self.Code, self.Aircraft, self.CostPerHour)
+        return "<Aircraft (Code='%s', Aircraft='%a', CostPerHour='%d', GallonsPerHour='%d')>" % (self.Code, self.Aircraft, self.CostPerHour, self.GallonsPerHour)
