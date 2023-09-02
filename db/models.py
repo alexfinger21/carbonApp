@@ -17,9 +17,11 @@ class User(Base):
     u_confirmed = Column(Boolean, default=False)
     u_confirmed_on = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_confirmed_key = Column(String(100))
+    u_reset_pass = Column(Boolean, default=False)
+    
     def __repr__(self):
-        return "<User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s', u_confirmed='%s', u_confirmed_key'%s')>" % (
-            self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at, self.u_session, self.u_confirmed_key)
+        return "<User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s', u_confirmed='%s', u_confirmed_key'%s', u_reset_pass)>" % (
+            self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at, self.u_session, self.u_confirmed_key, self.u_reset_pass)
 
 
 class Aircraft(Base):
