@@ -21,6 +21,7 @@ app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
 app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
 app.config['MAIL_USE_SSL'] = True
 app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
+app.config["SERVER_NAME"] = "skies.green"
 
 """
 app.config.update(dict(
