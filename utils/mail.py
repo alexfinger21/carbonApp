@@ -1,5 +1,6 @@
 import time
 from flask_mail import Mail, Message
+from flask import render_template
 
 import threading
 
@@ -24,15 +25,15 @@ def sendMail(email, content):
     new_thread = threading.Thread(target=sendMail_thread, args=(email, content))
     new_thread.start()
 
-def sendMail_thread(email, content):
+def sendMail_thread(email, code):
     global APP_MAIL
     while (APP_MAIL == None):
         time.sleep(EMAIL_LOAD_WAIT_PERIOD)
         
     with APP.app_context():
         try:
-            msg = Message("Verify email for greenskies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
-            msg.body = content
+            msg = Message(subject="Verify Email for Green Skies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
+            msg.html = render_template("email.html", code=code)
             APP_MAIL.send(msg)
             
             return {"success": True, "message": "Message sent successfuly!"}  

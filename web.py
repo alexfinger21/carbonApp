@@ -98,7 +98,7 @@ def default():
         qr.append({'tail': qrfile[-10:][:6]})
     qr = sorted(qr, key=itemgetter("tail"), reverse=True)
 
-    #print(sendMail("cdx9933@gmail.com", "test mail"))
+    #
 
     return render_template('examples.html', qr=qr)
 """
@@ -106,8 +106,14 @@ def default():
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
 def default():
-
     return render_template('splash.html')
+
+
+@app.route('/email', methods=['GET', 'POST'])
+# @login_required
+def emailPage():
+    print(sendMail("thedarthdot@gmail.com", "654321"))
+    return render_template('email.html', code="696969")
 
 @app.route('/test', methods=['GET', 'POST'])
 # @login_required

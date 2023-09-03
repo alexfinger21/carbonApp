@@ -1,0 +1,38 @@
+@font-face {
+    font-family: montserrat;
+    src: url(fonts/Montserrat-Medium.ttf);
+}
+
+body {
+    background-color: #FFF;
+}
+
+#header-container {
+    display: flexbox;
+    height: 10vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    background-color: aliceblue;
+}
+
+#header-logo-container {
+    display: flex;
+    height: 100%;
+    width: 15%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+#header-logo-image {
+    display: block;
+    height: 80%;
+    aspect-ratio: 1;
+    background-size: contain;
+}
+
+#header-logo-label {
+    font-size: 3vh;
+    font-family: montserrat;
+}
