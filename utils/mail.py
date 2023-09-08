@@ -34,6 +34,26 @@ def sendMail_thread(email, code):
         try:
             msg = Message(subject="Verify Email for Green Skies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
             msg.html = render_template("email.html", code=code)
+
+             #to use images in the email it's necessary to add them as attachments with a content-id
+
+            imageDir = os.path.join(os.path.dirname(__file__), "../web/static/images/email") #dir for email images
+            print(imageDir)
+            for fName in os.listdir(imageDir):
+                print(fName)
+                fPath = os.path.join(imageDir, fName)
+                print(fPath)
+                if(os.path.isfile(fPath)): #if the image exists, add it as an attachments
+                    print("is file")
+                    fType = None
+                    if(fName[-3:] == "jpg"):
+                        fType = "images/jpeg"
+                    elif(fName[-3:] == "png"):
+                        fType = "images/png"
+                    else:
+                        print("Could not find image type of", fName[-3:] )
+                    msg.attach(fName, fType, open(fPath, "rb").read(), "inline", headers=[["Content-ID", "<"+fName+">"],])
+
             APP_MAIL.send(msg)
             
             return {"success": True, "message": "Message sent successfuly!"}  
