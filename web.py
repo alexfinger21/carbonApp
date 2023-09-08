@@ -194,7 +194,7 @@ def lookup():
             "success": False,
             "message": "Tail/flight number is formatted incorrectly",
         }
-    payload = {'max_pages': 2}
+    payload = {'max_pages': 1, "end": str(datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))}
     auth_header = {'x-apikey': apiKey}
 
     response = requests.get(
@@ -210,7 +210,7 @@ def lookup():
         print("***************************************************")
         print("***************************************************")
         print("***************************************************")
-        print(jtxt)
+        print(jtxt, flush=True)
 
         # print(j)
 
@@ -320,6 +320,6 @@ if __name__ == "__main__":
 
     
     createMail(app)
-    app.run(host="0.0.0.0", port=8080, debug=True)
+    app.run(host="0.0.0.0", port=8080, debug=False)
     
     
