@@ -106,6 +106,7 @@ def default():
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
 def default():
+    #new splash
     return render_template('splash.html')
 
 
