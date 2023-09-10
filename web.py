@@ -303,7 +303,8 @@ if __name__ == "__main__":
     app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
     app.config['MAIL_USE_SSL'] = True
     app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
-    app.config["SERVER_NAME"] = "skies.green"
+    #app.config["SERVER_NAME"] = "skies.green"
+    app.config["SERVER_NAME"] = "127.0.0.1:8080"
 
     """
     app.config.update(dict(
