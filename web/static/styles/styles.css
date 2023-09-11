@@ -1,38 +1,118 @@
 @font-face {
     font-family: montserrat;
-    src: url(fonts/Montserrat-Medium.ttf);
+    src: url(fonts/Montserrat-Regular.ttf);
+}
+
+@font-face {
+    font-family: montserrat-medium;
+    src: url(fonts/Montserrat-medium.ttf);
+}
+
+:root {
+    --headerLabelFontFamily: "montserrat"
 }
 
 body {
     background-color: #FFF;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
 }
 
 #header-container {
-    display: flexbox;
-    height: 10vh;
-    width: 100vw;
+    display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    background-color: aliceblue;
+    background-color: #73A566;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    margin: 0;
 }
 
 #header-logo-container {
     display: flex;
-    height: 100%;
-    width: 15%;
+    flex-direction: row;
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
+    padding-left: 15%;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+}
+
+#header-logo-container::after {
+    display: block;
+    position: absolute;
+    top: 5vh;
+    height: 2px;
+    width: 0vh;
+    background-color: #FFF;
+    content: "";
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+}
+
+#header-logo-container:hover {
+    --headerLabelFontFamily: "montserrat-medium";
+    cursor:pointer;
+}
+
+#header-logo-container:hover::after {
+    width: 21vh;
+}
+
+#header-logo-image {
+    display: block;
+    height: 5vh;
+    aspect-ratio: 1.0335;
+    background-size: contain;
+}
+
+
+.header-label {
+    all: unset;
+    font-size: 2.5vh;
+    color: #FFFFFF;
+    font-family: var(--headerLabelFontFamily);
+}
+
+#header-links-container {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     flex-direction: row;
 }
 
-#header-logo-image {
-    display: block;
-    height: 80%;
-    aspect-ratio: 1;
-    background-size: contain;
+.header-button {
+    all:unset;
+    font-size: 2.5vh;
+    width: 100%;
+    color: #FFFFFF;
+    font-family: montserrat;
+    transition: all 0.5s;
 }
 
-#header-logo-label {
-    font-size: 3vh;
-    font-family: montserrat;
+.header-button::after {
+    display: block;
+    position: relative;
+    height: 2px;
+    width: 0vh;
+    background-color: #FFF;
+    content: "";
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+}
+
+.header-button:hover {
+    cursor:pointer;
+}
+
+.header-button:hover::after {
+    width: var(--underline);
+}
+
+
+.header-button:hover {
+    font-family: montserrat-medium;
 }
