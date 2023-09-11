@@ -260,6 +260,32 @@ def reset_session(name, session) -> (str | None):
     except Exception as e:
         print("There was error on the reset session step: " + str(e), flush=True)
         
+def reset_password(name, new_pass, token) -> dict:
+    """reset password function
+
+    Args:
+        name (str): name of the user
+        new_pass (str): new password inputted by the user
+        token (str): token generated with the associated user
+
+    Returns:
+        dict: message
+    """
+    with db() as session:
+        current_time = datetime.utcnow()
+        
+        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+        
+        if len(userRes) < 1:
+            return dict(success = False, 
+                        message = "Couldn't find user!"
+                    )
+        if len(userRes) > 1:
+            return dict(success = False, 
+                        message = f"Server error - count = {len(userRes)}"
+                    )
+        
+        
 def login(name, password) -> dict:
     """logs in the user, starts own session
 
