@@ -8,8 +8,19 @@
     src: url(fonts/Montserrat-medium.ttf);
 }
 
+@font-face {
+    font-family: montserrat-semibold;
+    src: url(fonts/Montserrat-SemiBold.ttf);
+}
+
+@font-face {
+    font-family: montserrat-bold;
+    src: url(fonts/Montserrat-Bold.ttf);
+}
+
+
 :root {
-    --headerLabelFontFamily: "montserrat"
+    --headerLabelFontFamily: "montserrat-semibold"
 }
 
 body {
@@ -30,7 +41,7 @@ body {
     margin: 0;
 }
 
-#header-logo-container {
+#header-title-container {
     display: flex;
     flex-direction: row;
     flex-grow: 1;
@@ -38,6 +49,14 @@ body {
     align-items: center;
     flex-direction: row;
     padding-left: 15%;
+}
+
+#header-logo-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
     transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
 }
 
@@ -53,12 +72,12 @@ body {
 }
 
 #header-logo-container:hover {
-    --headerLabelFontFamily: "montserrat-medium";
+    --headerLabelFontFamily: "montserrat-bold";
     cursor:pointer;
 }
 
 #header-logo-container:hover::after {
-    width: 21vh;
+    width: 19vh;
 }
 
 #header-logo-image {
@@ -71,7 +90,7 @@ body {
 
 .header-label {
     all: unset;
-    font-size: 2.5vh;
+    font-size: 2vh;
     color: #FFFFFF;
     font-family: var(--headerLabelFontFamily);
 }
@@ -87,7 +106,7 @@ body {
 
 .header-button {
     all:unset;
-    font-size: 2.5vh;
+    font-size: 2vh;
     width: 100%;
     color: #FFFFFF;
     font-family: montserrat;
