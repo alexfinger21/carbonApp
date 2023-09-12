@@ -18,6 +18,11 @@
     src: url(fonts/Montserrat-Bold.ttf);
 }
 
+@font-face {
+    font-family: montserrat-black;
+    src: url(fonts/Montserrat-Black.ttf);
+}
+
 
 :root {
     --headerLabelFontFamily: "montserrat-semibold"
@@ -28,6 +33,7 @@ body {
     overflow: hidden;
     padding: 0;
     margin: 0;
+    font-size: 0;
 }
 
 #header-container {
@@ -131,7 +137,69 @@ body {
     width: var(--underline);
 }
 
-
 .header-button:hover {
     font-family: montserrat-medium;
+}
+
+#splash-container1 {
+    display: block;
+    width: 100vw;
+    height: 50vh;
+    background: url("/images/splashwallpaper.jpg"), #CCC;
+    background-blend-mode:multiply;
+    background-size: cover;
+    background-position-x: 0;
+    background-position-y: 40%;
+    margin-top: 0;
+}
+
+#splash-title-container {
+    display: inline-block;
+    position: relative;
+    z-index: 20;
+    width: 30vw;
+    height: 20vh;
+    border-width: 2px;
+    margin-left: 35vw;
+    margin-top: 5vh;
+    /*mask: linear-gradient(to top, transparent, black 35%); */
+}
+
+#splash-title-container::after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 30vw;
+    height: 20vh;
+    mask: radial-gradient(black 35%, transparent);
+    backdrop-filter: blur(5px);
+}
+
+#splash-container1-title {
+    display: inline-block;
+    position: relative;
+    z-index: 99;
+    width: 100%;
+    text-align: center;
+    font-size: 3.5vh;
+    font-family: montserrat-bold;
+    color: #FFF;
+    margin-bottom: 0;
+}
+
+#splash-container1-subtitle {
+    display: inline-block;
+    position: relative;
+    z-index: 99;
+    width: 100%;
+    text-align: center;
+    font-size: 2.5vh;
+    font-family: montserrat-semibold;
+    color: #FFF;
+    margin-top: 0;
 }
