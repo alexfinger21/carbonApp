@@ -6,6 +6,7 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
+import secrets
 import random
 
 from uuid import uuid4
@@ -26,6 +27,8 @@ EMAIL_EXPIRATION_MINUTES = 2
 BANNED_NAMES = ["","guest", "greensky", "Guest"]
 BANNED_EMAILS = [""]
 
+def generateRandomToken(size=15):
+    return secrets.token_urlsafe(size)[:size] #to truncate
 
 def getSession() -> None:
     """   
@@ -224,7 +227,21 @@ def check_user(name, password, session) -> dict:
             if userRes[0].u_confirmed == False: # if user is not verified, send new email
                 generate_email_token(userRes[0])
                 session.commit()
-                return {"success": False, "verify": False, "email": userRes[0].u_email, "username": userRes[0].u_name, "message": "Account not verified!"}
+                return {
+                        "success": False, 
+                        "verify": False, 
+                        "email": userRes[0].u_email, 
+                        "username": userRes[0].u_name, 
+                        "message": "Account not verified!"
+                    }
+            if userRes[0].u_reset_pass == True:
+                return {
+                        "success": False, 
+                        "password-reset": False, 
+                        "email": userRes[0].u_email, 
+                        "username": userRes[0].u_name, 
+                        "message": "The password needs to be reset"
+                    }
             return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
         
         return {"success": False, "passwordError": "Username or Password is Incorrect" }
