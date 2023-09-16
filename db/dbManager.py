@@ -303,6 +303,39 @@ def reset_password(name, new_pass, token) -> dict:
                     )
         
         
+def generate_reset_password(name):
+    """generates reset password token
+    
+    Args:
+        user (str): name of user
+        
+    Returns:
+        dict: message
+    """
+    
+    with db() as session:
+        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+        
+        if len(userRes) < 1:
+            return {
+                "success": False,
+                "message": "User not found"
+            }
+            
+        if len(userRes) > 1:
+            return {
+                "success": False,
+                "message": "Too many users - error"
+            }
+            
+        userRes[0].u_reset_pass = True
+        userRes[0].u_session = generateRandomToken(size=15)
+        
+        session.commit()
+    
+    
+
+        
 def login(name, password) -> dict:
     """logs in the user, starts own session
 
