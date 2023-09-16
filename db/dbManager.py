@@ -190,7 +190,7 @@ def check_session(name, user_session) -> dict:
             print(len(user_session) > 0)
             print(timeoutTime >= datetime.utcnow())
             
-            if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow()):
+            if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow() and not userRes[0].u_reset_pass):
                 return {"success": True, "message": "Session authenticated!"}
             else:
                 return {"success": False, "session": False, "message": "Session is incorrect or expired!"}
@@ -223,7 +223,7 @@ def check_user(name, password, session) -> dict:
         
         res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt, encode converts to utf-8
 
-        if(res):
+        if (res):
             if userRes[0].u_confirmed == False: # if user is not verified, send new email
                 generate_email_token(userRes[0])
                 session.commit()
