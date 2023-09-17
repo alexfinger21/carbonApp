@@ -6,6 +6,7 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
+import secrets
 import random
 
 from uuid import uuid4
@@ -26,6 +27,8 @@ EMAIL_EXPIRATION_MINUTES = 2
 BANNED_NAMES = ["","guest", "greensky", "Guest"]
 BANNED_EMAILS = [""]
 
+def generateRandomToken(size=15):
+    return secrets.token_urlsafe(size)[:size] #to truncate
 
 def getSession() -> None:
     """   
@@ -187,7 +190,7 @@ def check_session(name, user_session) -> dict:
             print(len(user_session) > 0)
             print(timeoutTime >= datetime.utcnow())
             
-            if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow()):
+            if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow() and not userRes[0].u_reset_pass):
                 return {"success": True, "message": "Session authenticated!"}
             else:
                 return {"success": False, "session": False, "message": "Session is incorrect or expired!"}
@@ -220,11 +223,25 @@ def check_user(name, password, session) -> dict:
         
         res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt, encode converts to utf-8
 
-        if(res):
+        if (res):
             if userRes[0].u_confirmed == False: # if user is not verified, send new email
                 generate_email_token(userRes[0])
                 session.commit()
-                return {"success": False, "verify": False, "email": userRes[0].u_email, "username": userRes[0].u_name, "message": "Account not verified!"}
+                return {
+                        "success": False, 
+                        "verify": False, 
+                        "email": userRes[0].u_email, 
+                        "username": userRes[0].u_name, 
+                        "message": "Account not verified!"
+                    }
+            if userRes[0].u_reset_pass == True:
+                return {
+                        "success": False, 
+                        "password-reset": False, 
+                        "email": userRes[0].u_email, 
+                        "username": userRes[0].u_name, 
+                        "message": "The password needs to be reset"
+                    }
             return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
         
         return {"success": False, "passwordError": "Username or Password is Incorrect" }
@@ -285,6 +302,39 @@ def reset_password(name, new_pass, token) -> dict:
                         message = f"Server error - count = {len(userRes)}"
                     )
         
+        
+def generate_reset_password(name):
+    """generates reset password token
+    
+    Args:
+        user (str): name of user
+        
+    Returns:
+        dict: message
+    """
+    
+    with db() as session:
+        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+        
+        if len(userRes) < 1:
+            return {
+                "success": False,
+                "message": "User not found"
+            }
+            
+        if len(userRes) > 1:
+            return {
+                "success": False,
+                "message": "Too many users - error"
+            }
+            
+        userRes[0].u_reset_pass = True
+        userRes[0].u_session = generateRandomToken(size=15)
+        
+        session.commit()
+    
+    
+
         
 def login(name, password) -> dict:
     """logs in the user, starts own session
