@@ -122,7 +122,12 @@ def test():
 
     return render_template('splash.html')
 
-@app.route("/api/remote_login", methods=["POST"])
+@app.route("/api/get-gallons-JSON", methods=["GET"])
+@api_login_required
+def getGallonsJSON():
+    return json.dumps(db.dbManager.getGallonsPerHourJSON())
+
+@app.route("/api/remote-login", methods=["POST"])
 def remoteLogin():
     data = request.get_json(force=True)
     if data == None:
@@ -138,7 +143,7 @@ def remoteLogin():
     return json.dumps(response)
 
 
-@app.route("/api/confirm_account", methods=["POST"])
+@app.route("/api/confirm-account", methods=["POST"])
 def confirm_account():
     data = request.get_json(force=True)
     if data["code"] == None or data["username"] == None:
@@ -148,7 +153,7 @@ def confirm_account():
     
     return json.dumps(db.dbManager.verify_email_token(re.match("^[0-9]{6}$", data["code"]).group(), re.match("^[a-zA-Z0-9@.]+$", data["username"]).group()))
 
-@app.route("/api/new_account", methods=["POST"])
+@app.route("/api/new-account", methods=["POST"])
 def newAccount():
     data = request.get_json(force=True)
     if data == None:
