@@ -304,7 +304,7 @@ def reset_password(name, new_pass, token) -> dict:
         
         
 def generate_reset_password(name):
-    """generates reset password token
+    """generates reset password token, creates own session
     
     Args:
         user (str): name of user

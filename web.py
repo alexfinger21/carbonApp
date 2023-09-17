@@ -8,7 +8,6 @@ import glob
 import os
 import re
 import qrcode
-
 from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
 
@@ -59,6 +58,7 @@ def createQRCode():
 
 createQRCode()
 
+
 def calculateRecs(filed_ete, GallonsPerHour):
     print(str(filed_ete) + " - " + str(GallonsPerHour))
     return '{:.2f}'.format(
@@ -102,6 +102,7 @@ def default():
 
     return render_template('examples.html', qr=qr)
 """
+
 
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
@@ -168,6 +169,13 @@ def newAccount():
 
     return json.dumps(response)
 
+@app.route("/api/reset-password", methods=["POST"])
+@api_login_required
+def reset_password():
+    data = request.get_json(force=True)
+    username = re.match("^[a-zA-Z0-9_]+$", data["username"]).group()
+    
+    db.dbManager.generate_reset_password(username)
 
 @app.route("/api/validate", methods=["POST"])
 @api_login_required
