@@ -125,7 +125,7 @@ def test():
 
 @app.route("/api/get-gallons-JSON", methods=["GET"])
 @api_login_required
-def getGallonsJSON():
+def getGallonsJSON(): #test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
 @app.route("/api/remote-login", methods=["POST"])
