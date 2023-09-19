@@ -1,3 +1,4 @@
+import json
 import time
 import sqlalchemy
 from sqlalchemy.orm import sessionmaker, scoped_session
@@ -289,18 +290,24 @@ def reset_password(name, new_pass, token) -> dict:
         dict: message
     """
     with db() as session:
-        current_time = datetime.utcnow()
-        
-        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
-        
-        if len(userRes) < 1:
+        try:
+            current_time = datetime.utcnow()
+            
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+            
+            if len(userRes) < 1:
+                return dict(success = False, 
+                            message = "Couldn't find user!"
+                        )
+            if len(userRes) > 1:
+                return dict(success = False, 
+                            message = f"Server error - count = {len(userRes)}"
+                        )
+        except Exception as e:
+            print("There was an error at resetting the password step: " + str(e), flush=True)
             return dict(success = False, 
-                        message = "Couldn't find user!"
-                    )
-        if len(userRes) > 1:
-            return dict(success = False, 
-                        message = f"Server error - count = {len(userRes)}"
-                    )
+                message = "Server error"
+            )
         
         
 def generate_reset_password(name):
@@ -314,24 +321,31 @@ def generate_reset_password(name):
     """
     
     with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
-        
-        if len(userRes) < 1:
-            return {
-                "success": False,
-                "message": "User not found"
-            }
+        try:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
             
-        if len(userRes) > 1:
-            return {
-                "success": False,
-                "message": "Too many users - error"
-            }
+            if len(userRes) < 1:
+                return {
+                    "success": False,
+                    "message": "User not found"
+                }
+                
+            if len(userRes) > 1:
+                return {
+                    "success": False,
+                    "message": "Too many users - error"
+                }
+                
+            userRes[0].u_reset_pass = True
+            userRes[0].u_session = generateRandomToken(size=15)
             
-        userRes[0].u_reset_pass = True
-        userRes[0].u_session = generateRandomToken(size=15)
-        
-        session.commit()
+            session.commit()
+        except Exception as e:
+            print("There was an error on generating the reset password token step: " + str(e), flush=True)
+            return {
+                    "success": False,
+                    "message": "An error occured on the server"
+                }
     
     
 
@@ -398,6 +412,21 @@ def logout(name, session_val) -> dict:
         except Exception as e:
             print("There was an error on logging out the user: " + str(e), flush=True)
             return {"success": False, "message": "An Error Occured on the Server" }
+
+def getGallonsPerHourJSON():
+    """gets the DB gallons per hour
+
+    Returns:
+        list: all the gallon data or empty list if failed
+    """
+    with db() as session:
+        try:
+            res = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
+            return res
+        except Exception as e:
+            print("There was an error retrieving gallons per hour: " + str(e), flush=True)
+            return list()
+
 
 def getAircraftInfo(code) -> dict:
     """gets the aicraft info, creates own session
