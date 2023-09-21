@@ -25,6 +25,7 @@ load_dotenv()
 EXPIRATION_DATE_DAYS = 7
 EMAIL_EXPIRATION_MINUTES = 2
 
+DOMAIN_NAME = "https://skies.green"
 BANNED_NAMES = ["","guest", "greensky", "Guest"]
 BANNED_EMAILS = [""]
 
@@ -187,10 +188,6 @@ def check_session(name, user_session) -> dict:
             
             timeoutTime = userRes[0].u_timeout + timedelta(days = EXPIRATION_DATE_DAYS)
             
-            print(userRes[0].u_session == user_session)
-            print(len(user_session) > 0)
-            print(timeoutTime >= datetime.utcnow())
-            
             if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow() and not userRes[0].u_reset_pass):
                 return {"success": True, "message": "Session authenticated!"}
             else:
@@ -279,7 +276,7 @@ def reset_session(name, session) -> (str | None):
         print("There was error on the reset session step: " + str(e), flush=True)
         
 def reset_password(name, new_pass, token) -> dict:
-    """reset password function
+    """reset password function, generates own session
 
     Args:
         name (str): name of the user
@@ -291,7 +288,6 @@ def reset_password(name, new_pass, token) -> dict:
     """
     with db() as session:
         try:
-            current_time = datetime.utcnow()
             
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
             
@@ -303,6 +299,30 @@ def reset_password(name, new_pass, token) -> dict:
                 return dict(success = False, 
                             message = f"Server error - count = {len(userRes)}"
                         )
+                
+            timeout_time = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+            
+            if (userRes[0].u_reset_pass == False or datetime.utcnow() > timeout_time):
+                generate_reset_password(userRes[0].u_name, userRes=userRes)
+                session.commit()
+                
+                return dict(success = False,
+                                message = "password reset timeout, check email for new code"
+                            )
+            
+            if (token == userRes[0].u_session):
+                salt_bytes = gensalt()
+                newPassBytes = new_pass.encode()
+                
+                pwd = hashpw(newPassBytes, salt_bytes)
+                userRes[0].u_password = pwd
+                
+                session.commit()
+                
+                return dict(success = True,
+                                message = "Password reset successful!"
+                            )
+                    
         except Exception as e:
             print("There was an error at resetting the password step: " + str(e), flush=True)
             return dict(success = False, 
@@ -310,42 +330,82 @@ def reset_password(name, new_pass, token) -> dict:
             )
         
         
-def generate_reset_password(name):
+def generate_reset_password(name, userRes=None):
     """generates reset password token, creates own session
     
     Args:
         user (str): name of user
+        optional userRes (User): user object of user, session not created if this is the case, 
+        BUT the function calling this must commit the session
         
     Returns:
         dict: message
     """
     
-    with db() as session:
-        try:
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
-            
-            if len(userRes) < 1:
-                return {
-                    "success": False,
-                    "message": "User not found"
-                }
-                
-            if len(userRes) > 1:
-                return {
-                    "success": False,
-                    "message": "Too many users - error"
-                }
-                
-            userRes[0].u_reset_pass = True
-            userRes[0].u_session = generateRandomToken(size=15)
-            
-            session.commit()
-        except Exception as e:
-            print("There was an error on generating the reset password token step: " + str(e), flush=True)
+    if (userRes):
+        if len(userRes) < 1:
             return {
-                    "success": False,
-                    "message": "An error occured on the server"
-                }
+                "success": False,
+                "message": "User not found"
+            }
+            
+        if len(userRes) > 1:
+            return {
+                "success": False,
+                "message": "Too many users - error"
+            }
+        
+        tokenTimeout = userRes[0].u_session + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+            
+        if userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+            return {
+                "success": False,
+                "message": "Token already sent, check email"
+            }
+            
+        randomToken = generateRandomToken(size=15)
+        
+        userRes[0].u_reset_pass = True
+        userRes[0].u_session = randomToken
+        
+        sendMail(userRes[0].u_email, f"password reset link - LINK({DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
+        
+    else: 
+        with db() as session:
+            try:
+                userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+                
+                if len(userRes) < 1:
+                    return {
+                        "success": False,
+                        "message": "User not found"
+                    }
+                    
+                if len(userRes) > 1:
+                    return {
+                        "success": False,
+                        "message": "Too many users - error"
+                    }
+                
+                tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+                    
+                if userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+                    return {
+                        "success": False,
+                        "message": "Token already sent, check email"
+                    }
+                    
+                userRes[0].u_timeout = datetime.utcnow()
+                userRes[0].u_reset_pass = True
+                userRes[0].u_session = generateRandomToken(size=15)
+                
+                session.commit()
+            except Exception as e:
+                print("There was an error on generating the reset password token step: " + str(e), flush=True)
+                return {
+                        "success": False,
+                        "message": "An error occured on the server"
+                    }
     
     
 
