@@ -317,10 +317,16 @@ def reset_password(name, new_pass, token) -> dict:
                 pwd = hashpw(newPassBytes, salt_bytes)
                 userRes[0].u_password = pwd
                 
+                userRes[0].u_reset_pass = False
+                
+                sessionRes = reset_session(name, session)
+                
                 session.commit()
                 
+                
                 return dict(success = True,
-                                message = "Password reset successful!"
+                                message = "Password reset successful!",
+                                session = sessionRes,
                             )
                     
         except Exception as e:
