@@ -275,7 +275,7 @@ def reset_session(name, session) -> (str | None):
     except Exception as e:
         print("There was error on the reset session step: " + str(e), flush=True)
         
-def reset_password(name, new_pass, token) -> dict:
+def reset_password(new_pass, token) -> dict:
     """reset password function, generates own session
 
     Args:
@@ -289,7 +289,7 @@ def reset_password(name, new_pass, token) -> dict:
     with db() as session:
         try:
             
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_session == token)))
             
             if len(userRes) < 1:
                 return dict(success = False, 
@@ -369,7 +369,7 @@ def generate_reset_password(name, userRes=None):
                 "message": "Token already sent, check email"
             }
             
-        randomToken = generateRandomToken(size=15)
+        randomToken = generateRandomToken(size=64)
         
         userRes[0].u_reset_pass = True
         userRes[0].u_session = randomToken
