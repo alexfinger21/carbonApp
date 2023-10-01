@@ -183,14 +183,13 @@ def reset_password():
     return json.dumps(db.dbManager.generate_reset_password(username))
 
 @app.route("/api/validate-reset-password", methods=["POST"])
-@api_login_required
-def reset_password():
+def validate_reset_password():
     data = request.get_json(force=True)
     new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
     
     return json.dumps(db.dbManager.reset_password(new_password, data.token))
 
-@app.route("/api/reset-password", methods=["GET"])
+@app.route("/reset-password", methods=["GET"])
 def confirm_reset_password():
     token = request.args.get("token")
     return render_template("resetpassword.html", token=token)
