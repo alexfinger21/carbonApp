@@ -397,15 +397,10 @@ def generate_reset_password(email, userRes=None):
                 }
             
             
-            print('got here', flush=True)
-            print(userRes[0], flush=True)
-            print("TIMEOUT" + userRes[0].u_timeout, flush=True)
-            tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
-            print("TOKEN TIMEOUT" + tokenTimeout, flush=True)
-            print("Yep yep", flush=True)
+            tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) if (userRes[0].u_timeout) else None
             
                 
-            if userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+            if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
                 return {
                     "success": False,
                     "message": "Token already sent, check email"
