@@ -174,15 +174,17 @@ def newAccount():
     return json.dumps(response)
 
 @app.route("/api/reset-password", methods=["POST"])
-@api_login_required
 def reset_password():
     data = request.get_json(force=True)
-    username = re.match("^[a-zA-Z0-9_]+$", data["email"]).group()
+    print(data)
+    email = re.match(
+        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data["email"]).group()
     
-    return json.dumps(db.dbManager.generate_reset_password(username))
+    return json.dumps(db.dbManager.generate_reset_password(email))
 
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
+    print("VALIDATE RESET")
     data = request.get_json(force=True)
     new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
     
@@ -190,6 +192,7 @@ def validate_reset_password():
 
 @app.route("/reset-password", methods=["GET"])
 def confirm_reset_password():
+    print("CONFIRM RESET PASS")
     token = request.args.get("token")
     return render_template("resetpassword.html", token=token)
 
@@ -328,7 +331,7 @@ if __name__ == "__main__":
     app.config['MAIL_USE_SSL'] = True
     app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
     #app.config["SERVER_NAME"] = "skies.green"
-    app.config["SERVER_NAME"] = "127.0.0.1:8080"
+    #app.config["SERVER_NAME"] = "127.0.0.1:8080"
 
     """
     app.config.update(dict(
