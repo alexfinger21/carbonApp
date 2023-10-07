@@ -319,7 +319,7 @@ def reset_password(new_pass, token) -> dict:
                 
                 userRes[0].u_reset_pass = False
                 
-                sessionRes = reset_session(name, session)
+                sessionRes = reset_session(userRes[0].u_name, session)
                 
                 session.commit()
                 
