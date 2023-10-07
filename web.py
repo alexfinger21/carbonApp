@@ -177,7 +177,7 @@ def newAccount():
 @api_login_required
 def reset_password():
     data = request.get_json(force=True)
-    username = re.match("^[a-zA-Z0-9_]+$", data["username"]).group()
+    username = re.match("^[a-zA-Z0-9_]+$", data["email"]).group()
     
     return json.dumps(db.dbManager.generate_reset_password(username))
 

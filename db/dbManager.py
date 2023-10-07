@@ -336,7 +336,7 @@ def reset_password(new_pass, token) -> dict:
             )
         
         
-def generate_reset_password(name, userRes=None):
+def generate_reset_password(email, userRes=None):
     """generates reset password token, creates own session
     
     Args:
@@ -379,7 +379,7 @@ def generate_reset_password(name, userRes=None):
     else: 
         with db() as session:
             try:
-                userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)))
+                userRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == email)))
                 
                 if len(userRes) < 1:
                     return {
@@ -403,8 +403,10 @@ def generate_reset_password(name, userRes=None):
                     
                 userRes[0].u_timeout = datetime.utcnow()
                 userRes[0].u_reset_pass = True
-                userRes[0].u_session = generateRandomToken(size=15)
+                userRes[0].u_session = generateRandomToken(size=64)
                 
+                sendMail(userRes[0].u_email, f"password reset link - LINK({DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
+                  
                 session.commit()
             except Exception as e:
                 print("There was an error on generating the reset password token step: " + str(e), flush=True)
