@@ -120,7 +120,6 @@ def emailPage():
 @app.route('/test', methods=['GET', 'POST'])
 # @login_required
 def test():
-
     return render_template('splash.html')
 
 @app.route("/api/get-gallons-JSON", methods=["GET"])
