@@ -383,6 +383,8 @@ def generate_reset_password(email, userRes=None):
     else: 
         with db() as session:
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == email)))
+            print("\n\nUser res:!!!")
+            print(userRes)
             
             if len(userRes) < 1:
                 return {
