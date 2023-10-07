@@ -396,10 +396,11 @@ def generate_reset_password(email, userRes=None):
                     "message": "Too many users - error"
                 }
             
-            if (userRes[0].u_timeout):
-                tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
-            else:
-                 tokenTimeout = None
+            try:
+                if (userRes[0].u_timeout):
+                    tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+            except: 
+                tokenTimeout = None
             
                 
             if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
