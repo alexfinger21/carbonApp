@@ -345,49 +345,56 @@ def generate_reset_password(email, userRes=None):
     Returns:
         dict: message
     """
-    with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == email)).scalars())
-        print("\n\nUser res :!!!")
-        print(type(userRes[0]))
-        print(userRes[0])
-        
-        if len(userRes) < 1:
-            return {
-                "success": False,
-                "message": "User not found"
-            }
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == email)).scalars())
+            print("\n\nUser res :!!!")
+            print(type(userRes[0]))
+            print(userRes[0])
             
-        if len(userRes) > 1:
-            return {
-                "success": False,
-                "message": "Too many users - error"
-            }
-        tokenTimeout = None
-        if (userRes[0].u_timeout):
-            tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
-        
+            if len(userRes) < 1:
+                return {
+                    "success": False,
+                    "message": "User not found"
+                }
+                
+            if len(userRes) > 1:
+                return {
+                    "success": False,
+                    "message": "Too many users - error"
+                }
+            tokenTimeout = None
+            if (userRes[0].u_timeout):
+                tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
             
-        if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
-            return {
-                "success": False,
-                "message": "Token already sent, check email"
-            }
-        
-        randomToken = generateRandomToken(size=64)
-        
-        userRes[0].u_timeout = datetime.utcnow()
-        userRes[0].u_reset_pass = True
-        userRes[0].u_session = randomToken
-        
-        sendMail(userRes[0].u_email, "Click me to reset your password", link=f"{DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
+                
+            if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+                return {
+                    "success": False,
+                    "message": "Token already sent, check email"
+                }
             
-        session.commit()
+            randomToken = generateRandomToken(size=64)
+            
+            userRes[0].u_timeout = datetime.utcnow()
+            userRes[0].u_reset_pass = True
+            userRes[0].u_session = randomToken
+            
+            sendMail(userRes[0].u_email, "Click me to reset your password", link=f"{DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
+                
+            session.commit()
 
+            return {
+                "success": True,
+                "message": "Email sent"
+            }
+    except Exception as e:
+        print(f"An error occured on the server: {e}")
+        
         return {
-            "success": True,
-            "message": "Email sent"
+                "success": False,
+                "message": "An error occured on the server"
         }
-    
     
 
         
