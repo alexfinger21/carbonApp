@@ -78,7 +78,7 @@ def generate_email_token(user) -> None:
     
     print(user.u_email)
     
-    sendMail(user.u_email, "Your code is " + str(code))
+    sendMail(user.u_email, "Your code is " + str(code), link=False)
 
 def verify_email_token(code, name) -> dict:
     """ verifies email token, creates own session
@@ -379,7 +379,7 @@ def generate_reset_password(email, userRes=None):
         userRes[0].u_reset_pass = True
         userRes[0].u_session = randomToken
         
-        sendMail(userRes[0].u_email, f"password reset link - LINK({DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
+        sendMail(userRes[0].u_email, "Click me to reset your password", link=f"{DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
             
         session.commit()
 
