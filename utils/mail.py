@@ -22,7 +22,7 @@ def createMail(app):
     app.logger.info("CREATED MAIL")
 
 def sendMail(email, content, link=False):
-    new_thread = threading.Thread(target=sendMail_thread, args=(email, content, Link))
+    new_thread = threading.Thread(target=sendMail_thread, args=(email, content, link))
     new_thread.start()
 
 def sendMail_thread(email, code, link):
