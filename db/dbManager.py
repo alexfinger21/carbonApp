@@ -289,7 +289,7 @@ def reset_password(new_pass, token) -> dict:
     with db() as session:
         try:
             
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_session == token)))
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_session == token)).scalars())
             
             if len(userRes) < 1:
                 return dict(success = False, 
