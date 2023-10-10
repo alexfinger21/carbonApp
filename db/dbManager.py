@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from utils.mail import sendMail
 
-#for testing purposes
+# for testing purposes
 if __name__ == "__main__":
     from models import Base, User, Aircraft
 else:
@@ -26,11 +26,13 @@ EXPIRATION_DATE_DAYS = 7
 EMAIL_EXPIRATION_MINUTES = 2
 
 DOMAIN_NAME = "https://skies.green"
-BANNED_NAMES = ["","guest", "greensky", "Guest"]
+BANNED_NAMES = ["", "guest", "greensky", "Guest"]
 BANNED_EMAILS = [""]
 
+
 def generateRandomToken(size=15):
-    return secrets.token_urlsafe(size)[:size] #to truncate
+    return secrets.token_urlsafe(size)[:size]  # to truncate
+
 
 def getSession() -> None:
     """   
@@ -49,20 +51,23 @@ def getSession() -> None:
     db_port = 3306
     database = "test"
     """
-    
-    #Connect to DB
-    
+
+    # Connect to DB
+
     new_engine = sqlalchemy.create_engine(url="mysql+pymysql://{0}:{1}@{2}:{3}/{4}".format(
         db_user, db_password, db_host, db_port, database
     ), echo=False, pool_recycle=60 * 60 * 1/2)
     Base.metadata.create_all(new_engine)
-    
-    #thread-safe session
-    session = scoped_session(sessionmaker(bind=new_engine, expire_on_commit=True))
-    
+
+    # thread-safe session
+    session = scoped_session(sessionmaker(
+        bind=new_engine, expire_on_commit=True))
+
     return session
 
+
 db = getSession()
+
 
 def generate_email_token(user) -> None:
     """ Generates email token for a specified user. 
@@ -70,15 +75,16 @@ def generate_email_token(user) -> None:
         session has to be commited after executing this function
     """
     code = str(int(random.random() * 1_000_000))
-    
-    code = "000000"[0:6-len(code)] + code  #random code
-    
+
+    code = "000000"[0:6-len(code)] + code  # random code
+
     user.u_confirmed_key = code
     user.u_confirmed_on = datetime.utcnow()
-    
+
     print(user.u_email)
-    
+
     sendMail(user.u_email, "Your code is " + str(code), link=False)
+
 
 def verify_email_token(code, name) -> dict:
     """ verifies email token, creates own session
@@ -92,35 +98,36 @@ def verify_email_token(code, name) -> dict:
     """
     with db() as session:
         try:
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
-            
+            userRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_name == name)).scalars())
+
             if len(userRes) < 1:
                 return {"success": False, "message": "Token is invalid!"}
-            
-            withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(minutes = EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
-            
+
+            withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(
+                minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
+
             print(f"WITHIN TIME LIMIT: {withinTimeLimit}")
-            
+
             if userRes[0].u_confirmed_key == code:
                 if withinTimeLimit:
                     userRes[0].u_confirmed = True
                     userRes[0].u_confirmed_key = None
-                    
+
                     new_session = reset_session(name, session)
                     session.commit()
-                    
-                    return {"success": True, "session" : new_session, "message": "Verification successful!"}
+
+                    return {"success": True, "session": new_session, "message": "Verification successful!"}
                 else:
                     generate_email_token(userRes[0])
                     session.commit()
                     return {"success": False, "timeout": True, "message": "Token timed out; check email for new token"}
-            else: 
+            else:
                 return {"success": False, "message": "Token is invalid!"}
         except Exception as e:
             print("There was an error with verifying the user: " + str(e), flush=True)
-            return {"success": False, "passwordError": "An Error Occured on the Server"} 
-            
-    
+            return {"success": False, "passwordError": "An Error Occured on the Server"}
+
 
 def add_user(name=None, mail=None, password=None) -> dict:
     """Adds user to database, creates own session
@@ -137,32 +144,35 @@ def add_user(name=None, mail=None, password=None) -> dict:
         try:
             if not password or type(password) != str:
                 return Exception("password needs to be a string")
-            
-            passwordBytes = password.encode() #encode to UTF-8
+
+            passwordBytes = password.encode()  # encode to UTF-8
             salt = gensalt()
-            
-            hash = hashpw(passwordBytes, salt) #create hash with salt
-            
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
-            emailRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == mail)).scalars())
+
+            hash = hashpw(passwordBytes, salt)  # create hash with salt
+
+            userRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_name == name)).scalars())
+            emailRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_email == mail)).scalars())
 
             if len(userRes) >= 1 or name in BANNED_NAMES:
                 return {"success": False, "usernameError": "Username Already Exists"}
             if len(emailRes) >= 1 or name in BANNED_EMAILS:
                 return {"success": False, "emailError": "Email Already Exists"}
-            
-            new_user = User(u_name=name, u_email=mail, u_password = hash)
-            session.add(new_user)            
+
+            new_user = User(u_name=name, u_email=mail, u_password=hash)
+            session.add(new_user)
             sessionRes = reset_session(name, session)
-            
+
             generate_email_token(new_user)
-            
+
             session.commit()
 
             return {"success": True, "username": name, "email": mail, "session": sessionRes}
         except Exception as e:
             print("There was an error with creating the user: " + str(e), flush=True)
-            return {"success": False, "passwordError": "An Error Occured on the Server"} 
+            return {"success": False, "passwordError": "An Error Occured on the Server"}
+
 
 def check_session(name, user_session) -> dict:
     """checks user session if they're logged in correctly, creates own session
@@ -174,29 +184,32 @@ def check_session(name, user_session) -> dict:
     Returns:
         dict: message
     """
-    
-    if name == "Guest" and user_session == "guest": #guests only
+
+    if name == "Guest" and user_session == "guest":  # guests only
         return {"success": True, "username": name, "email": "Not available"}
     with db() as session:
         try:
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars()) #check if user matches email or username
-            
+            userRes = list(session.execute(sqlalchemy.select(User).where(
+                User.u_name == name)).scalars())  # check if user matches email or username
+
             if len(userRes) < 1:
                 return {"success": False, "message": "User could not be found!"}
             elif userRes[0].u_confirmed == False:
                 return {"success": False, "verify": False}
-            
-            timeoutTime = userRes[0].u_timeout + timedelta(days = EXPIRATION_DATE_DAYS)
-            
+
+            timeoutTime = userRes[0].u_timeout + \
+                timedelta(days=EXPIRATION_DATE_DAYS)
+
             if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow() and not userRes[0].u_reset_pass):
                 return {"success": True, "message": "Session authenticated!"}
             else:
                 return {"success": False, "session": False, "message": "Session is incorrect or expired!"}
         except Exception as e:
-            print("There was an error with checking the session: " + str(e), flush=True)
-            return {"success": False, "message": "An Error Occured on the Server"} 
-                
- 
+            print("There was an error with checking the session: " +
+                  str(e), flush=True)
+            return {"success": False, "message": "An Error Occured on the Server"}
+
+
 def check_user(name, password, session) -> dict:
     """checks if the password is correct, needs a supplied session
 
@@ -208,45 +221,47 @@ def check_user(name, password, session) -> dict:
     Returns:
         dict: message
     """
-    
+
     try:
-        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
+        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (
+            User.u_email == name))).scalars())  # check if user matches email or username
         res = False
-        
+
         if len(userRes) < 1:
             return {"success": False, "usernameError": "Username/Email Does Not Exist"}
         elif len(userRes) > 1:
             return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
-        
-        
-        res = checkpw(password.encode(), userRes[0].u_password) #check if password matches with salt, encode converts to utf-8
+
+        # check if password matches with salt, encode converts to utf-8
+        res = checkpw(password.encode(), userRes[0].u_password)
 
         if (res):
-            if userRes[0].u_confirmed == False: # if user is not verified, send new email
+            if userRes[0].u_confirmed == False:  # if user is not verified, send new email
                 generate_email_token(userRes[0])
                 session.commit()
                 return {
-                        "success": False, 
-                        "verify": False, 
-                        "email": userRes[0].u_email, 
-                        "username": userRes[0].u_name, 
-                        "message": "Account not verified!"
-                    }
+                    "success": False,
+                    "verify": False,
+                    "email": userRes[0].u_email,
+                    "username": userRes[0].u_name,
+                    "message": "Account not verified!"
+                }
             if userRes[0].u_reset_pass == True:
                 return {
-                        "success": False, 
-                        "password-reset": False, 
-                        "email": userRes[0].u_email, 
-                        "username": userRes[0].u_name, 
-                        "message": "The password needs to be reset"
-                    }
+                    "success": False,
+                    "password-reset": False,
+                    "email": userRes[0].u_email,
+                    "username": userRes[0].u_name,
+                    "message": "The password needs to be reset"
+                }
             return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
-        
-        return {"success": False, "passwordError": "Username or Password is Incorrect" }
+
+        return {"success": False, "passwordError": "Username or Password is Incorrect"}
     except Exception as e:
         print("There was an error on checking user step: " + str(e), flush=True)
-        return {"success": False, "passwordError": "An Error Occured on the Server" }
-        
+        return {"success": False, "passwordError": "An Error Occured on the Server"}
+
+
 def reset_session(name, session) -> (str | None):
     """resets user's session, needs session
 
@@ -257,24 +272,27 @@ def reset_session(name, session) -> (str | None):
     Returns:
         str or none: if generated successfully, returns new session, if fails returns nothing
     """
-    
+
     try:
-        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (User.u_email == name))).scalars()) #check if user matches email or username
-        
-        if len(userRes) > 1: return "There's a bug - More than 1 result returned"
-        
+        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (
+            User.u_email == name))).scalars())  # check if user matches email or username
+
+        if len(userRes) > 1:
+            return "There's a bug - More than 1 result returned"
+
         timestamp = datetime.utcnow()
-        
+
         userRes[0].u_timeout = timestamp
-        
+
         sessionRes = str(uuid4())
-        
+
         userRes[0].u_session = sessionRes
-        
+
         return sessionRes
     except Exception as e:
         print("There was error on the reset session step: " + str(e), flush=True)
-        
+
+
 def reset_password(new_pass, token) -> dict:
     """reset password function, generates own session
 
@@ -288,57 +306,59 @@ def reset_password(new_pass, token) -> dict:
     """
     with db() as session:
         try:
-            
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_session == token)).scalars())
-            
+
+            userRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_session == token)).scalars())
+
             if len(userRes) < 1:
-                return dict(success = False, 
-                            message = "Couldn't find user!"
-                        )
+                return dict(success=False,
+                            message="Couldn't find user!"
+                            )
             if len(userRes) > 1:
-                return dict(success = False, 
-                            message = f"Server error - count = {len(userRes)}"
-                        )
-                
-            timeout_time = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
-            
+                return dict(success=False,
+                            message=f"Server error - count = {len(userRes)}"
+                            )
+
+            timeout_time = userRes[0].u_timeout + \
+                timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+
             if (userRes[0].u_reset_pass == False or datetime.utcnow() > timeout_time):
                 generate_reset_password(userRes[0].u_name, userRes=userRes)
                 session.commit()
-                
-                return dict(success = False,
-                                message = "password reset timeout, check email for new code"
+
+                return dict(success=False,
+                            message="password reset timeout, check email for new code"
                             )
-            
+
             if (token == userRes[0].u_session):
                 salt_bytes = gensalt()
                 newPassBytes = new_pass.encode()
-                
+
                 pwd = hashpw(newPassBytes, salt_bytes)
                 userRes[0].u_password = pwd
-                
+
                 userRes[0].u_reset_pass = False
-                
+
                 sessionRes = reset_session(userRes[0].u_name, session)
-                
+
                 session.commit()
-                
-                
-                return dict(success = True,
-                                message = "Password reset successful!",
-                                session = sessionRes,
+
+                return dict(success=True,
+                            message="Password reset successful!",
+                            session=sessionRes,
                             )
-                    
+
         except Exception as e:
-            print("There was an error at resetting the password step: " + str(e), flush=True)
-            return dict(success = False, 
-                message = "Server error"
-            )
-        
-        
+            print("There was an error at resetting the password step: " +
+                  str(e), flush=True)
+            return dict(success=False,
+                        message="Server error"
+                        )
+
+
 def generate_reset_password(email, userRes=None):
     """generates reset password token, creates own session
-    
+
     Args:
         email (str): email of user
 
@@ -347,17 +367,18 @@ def generate_reset_password(email, userRes=None):
     """
     try:
         with db() as session:
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_email == email)).scalars())
+            userRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_email == email)).scalars())
             print("\n\nUser res :!!!")
             print(type(userRes[0]))
             print(userRes[0])
-            
+
             if len(userRes) < 1:
                 return {
                     "success": False,
                     "message": "User not found"
                 }
-                
+
             if len(userRes) > 1:
                 return {
                     "success": False,
@@ -365,23 +386,24 @@ def generate_reset_password(email, userRes=None):
                 }
             tokenTimeout = None
             if (userRes[0].u_timeout):
-                tokenTimeout = userRes[0].u_timeout + timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
-            
-                
+                tokenTimeout = userRes[0].u_timeout + \
+                    timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+
             if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
                 return {
                     "success": False,
                     "message": "Token already sent, check email"
                 }
-            
+
             randomToken = generateRandomToken(size=64)
-            
+
             userRes[0].u_timeout = datetime.utcnow()
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
-            
-            sendMail(userRes[0].u_email, "Click me to reset your password", link=f"{DOMAIN_NAME + '/reset-password?rt=' + randomToken})")
-                
+
+            sendMail(userRes[0].u_email, "Click me to reset your password",
+                     link="greenskies://ForgotPassword" + randomToken)
+
             session.commit()
 
             return {
@@ -390,14 +412,13 @@ def generate_reset_password(email, userRes=None):
             }
     except Exception as e:
         print(f"An error occured on the server: {e}")
-        
-        return {
-                "success": False,
-                "message": "An error occured on the server"
-        }
-    
 
-        
+        return {
+            "success": False,
+            "message": "An error occured on the server"
+        }
+
+
 def login(name, password) -> dict:
     """logs in the user, starts own session
 
@@ -419,6 +440,7 @@ def login(name, password) -> dict:
             loginResult["session"] = sessionRes
         return loginResult
 
+
 def change_param(user, param_name, new_val) -> None:
     """changes parameter of user
 
@@ -427,10 +449,12 @@ def change_param(user, param_name, new_val) -> None:
         param_name (str): name of parameter
         new_val (any): new value to set the parameter to
     """
-    try: 
+    try:
         user[param_name] = new_val
     except Exception as e:
-        print("There was an error in changing parameter of user: " + str(e), flush=True)
+        print("There was an error in changing parameter of user: " +
+              str(e), flush=True)
+
 
 def logout(name, session_val) -> dict:
     """_logs out user, creates own session
@@ -444,7 +468,8 @@ def logout(name, session_val) -> dict:
     """
     with db() as session:
         try:
-            userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) & (User.u_session == session_val))).scalars())
+            userRes = list(session.execute(sqlalchemy.select(User).where(
+                (User.u_name == name) & (User.u_session == session_val))).scalars())
             if len(userRes) == 1:
                 userRes[0].u_timeout = None
                 userRes[0].u_session = None
@@ -459,7 +484,8 @@ def logout(name, session_val) -> dict:
             }
         except Exception as e:
             print("There was an error on logging out the user: " + str(e), flush=True)
-            return {"success": False, "message": "An Error Occured on the Server" }
+            return {"success": False, "message": "An Error Occured on the Server"}
+
 
 def getGallonsPerHourJSON():
     """gets the DB gallons per hour
@@ -472,7 +498,8 @@ def getGallonsPerHourJSON():
             res = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
             return res
         except Exception as e:
-            print("There was an error retrieving gallons per hour: " + str(e), flush=True)
+            print("There was an error retrieving gallons per hour: " +
+                  str(e), flush=True)
             return list()
 
 
@@ -487,7 +514,8 @@ def getAircraftInfo(code) -> dict:
     """
     with db() as session:
         try:
-            aircraftRes = list(session.execute(sqlalchemy.select(Aircraft).where( Aircraft.Code == code )).scalars())
+            aircraftRes = list(session.execute(sqlalchemy.select(
+                Aircraft).where(Aircraft.Code == code)).scalars())
             if len(aircraftRes) == 1:
                 return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CPH": aircraftRes[0].CostPerHour, "GallonsPerHour": aircraftRes[0].GallonsPerHour}
             return {"success": False, "message": "An Error Occured on the Server"}
@@ -495,6 +523,6 @@ def getAircraftInfo(code) -> dict:
             print("There was an error retrieving aircraft: " + str(e), flush=True)
             return {"success": False, "message": "An Error Occured on the Server"}
 
-#print(login("cdx9933@gmail.com", "123"))
-#print(add_user(name="ggg", mail="cdx9933@gmail.com", password="ggg"))
-#print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
+# print(login("cdx9933@gmail.com", "123"))
+# print(add_user(name="ggg", mail="cdx9933@gmail.com", password="ggg"))
+# print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
