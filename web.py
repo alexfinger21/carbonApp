@@ -13,7 +13,7 @@ from utils.mail import createMail, sendMail
 
 from operator import itemgetter
 
-from flask import render_template, g
+from flask import render_template, g, url_for
 from flask import request
 from flask import Response
 from flask import redirect
@@ -193,7 +193,11 @@ def validate_reset_password():
 @app.route("/reset-password", methods=["GET"])
 def confirm_reset_password():
     print("CONFIRM RESET PASS")
-    token = request.args.get("token")
+    token = request.args.get("token") if request.args.get("token") else "null"
+    
+    if (token == None):
+        return redirect(url_for("/"))
+    
     return render_template("resetpassword.html", token=token)
 
 @app.route("/api/validate", methods=["POST"])
