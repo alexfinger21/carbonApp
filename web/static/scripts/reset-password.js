@@ -1,7 +1,7 @@
 window.addEventListener("load", () => {
     const url = document.getElementsByTagName("a")[0]
     console.log(url)
-    //window.location.replace(url.getAttribute("href"))
+    window.location.replace(url.getAttribute("href"))
     setTimeout(() => {
         
     }, 1000)
