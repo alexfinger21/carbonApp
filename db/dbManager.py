@@ -389,7 +389,7 @@ def generate_reset_password(email, userRes=None):
                 tokenTimeout = userRes[0].u_timeout + \
                     timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
-            #if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+            # if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
             #    return {
             #        "success": False,
             #        "message": "Token already sent, check email"
@@ -401,12 +401,8 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
-            print("LINK: ")
-
-            print(f"{'greenskies://ForgotPassword/' + randomToken}")
-
             sendMail(userRes[0].u_email, "Click me to reset your password",
-                     link=f"{'greenskies://ForgotPassword/' + randomToken}")
+                     link=f"{'https://skies.green/reset-password?token=' + randomToken}")
 
             session.commit()
 
