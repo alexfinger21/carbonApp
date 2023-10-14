@@ -7,6 +7,9 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
+from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
+EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME
+
 import secrets
 import random
 
@@ -22,12 +25,7 @@ else:
 
 load_dotenv()
 
-EXPIRATION_DATE_DAYS = 7
-EMAIL_EXPIRATION_MINUTES = 2
 
-DOMAIN_NAME = "https://skies.green"
-BANNED_NAMES = ["", "guest", "greensky", "Guest"]
-BANNED_EMAILS = [""]
 
 
 def generateRandomToken(size=15):
@@ -402,7 +400,7 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_session = randomToken
 
             sendMail(userRes[0].u_email, "Click me to reset your password",
-                     link=f"{'https://skies.green/reset-password?token=' + randomToken}")
+                     link=f"{'https:/'+ DOMAIN_NAME + '/reset-password?token=' + randomToken}")
 
             session.commit()
 
