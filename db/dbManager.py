@@ -389,11 +389,11 @@ def generate_reset_password(email, userRes=None):
                 tokenTimeout = userRes[0].u_timeout + \
                     timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
-            if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
-                return {
-                    "success": False,
-                    "message": "Token already sent, check email"
-                }
+            #if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+            #    return {
+            #        "success": False,
+            #        "message": "Token already sent, check email"
+            #    }
 
             randomToken = generateRandomToken(size=64)
 
