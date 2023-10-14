@@ -33,7 +33,7 @@ def sendMail_thread(email, code, link):
     with APP.app_context():
         try:
             msg = Message(subject="Verify Email for Green Skies", sender = os.getenv("MAIL_USERNAME"), recipients=[email])
-            msg.html = render_template("email.html", code=code, link=link, what="https://www.w3schools.com")
+            msg.html = render_template("email.html", code=code, link=link, what="greenskies://Homepage/123")
 
              #to use images in the email it's necessary to add them as attachments with a content-id
 
