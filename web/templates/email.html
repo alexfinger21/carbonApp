@@ -358,7 +358,9 @@
                         <td valign="top" class="pc-font-alt" style="mso-line-height: exactly;line-height: 34px;letter-spacing: -0.4px;font-family: 'Montserrat', Helvetica, Arial, sans-serif;font-size: 24px;font-weight: 500;color: #151515;">
                          <div>
                             {% if link %}
-                                <a href="{{what}}">Reset password</a> 
+                                <form action="greenskies://Homepage/123" method="get">
+                                    <input type="submit" value="Reset Password"/>
+                                </form>
                             {% else %}
                                 <span>{{code}}</span>
                             {% endif %}
