@@ -401,8 +401,12 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
+            print("LINK: ")
+
+            print(f"{'greenskies://ForgotPassword' + randomToken}")
+
             sendMail(userRes[0].u_email, "Click me to reset your password",
-                     link=f"{'greenskies://ForgotPassword' + randomToken})")
+                     link=f"{'greenskies://ForgotPassword' + randomToken}")
 
             session.commit()
 
