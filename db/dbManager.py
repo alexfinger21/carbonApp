@@ -400,7 +400,7 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_session = randomToken
 
             sendMail(userRes[0].u_email, "Click me to reset your password",
-                     link=f"{'https:/skies.green' + '/reset-password?token=' + randomToken}")
+                     link=f"{'https:/'+ DOMAIN_NAME + '/reset-password?token=' + randomToken}")
 
             session.commit()
 
