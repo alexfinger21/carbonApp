@@ -403,10 +403,10 @@ def generate_reset_password(email, userRes=None):
 
             print("LINK: ")
 
-            print(f"{'greenskies://ForgotPassword' + randomToken}")
+            print(f"{'greenskies://ForgotPassword/' + randomToken}")
 
             sendMail(userRes[0].u_email, "Click me to reset your password",
-                     link=f"{'greenskies://ForgotPassword' + randomToken}")
+                     link=f"{'greenskies://ForgotPassword/' + randomToken}")
 
             session.commit()
 
