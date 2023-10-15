@@ -245,13 +245,8 @@ def check_user(name, password, session) -> dict:
                     "message": "Account not verified!"
                 }
             if userRes[0].u_reset_pass == True:
-                return {
-                    "success": False,
-                    "password-reset": False,
-                    "email": userRes[0].u_email,
-                    "username": userRes[0].u_name,
-                    "message": "The password needs to be reset"
-                }
+                userRes[0].u_reset_pass = False
+                
             return {"success": True, "username": userRes[0].u_name, "email": userRes[0].u_email}
 
         return {"success": False, "passwordError": "Username or Password is Incorrect"}
