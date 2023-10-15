@@ -83,7 +83,7 @@ def generate_email_token(user) -> None:
 
     print(user.u_email)
 
-    sendMail(user.u_email, "Your code is " + str(code), link=False)
+    sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies")
 
 
 def verify_email_token(code, name) -> dict:
@@ -371,9 +371,6 @@ def generate_reset_password(email, userRes=None):
         with db() as session:
             userRes = list(session.execute(sqlalchemy.select(
                 User).where(User.u_email == email)).scalars())
-            print("\n\nUser res :!!!")
-            print(type(userRes[0]))
-            print(userRes[0])
 
             if len(userRes) < 1:
                 return {
@@ -386,16 +383,15 @@ def generate_reset_password(email, userRes=None):
                     "success": False,
                     "message": "Too many users - error"
                 }
-            tokenTimeout = None
-            if (userRes[0].u_timeout):
-                tokenTimeout = userRes[0].u_timeout + \
-                    timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
+                
+            tokenTimeout = userRes[0].u_timeout + \
+            timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
-            # if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
-            #    return {
-            #        "success": False,
-            #        "message": "Token already sent, check email"
-            #    }
+            if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
+                return {
+                    "success": False,
+                    "message": "Token already sent, check email"
+                }
 
             randomToken = generateRandomToken(size=64)
 
@@ -403,8 +399,8 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
-            sendMail(userRes[0].u_email, "Click me to reset your password",
-                     link=f"{'https://'+ DOMAIN_NAME + '/reset-password?token=' + randomToken}")
+            sendMail(userRes[0].u_email, "Click me to reset your password", subject="Greenskies Reset Password",
+                     link=f"https://{DOMAIN_NAME}/reset-password?token={randomToken}&username={userRes[0].u_name}")
 
             session.commit()
 
