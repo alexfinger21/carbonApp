@@ -1,16 +1,26 @@
 window.addEventListener("load", () => {
     const url = document.getElementsByTagName("a")[0]
-    console.log(url)
-    window.location.replace(url.getAttribute("href"))
-    setTimeout(() => {
-        
-    }, 1000)
+    const txt = document.getElementById("no-redirect")
 
-    /*
-    url.addEventListener("click", () => {
-        console.log("clicked")
-    })
-    */
+    url.style.display = "none"
+    window.location.replace(url.getAttribute("href"))
+
+    let i = 3
+
+    txt.innerText = "If you aren't redirected to the app in " + i + " seconds, a link will appear to take you to the app"
+
+    intervalID = setInterval(() => {
+        --i
+        txt.innerText = "If you aren't redirected to the app in " + i + " seconds, a link will appear to take you to the app"
+        
+        console.log(i)
+
+        if (i == 0) {
+            txt.style.display = "none"
+            clearInterval(intervalID)
+            url.style.display = "inline-block"
+        }
+    }, 1000)
 })
 
 console.log("got here")
