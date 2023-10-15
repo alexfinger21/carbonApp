@@ -195,8 +195,8 @@ def confirm_reset_password():
     print("CONFIRM RESET PASS")
     token = request.args.get("token") if request.args.get("token") else "null"
     
-    if (token == None):
-        return redirect(url_for("/"))
+    if (token == "null"):
+        return redirect("/")
     
     return render_template("resetpassword.html", token=token)
 
