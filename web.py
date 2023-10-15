@@ -194,11 +194,12 @@ def validate_reset_password():
 def confirm_reset_password():
     print("CONFIRM RESET PASS")
     token = request.args.get("token") if request.args.get("token") else "null"
+    username = request.args.get("username") if request.args.get("username") else "null"
     
-    if (token == "null"):
+    if (token == "null" or username == "null"):
         return redirect("/")
     
-    return render_template("resetpassword.html", token=token)
+    return render_template("resetpassword.html", token=token, username=username)
 
 @app.route("/api/validate", methods=["POST"])
 @api_login_required
