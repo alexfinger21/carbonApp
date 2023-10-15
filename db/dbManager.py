@@ -7,6 +7,8 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
+import traceback #debugging
+
 from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
 EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME
 
@@ -321,7 +323,8 @@ def reset_password(new_pass, token) -> dict:
                 timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
             if (userRes[0].u_reset_pass == False or datetime.utcnow() > timeout_time):
-                generate_reset_password(userRes[0].u_name, userRes=userRes)
+                print("lets cook ")
+                generate_reset_password(userRes[0].u_email, userRes=userRes)
                 session.commit()
 
                 return dict(success=False,
@@ -347,6 +350,7 @@ def reset_password(new_pass, token) -> dict:
                             )
 
         except Exception as e:
+            traceback.print_exc()
             print("There was an error at resetting the password step: " +
                   str(e), flush=True)
             return dict(success=False,
@@ -409,6 +413,7 @@ def generate_reset_password(email, userRes=None):
                 "message": "Email sent"
             }
     except Exception as e:
+        traceback.print_exc()
         print(f"An error occured on the server: {e}")
 
         return {
