@@ -7,11 +7,11 @@ window.addEventListener("load", () => {
 
     let i = 3
 
-    txt.innerText = "If you aren't redirected to the app in " + i + " seconds, a link will appear to take you to the app"
+    txt.innerText = "If you aren't redirected to the app in " + i + (i == 1 ? " second" : " seconds") + ", a link will appear to take you to the app"
 
     intervalID = setInterval(() => {
         --i
-        txt.innerText = "If you aren't redirected to the app in " + i + " seconds, a link will appear to take you to the app"
+        txt.innerText = "If you aren't redirected to the app in " + i + (i == 1 ? " second" : " seconds") + ", a link will appear to take you to the app"
         
         console.log(i)
 
