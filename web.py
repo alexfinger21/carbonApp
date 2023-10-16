@@ -196,6 +196,8 @@ def confirm_reset_password():
     token = request.args.get("token") if request.args.get("token") else "null"
     username = request.args.get("username") if request.args.get("username") else "null"
     
+    print(token, username)
+    
     if (token == "null" or username == "null"):
         return redirect("/")
     

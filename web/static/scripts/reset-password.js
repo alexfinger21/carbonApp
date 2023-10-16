@@ -1,5 +1,5 @@
 window.addEventListener("load", () => {
-    const url = document.getElementsByTagName("a")[0]
+    const url = document.getElementById("open-app-link")
     const txt = document.getElementById("no-redirect")
 
     url.style.display = "none"
