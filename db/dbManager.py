@@ -334,6 +334,8 @@ def reset_password(new_pass, token) -> dict:
                 userRes[0].u_password = pwd
 
                 userRes[0].u_reset_pass = False
+                
+                userRes[0].u_updated_at = datetime.utcnow()
 
                 sessionRes = reset_session(userRes[0].u_name, session)
 
