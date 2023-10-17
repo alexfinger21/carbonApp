@@ -7,6 +7,8 @@ from os import getenv
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
+from sqlalchemy.sql import text
+
 import traceback #debugging
 
 from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
@@ -484,6 +486,28 @@ def logout(name, session_val) -> dict:
             print("There was an error on logging out the user: " + str(e), flush=True)
             return {"success": False, "message": "An Error Occured on the Server"}
 
+
+def getAircraftPricing(valStart, valEnd):
+    """gets current aircraft pricing, exclusive (Creates own session)
+
+    Args:
+        valStart (int): index from which to return values
+        valEnd (int): index from which to end returning values
+    """
+    
+    if (valStart >= valEnd):
+        return {
+            "success": False,
+            "message": "valStart smaller than or equal to valEnd"
+        }
+        
+    with db() as session:
+        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {valStart}, {valEnd-valStart};")) #normal for loop
+        
+        for row in res:
+            print(row, flush=True)
+        
+        
 
 def getGallonsPerHourJSON():
     """gets the DB gallons per hour

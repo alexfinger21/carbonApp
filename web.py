@@ -108,6 +108,7 @@ def default():
 # @login_required
 def default():
     #new splash
+    
     return render_template('splash.html')
 
 
@@ -325,6 +326,7 @@ def lookup():
 
 
 if __name__ == "__main__":
+
 
     app.config["SESSION_PERMANENT"] = True
     app.config["SESSION_TYPE"] = "filesystem"
