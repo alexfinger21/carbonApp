@@ -1,0 +1,182 @@
+/* HEADER UTIL
+<!--HTML !-->
+{{utils.header()}} */
+
+
+#header-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: #73A566;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    height: 5vh;
+    margin: 0;
+}
+
+#header-title-container {
+    display: flex;
+    flex-direction: row;
+    flex: 2;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
+    padding-left: 5%;
+}
+
+#header-logo-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+}
+
+#header-logo-container::after {
+    display: block;
+    position: absolute;
+    top: 5vh;
+    height: 2px;
+    width: 0vh;
+    background-color: #FFF;
+    content: "";
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+}
+
+#header-logo-container:hover {
+    --headerLabelFontFamily: "montserrat-bold";
+    cursor:pointer;
+}
+
+#header-logo-container:hover::after {
+    width: 19vh;
+}
+
+#header-logo-image {
+    display: block;
+    height: 5vh;
+    aspect-ratio: 1.0335;
+    background-size: contain;
+}
+
+
+.header-label {
+    all: unset;
+    font-size: var(--headerTextSize);
+    color: #FFFFFF;
+    font-family: var(--headerLabelFontFamily);
+}
+
+#header-links-container {
+    display: flex;
+    flex: 3;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    padding-left: 5%;
+}
+
+.header-button {
+    all:unset;
+    font-size: var(--headerTextSize);
+    width: 100%;
+    color: #FFFFFF;
+    font-family: montserrat;
+    transition: all 0.5s;
+}
+
+.header-button::after {
+    display: block;
+    position: relative;
+    height: 2px;
+    width: 0vh;
+    background-color: #FFF;
+    content: "";
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+}
+
+.header-button:hover {
+    cursor:pointer;
+}
+
+.header-button:hover::after {
+    width: var(--underline);
+}
+
+.header-button:hover {
+    font-family: montserrat-medium;
+}
+
+
+
+/* BUTTON UTIL
+<!-- HTML !-->
+<button class="button-30" role="button">Button 30</button> */
+.btn-56,
+.btn-56 *,
+.btn-56 :after,
+.btn-56 :before,
+.btn-56:after,
+.btn-56:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+.btn-56 {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  background-color: #fff;
+  background-image: none;
+  color: #000;
+  cursor: pointer;
+  font-family: var(--headerLabelFontFamily);
+  font-size: 100%;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  padding: 0;
+}
+.btn-56:disabled {
+  cursor: default;
+}
+.btn-56:-moz-focusring {
+  outline: auto;
+}
+.btn-56 svg {
+  display: block;
+  vertical-align: middle;
+}
+.btn-56 [hidden] {
+  display: none;
+}
+.btn-56 {
+  border-radius: var(--buttonRadius);
+  aspect-ratio: 5;
+  box-sizing: border-box;
+  display: block;
+  font-weight: 900;
+  -webkit-mask-image: none;
+  overflow: hidden;
+  position: relative;
+  text-transform: uppercase;
+}
+.btn-56:hover {
+
+}
+.btn-56:active {
+    -webkit-animation: pulse 0.5s;
+    animation: pulse 0.5s;
+    box-shadow: 0 0 0 2em transparent;
+  }
+@-webkit-keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 #fff;
+  }
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 #fff;
+  }
+}

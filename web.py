@@ -27,6 +27,8 @@ from flask_sqlalchemy import SQLAlchemy
 
 from dotenv import load_dotenv
 
+import stripe
+
 import json
 
 import db
@@ -182,6 +184,13 @@ def newAccount():
 
 @app.route("/api/get-pubkey", methods=["POST"])
 def get_pkey():
+    return json.dumps(dict(pubkey=str(os.getenv("PUBLISHABLE_KEY"))))
+
+@app.route("/api/request-payment", methods=["POST"])
+def request_payment():
+    stripe.PaymentIntent.create(
+        amount=20
+    )
     return json.dumps(dict(pubkey=str(os.getenv("PUBLISHABLE_KEY"))))
 
 @app.route("/api/reset-password", methods=["POST"])
@@ -369,6 +378,6 @@ if __name__ == "__main__":
 
     
     createMail(app)
-    app.run(host="0.0.0.0", port=8080, debug=False)
+    app.run(host="0.0.0.0", port=8080, debug=True)
     
     
