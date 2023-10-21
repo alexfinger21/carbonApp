@@ -182,7 +182,7 @@ def newAccount():
 
 @app.route("/api/get-pubkey", methods=["POST"])
 def get_pkey():
-    return json.dumps(dict(pkey=str(os.getenv("PUBLISHABLE_KEY"))))
+    return json.dumps(dict(pubkey=str(os.getenv("PUBLISHABLE_KEY"))))
 
 @app.route("/api/reset-password", methods=["POST"])
 def reset_password():
