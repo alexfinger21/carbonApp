@@ -441,7 +441,7 @@ def login(name, password) -> dict:
         return loginResult
 
 
-def change_param(user, param_name, new_val) -> None:
+def change_user_param(user, param_name, new_val) -> None:
     """changes parameter of user
 
     Args:
@@ -455,6 +455,21 @@ def change_param(user, param_name, new_val) -> None:
         print("There was an error in changing parameter of user: " +
               str(e), flush=True)
 
+def change_aircraft_param(plane, param_name, new_val) -> None:
+    """changes parameter of aircraft
+    Args:
+        user (models.Aircraft): plane provided by database
+        param_name (str): name of parameter
+        new_val (any): new value to set the parameter to
+    """
+    
+    try:
+        plane[param_name] = new_val
+    except Exception as e:
+        print("There was an exception in changing parameter of aircraft: " +
+                str(e), flush=True)
+    
+    
 
 def logout(name, session_val) -> dict:
     """_logs out user, creates own session
@@ -544,6 +559,24 @@ def getAircraftInfo(code) -> dict:
         except Exception as e:
             print("There was an error retrieving aircraft: " + str(e), flush=True)
             return {"success": False, "message": "An Error Occured on the Server"}
+
+def changeAircraftInfo(aircraft_id, param_name, new_val) -> dict:
+    """changes aircraft info, creates own session
+    Args:
+        aircraft_id (int): aircraft id
+        param_name (str): name of parameter to change
+        new_val (any): value to change to
+    """
+
+    with db() as session:
+        try:
+            aircraftRes = list(session.execute(sqlalchemy.select(Aircraft).where(Aircraft.Code == aircraft_id)).scalars())
+
+            if len(aircraftRes) < 1:
+                return {}
+        except Exception as e:
+            pass
+
 
 # print(login("cdx9933@gmail.com", "123"))
 # print(add_user(name="ggg", mail="cdx9933@gmail.com", password="ggg"))
