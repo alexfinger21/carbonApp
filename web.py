@@ -180,7 +180,7 @@ def newAccount():
 
     return json.dumps(response)
 
-@app.route("/api/get-pkey", methods=["POST"])
+@app.route("/api/get-pubkey", methods=["POST"])
 def get_pkey():
     return json.dumps(dict(pkey=str(os.getenv("PUBLISHABLE_KEY"))))
 
