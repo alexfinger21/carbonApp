@@ -1,0 +1,106 @@
+@font-face {
+    font-family: montserrat;
+    src: url(fonts/Montserrat-Regular.ttf);
+}
+
+@font-face {
+    font-family: montserrat-medium;
+    src: url(fonts/Montserrat-Medium.ttf);
+}
+
+@font-face {
+    font-family: montserrat-semibold;
+    src: url(fonts/Montserrat-SemiBold.ttf);
+}
+
+@font-face {
+    font-family: montserrat-bold;
+    src: url(fonts/Montserrat-Bold.ttf);
+}
+
+@font-face {
+    font-family: montserrat-black;
+    src: url(fonts/Montserrat-Black.ttf);
+}
+
+body {
+    background-color: #FFF;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+#splash-container1 {
+    display: block;
+    width: 100vw;
+    height: min(55vw, 40vh);
+    background: url("/images/splashwallpaper.jpg"), #CCC;
+    background-blend-mode:multiply;
+    background-size: cover;
+    background-position-x: 50%;
+    background-position-y: 40%;
+    margin-top: 0;
+}
+
+#splash-title-container {
+    display: inline-block;
+    position: relative;
+    z-index: 20;
+    width: 100vw;
+    height: 20vh;
+    border-width: 2px;
+    /*mask: linear-gradient(to top, transparent, black 35%); */
+}
+
+#splash-title-container::after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 60vw;
+    height: 25vh;
+    transform: translateX(20vw) translateY(-2.5vh);
+    mask: radial-gradient(black 35%, black 10%, black 0%);
+    -webkit-mask: radial-gradient(black 30%, transparent 60%);
+    backdrop-filter: blur(5px);
+}
+
+
+#splash-container1-title {
+    display: inline-block;
+    position: relative;
+    z-index: 99;
+    width: 100%;
+    text-align: center;
+    font-size: var(--titleTextSize);
+    font-family: montserrat-bold;
+    color: #FFF;
+    margin-bottom: 0;
+}
+
+#splash-container1-subtitle {
+    display: inline-block;
+    position: relative;
+    z-index: 99;
+    width: 100%;
+    text-align: center;
+    font-size: var(--subtitleTextSize);
+    font-family: montserrat-semibold;
+    color: #FFF;
+    margin-top: 0;
+}
+
+#splash-button-container {
+    display: flex;
+    margin-top: 5vw;
+    width: 100%;
+    justify-content: center;
+    gap: 4vw;
+}
+
+#splash-button-container button {
+    z-index: 20;
+}
