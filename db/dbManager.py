@@ -112,7 +112,7 @@ def verify_email_token(code, name) -> dict:
             print(f"WITHIN TIME LIMIT: {withinTimeLimit}")
 
             if userRes[0].u_confirmed_key == code:
-                if True: #withinTimeLimit:
+                if withinTimeLimit: 
                     userRes[0].u_confirmed = True
                     userRes[0].u_confirmed_key = None
 
