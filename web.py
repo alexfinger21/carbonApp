@@ -37,9 +37,9 @@ apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 apiKey = os.getenv("API_KEY")
 
 app = flask.Flask(__name__,
-                  static_url_path='',
-                  static_folder='web/static',
-                  template_folder='web/templates')
+                  static_url_path="",
+                  static_folder="web/static",
+                  template_folder="web/templates")
 
 with app.app_context():
     pass
@@ -77,15 +77,6 @@ def findAircraftCode(flights):
             return str(flight["aircraft_type"])
     return None
 
-
-@app.route('/api/logout', methods=["POST"])
-@api_login_required
-def logout():
-    data = request.get_json(force=True)
-    print(data)
-    logout_res = db.dbManager.logout(data.get("username"), data.get("session"))
-    return json.dumps(logout_res)
-
 """
 @app.route('/', methods=['GET', 'POST'])
 # @login_required
@@ -103,25 +94,31 @@ def default():
     return render_template('examples.html', qr=qr)
 """
 
+@app.errorhandler(404)
 
-@app.route('/', methods=['GET', 'POST'])
+def not_found(e):
+    return render_template("splash.html")
+
+@app.route("/", methods=["GET", "POST"])
 # @login_required
 def default():
     #new splash
-    
-    return render_template('splash.html')
+    return render_template("splash.html")
 
 
-@app.route('/email', methods=['GET', 'POST'])
+@app.route("/email", methods=["GET", "POST"])
 # @login_required
 def emailPage():
     print(sendMail("thedarthdot@gmail.com", "654321"))
-    return render_template('email.html', code="696969")
+    return render_template("email.html", code="696969")
 
-@app.route('/test', methods=['GET', 'POST'])
-# @login_required
-def test():
-    return render_template('splash.html')
+@app.route("/api/logout", methods=["POST"])
+@api_login_required
+def logout():
+    data = request.get_json(force=True)
+    print(data)
+    logout_res = db.dbManager.logout(data.get("username"), data.get("session"))
+    return json.dumps(logout_res)
 
 @app.route("/api/get-gallons-JSON", methods=["GET"])
 @api_login_required
@@ -133,13 +130,17 @@ def remoteLogin():
     data = request.get_json(force=True)
     if data == None:
         return {"success": False, "username": "Issue sending data"}
-    if data["username"] == None or data["username"] == "":
+    if data.get("username") == None or data.get("username") == "":
         return {"success": False, "username": "Username cannot be empty"}
-    if data["password"] == None or data["password"] == "":
+    if data.get("password") == None or data.get("password") == "":
         return {"success": False, "password": "Password cannot be empty"}
-    username = re.match("^[a-zA-Z0-9@.]+$", data["username"]).group()
-    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
-    response = db.dbManager.login(name=username, password=password)
+    username = re.match("^[a-zA-Z0-9@.]+$", data.get("username"))
+    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
+    
+    if (username == None or password == None):
+        return {"success": False, "password": "Password or username cannot be empty"}
+    
+    response = db.dbManager.login(name=username.group(), password=password.group())
 
     return json.dumps(response)
 
@@ -147,57 +148,68 @@ def remoteLogin():
 @app.route("/api/confirm-account", methods=["POST"])
 def confirm_account():
     data = request.get_json(force=True)
-    if data["code"] == None or data["username"] == None:
+    if data.get("code") == None or data.get("username") == None or re.match("^[0-9]{6}$", data.get("code")) == None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) == None:
         return {"success": False, "username": "Username or code cannot be empty"}
     
-    print(re.match("^[0-9]{6}$", data["code"]).group())
     
-    return json.dumps(db.dbManager.verify_email_token(re.match("^[0-9]{6}$", data["code"]).group(), re.match("^[a-zA-Z0-9@.]+$", data["username"]).group()))
+    return json.dumps(db.dbManager.verify_email_token(re.match("^[0-9]{6}$", data.get("code")).group(), re.match("^[a-zA-Z0-9@.]+$", data.get("username")).group()))
 
 @app.route("/api/new-account", methods=["POST"])
 def newAccount():
     data = request.get_json(force=True)
     if data == None:
         return {"success": False, "usernameError": "Issue sending data"}
-    if data["username"] == None or data["username"] == "":
+    if data.get("username") == None or data.get("username") == "":
         return {"success": False, "usernameError": "Username cannot be empty"}
-    if data["email"] == None or data["email"] == "":
+    if data.get("email") == None or data.get("email") == "":
         return {"success": False, "emailError": "Email cannot be empty"}
-    if data["password"] == None or data["password"] == "":
+    if data.get("password") == None or data.get("password") == "":
         return {"success": False, "passwordError": "Password cannot be empty"}
-    username = re.match("^[a-zA-Z0-9_]+$", data["username"]).group()
+    username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
     email = re.match(
-        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data["email"]).group()
-    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
+        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
+    
+    
+    if (username == None or username == "" or email == None or password == None or password == ""):
+        return {"success": False, "passwordError": "Password, username, or email cannot be empty"}
+        
+    
     response = db.dbManager.add_user(
-        name=username, mail=email, password=password)
+        name=username.group(), mail=email.group(), password=password.group())
 
     return json.dumps(response)
+
+@app.route("/api/get-pkey", methods=["POST"])
+def get_pkey():
+    return json.dumps(dict(pkey=str(os.getenv("PUBLISHABLE_KEY"))))
 
 @app.route("/api/reset-password", methods=["POST"])
 def reset_password():
     data = request.get_json(force=True)
-    print(data)
+    
     email = re.match(
-        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data["email"]).group()
+        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    
+    if (email == None or email == ""):
+        return {"success": False, "emailError": "email cannot be empty"}
     
     return json.dumps(db.dbManager.generate_reset_password(email))
 
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
-    print("VALIDATE RESET")
     data = request.get_json(force=True)
-    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
+    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"])
+    
+    if (new_password == None or new_password == ""):
+        return {"success": False, "passwordError": "password cannot be empty"}
     
     return json.dumps(db.dbManager.reset_password(new_password, data["token"]))
 
 @app.route("/reset-password", methods=["GET"])
 def confirm_reset_password():
-    print("CONFIRM RESET PASS")
     token = request.args.get("token") if request.args.get("token") else "null"
     username = request.args.get("username") if request.args.get("username") else "null"
-    
-    print(token, username)
     
     if (token == "null" or username == "null"):
         return redirect("/")
@@ -212,7 +224,7 @@ def validate():
     })
 
 
-@app.route('/api/find', methods=["POST"])
+@app.route("/api/find", methods=["POST"])
 @api_login_required
 def lookup():
 
@@ -224,19 +236,19 @@ def lookup():
             "message": "Tail/flight number is formatted incorrectly",
         }
 
-    ident = re.match("[a-zA-Z0-9]+", ident_json).group().capitalize().strip()
+    ident = re.match("[a-zA-Z0-9]+", ident_json)
     if (ident == None):
         return {
             "success": False,
             "message": "Tail/flight number is formatted incorrectly",
         }
-    payload = {'max_pages': 1, "end": str(datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))}
-    auth_header = {'x-apikey': apiKey}
+    payload = {"max_pages": 1, "end": str(datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"))}
+    auth_header = {"x-apikey": apiKey}
+
+    ident = ident.group().capitalize().strip()
 
     response = requests.get(
         apiUrl + f"flights/{ident}", params=payload, headers=auth_header)
-
-    print(response)
 
     if response.status_code == 200:
         j = response.json()
@@ -322,7 +334,7 @@ def lookup():
             "message": "An error occured on the server"
         }
 
-    return render_template('notfound.html', ident=ident)
+    return render_template("notfound.html", ident=ident)
 
 
 if __name__ == "__main__":
@@ -334,11 +346,11 @@ if __name__ == "__main__":
     app.config["SESSION_FILE_THRESHOLD"] = 100
     app.config["TEMPLATES_AUTO_RELOAD"] = True
     
-    app.config['MAIL_SERVER']= os.getenv("MAIL_SERVER")
-    app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
-    app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
-    app.config['MAIL_USE_SSL'] = True
-    app.config['MAIL_PORT'] = int(os.getenv("MAIL_PORT"))
+    app.config["MAIL_SERVER"]= os.getenv("MAIL_SERVER")
+    app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")
+    app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
+    app.config["MAIL_USE_SSL"] = True
+    app.config["MAIL_PORT"] = int(os.getenv("MAIL_PORT"))
     #app.config["SERVER_NAME"] = "skies.green"
     #app.config["SERVER_NAME"] = "127.0.0.1:8080"
 
