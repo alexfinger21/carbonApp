@@ -51,7 +51,7 @@
 }
 
 #header-logo-container:hover::after {
-    width: min(19vw, 10vh);
+    width: min(30vw, 16.5vh);
 }
 
 #header-logo-image {
