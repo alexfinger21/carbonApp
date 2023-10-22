@@ -11,7 +11,7 @@
     background-color: #73A566;
     padding-top: 3px;
     padding-bottom: 3px;
-    height: 5vh;
+    height: 3.5vh;
     margin: 0;
 }
 
@@ -37,7 +37,7 @@
 #header-logo-container::after {
     display: block;
     position: absolute;
-    top: 5vh;
+    top: 3.5vh;
     height: 2px;
     width: 0vh;
     background-color: #FFF;
@@ -51,12 +51,12 @@
 }
 
 #header-logo-container:hover::after {
-    width: 19vh;
+    width: min(19vw, 10vh);
 }
 
 #header-logo-image {
     display: block;
-    height: 5vh;
+    height: 3.5vh;
     aspect-ratio: 1.0335;
     background-size: contain;
 }
@@ -114,7 +114,7 @@
 
 /* BUTTON UTIL
 <!-- HTML !-->
-<button class="button-30" role="button">Button 30</button> */
+<button class="button-56" role="button">Button 30</button> */
 .btn-56,
 .btn-56 *,
 .btn-56 :after,
