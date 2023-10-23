@@ -7,5 +7,5 @@
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;
-    --topbarHeight: min(7vw, 4vh, 40px);
+    --topbarHeight: min(8vw, 4vh, 60px);
 }
