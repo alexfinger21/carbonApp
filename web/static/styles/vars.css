@@ -1,4 +1,3 @@
-
 :root {
     --headerLabelFontFamily: "montserrat-semibold";
     --titleTextSize: min(6vw, 3.5vh);
@@ -7,5 +6,18 @@
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;
-    --topbarHeight: min(7vw, 4vh, 40px);
+    --topbarHeight: min(7vw, 4.5vh, 60px);
+}
+
+@media only screen and (max-device-width: 600px) {
+
+    :root {
+        --titleTextSize: min(6vw, 3.5vh);
+        --subtitleTextSize: min(4.2vw, 2.8vh);
+        --headerTextSize: min(3.8vw, 2.5vh, 20px);
+        --normalTextSize: min(3vw, 2vh);
+        --smallTextSize: min(2.5vw, 1.5vh);
+        --buttonRadius: 8px;
+        --topbarHeight: min(12vw, 10vh, 60px);
+    }
 }
