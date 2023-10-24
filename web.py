@@ -205,6 +205,10 @@ def reset_password():
     
     return json.dumps(db.dbManager.generate_reset_password(email))
 
+@app.route("/operator-login", methods=["GET"])
+def operator_login():
+    return render_template("operator-login.html")
+
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
     data = request.get_json(force=True)
