@@ -6,7 +6,7 @@
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;
-    --topbarHeight: min(8vw, 5vh, 60px);
+    --topbarHeight: min(7vw, 4.5vh, 60px);
 }
 
 @media only screen and (max-device-width: 600px) {
