@@ -6,7 +6,7 @@ body {
 
 .login-container {
     max-width: 400px;
-    margin: 0 auto;
+    margin: 10vh auto;
     padding: 20px;
     background-color: #fff;
     border-radius: 8px;
@@ -14,6 +14,7 @@ body {
 }
 
 h1 {
+    font-family: montserrat-medium;
     text-align: center;
 }
 
@@ -24,17 +25,24 @@ label {
 
 input[type="text"],
 input[type="password"] {
-    width: 100%;
-    padding: 10px;
+    width: 90%;
+    padding: 2%;
     margin-bottom: 16px;
     border: 1px solid #ccc;
     border-radius: 4px;
 }
 
+label {
+    font-family: montserrat;
+}
+
+
+
 button {
+    font-family: montserrat-semibold;
     width: 100%;
     padding: 10px;
-    background-color: #007bff;
+    background-color: #73A566;
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -42,5 +50,5 @@ button {
 }
 
 button:hover {
-    background-color: #0056b3;
+    background-color: #5c8552;
 }

@@ -1,7 +1,37 @@
 /* HEADER UTIL
 <!--HTML !-->
 {{utils.header()}} */
+@font-face {
+  font-family: montserrat;
+  src: url(fonts/Montserrat-Regular.ttf);
+}
 
+@font-face {
+  font-family: montserrat-medium;
+  src: url(fonts/Montserrat-Medium.ttf);
+}
+
+@font-face {
+  font-family: montserrat-semibold;
+  src: url(fonts/Montserrat-SemiBold.ttf);
+}
+
+@font-face {
+  font-family: montserrat-bold;
+  src: url(fonts/Montserrat-Bold.ttf);
+}
+
+@font-face {
+  font-family: montserrat-black;
+  src: url(fonts/Montserrat-Black.ttf);
+}
+
+body {
+  background-color: #FFF;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
 
 #header-container {
     display: flex;
