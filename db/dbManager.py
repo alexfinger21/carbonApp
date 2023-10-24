@@ -23,9 +23,9 @@ from utils.mail import sendMail
 
 # for testing purposes
 if __name__ == "__main__":
-    from models import Base, User, Aircraft
+    from models import Base, User, Aircraft, Admin_User
 else:
-    from .models import Base, User, Aircraft
+    from .models import Base, User, Aircraft, Admin_User
 
 load_dotenv()
 
@@ -131,13 +131,14 @@ def verify_email_token(code, name) -> dict:
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 
-def add_user(name=None, mail=None, password=None) -> dict:
+def add_user(name=None, mail=None, password=None, isOperator=False) -> dict:
     """Adds user to database, creates own session
 
     Args:
         name (str, optional): name. Defaults to None.
         mail (str, optional): mail. Defaults to None.
         password (str, optional): password. Defaults to None.
+        isOperator (bool, optional) is the user an operator. Defaults to false
 
     Returns:
         dict: message
@@ -153,16 +154,18 @@ def add_user(name=None, mail=None, password=None) -> dict:
             hash = hashpw(passwordBytes, salt)  # create hash with salt
 
             userRes = list(session.execute(sqlalchemy.select(
-                User).where(User.u_name == name)).scalars())
+                User).where(User.u_name == name)).scalars()) if not isOperator else list(session.execute(sqlalchemy.select(
+                Admin_User).where(Admin_User.u_name == name)).scalars())
             emailRes = list(session.execute(sqlalchemy.select(
-                User).where(User.u_email == mail)).scalars())
+                User).where(User.u_email == mail)).scalars()) if not isOperator else list(session.execute(sqlalchemy.select(
+                Admin_User).where(Admin_User.u_email == mail)).scalars())
 
             if len(userRes) >= 1 or name in BANNED_NAMES:
                 return {"success": False, "usernameError": "Username Already Exists"}
             if len(emailRes) >= 1 or name in BANNED_EMAILS:
                 return {"success": False, "emailError": "Email Already Exists"}
 
-            new_user = User(u_name=name, u_email=mail, u_password=hash)
+            new_user = User(u_name=name, u_email=mail, u_password=hash) if not isOperator else Admin_User(u_name=name, u_email=mail, u_password=hash)
             session.add(new_user)
             sessionRes = reset_session(name, session)
 
@@ -176,13 +179,14 @@ def add_user(name=None, mail=None, password=None) -> dict:
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 
-def check_session(name, user_session) -> dict:
+def check_session(name, user_session, isOperator=False) -> dict:
     """checks user session if they're logged in correctly, creates own session
 
     Args:
         name (str): name of user
         user_session (str): session of the user to check against
-
+        isOperator (Boolean, optional): is the user an operator. Defaults to false
+        
     Returns:
         dict: message
     """
@@ -191,8 +195,9 @@ def check_session(name, user_session) -> dict:
         return {"success": True, "username": name, "email": "Not available"}
     with db() as session:
         try:
-            userRes = list(session.execute(sqlalchemy.select(User).where(
-                User.u_name == name)).scalars())  # check if user matches email or username
+            userType = User if not isOperator else Admin_User
+            userRes = list(session.execute(sqlalchemy.select(userType).where(
+                userType.u_name == name)).scalars())  # check if user matches email or username
 
             if len(userRes) < 1:
                 return {"success": False, "message": "User could not be found!"}
@@ -212,21 +217,23 @@ def check_session(name, user_session) -> dict:
             return {"success": False, "message": "An Error Occured on the Server"}
 
 
-def check_user(name, password, session) -> dict:
+def check_user(name, password, session, isOperator=False) -> dict:
     """checks if the password is correct, needs a supplied session
 
     Args:
         name (str): name of user
         password (str): user's password
         session (scoped_session): db session
+        isOperated (Boolean, optional): is the user an operator. Defaults to false
 
     Returns:
         dict: message
     """
 
     try:
-        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (
-            User.u_email == name))).scalars())  # check if user matches email or username
+        userType = User if not isOperator else Admin_User
+        userRes = list(session.execute(sqlalchemy.select(userType).where((userType.u_name == name) | (
+                                        userType.u_email == name))).scalars())  # check if user matches email or username
         res = False
 
         if len(userRes) < 1:
@@ -259,20 +266,21 @@ def check_user(name, password, session) -> dict:
         return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 
-def reset_session(name, session) -> (str | None):
+def reset_session(name, session, isOperator=False) -> (str | None):
     """resets user's session, needs session
 
     Args:
         name (str): user's name
         session (scoped_session): db session
-
+        isOperated (Boolean, optional): is the user an operator. Defaults to false
     Returns:
         str or none: if generated successfully, returns new session, if fails returns nothing
     """
 
     try:
-        userRes = list(session.execute(sqlalchemy.select(User).where((User.u_name == name) | (
-            User.u_email == name))).scalars())  # check if user matches email or username
+        userType = User if not isOperator else Admin_User
+        userRes = list(session.execute(sqlalchemy.select(User).where((userType.u_name == name) | (
+            userType.u_email == name))).scalars())  # check if user matches email or username
 
         if len(userRes) > 1:
             return "There's a bug - More than 1 result returned"
@@ -419,22 +427,23 @@ def generate_reset_password(email, userRes=None):
         }
 
 
-def login(name, password) -> dict:
+def login(name, password, isOperator=False) -> dict:
     """logs in the user, starts own session
 
     Args:
         name (str): name of user
         password (str): user's password
+        isOperated (Boolean, optional): is the user an operator. Defaults to false
 
     Returns:
         dict: message
     """
     with db() as session:
-        print(name, password)
-        loginResult = check_user(name, password, session)
+        print(name, password, isOperator)
+        loginResult = check_user(name, password, session, isOperator=isOperator)
         print(loginResult)
         if (loginResult["success"] == True):
-            sessionRes = reset_session(name, session)
+            sessionRes = reset_session(name, session, isOperator=isOperator)
             print("success for login! Session: " + sessionRes)
             session.commit()
             loginResult["session"] = sessionRes
@@ -471,18 +480,19 @@ def change_aircraft_param(plane, param_name, new_val) -> None:
     
     
 
-def logout(name, session_val) -> dict:
+def logout(name, session_val, isOperator=False) -> dict:
     """_logs out user, creates own session
 
     Args:
         name (str): user (name) to be logged out
         session_val (str): string of the user session
-
+        isOperator ()
     Returns:
         dict: message
     """
     with db() as session:
         try:
+            
             userRes = list(session.execute(sqlalchemy.select(User).where(
                 (User.u_name == name) & (User.u_session == session_val))).scalars())
             if len(userRes) == 1:
