@@ -588,6 +588,8 @@ def changeAircraftInfo(aircraft_id, param_name, new_val) -> dict:
             pass
 
 
+
+
 # print(login("cdx9933@gmail.com", "123"))
-# print(add_user(name="ggg", mail="cdx9933@gmail.com", password="ggg"))
+#print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
