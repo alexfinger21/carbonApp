@@ -28,6 +28,7 @@ from flask_sqlalchemy import SQLAlchemy
 from dotenv import load_dotenv
 
 import stripe
+stripe.api_key = os.getenv("STRIPE_PRIVATE_KEY")
 
 import json
 
@@ -182,16 +183,33 @@ def newAccount():
 
     return json.dumps(response)
 
-@app.route("/api/get-pubkey", methods=["POST"])
-def get_pkey():
-    return json.dumps(dict(pubkey=str(os.getenv("PUBLISHABLE_KEY"))))
-
 @app.route("/api/request-payment", methods=["POST"])
 def request_payment():
-    stripe.PaymentIntent.create(
-        amount=20
+    customer = stripe.Customer.create()
+    ephemeralKey = stripe.EphemeralKey.create(
+        customer=customer['id'],
+        stripe_version='2023-08-16',
     )
-    return json.dumps(dict(pubkey=str(os.getenv("PUBLISHABLE_KEY"))))
+    paymentIntent = stripe.PaymentIntent.create(
+        amount=6969,
+        currency='usd',
+        customer=customer['id'],
+        #optional (enabled default).
+        automatic_payment_methods={
+            'enabled': True,
+        },
+    )
+
+    response = dict(
+        success = True,
+        clientSecret = paymentIntent.client_secret,
+        ephemeralKeySecret=ephemeralKey.secret,
+        customerId=customer['id'],
+        publishableKey=os.getenv("STRIPE_PUBLISHABLE_KEY")
+    )
+
+
+    return json.dumps(response)
 
 @app.route("/api/reset-password", methods=["POST"])
 def reset_password():
