@@ -99,7 +99,8 @@ def default():
 @app.errorhandler(404)
 
 def not_found(e):
-    return render_template("notfound.html", error_code=404, message="Page not found")
+    print(e)
+    return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[3:])
 
 @app.route("/", methods=["GET", "POST"])
 # @login_required
