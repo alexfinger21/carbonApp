@@ -43,10 +43,10 @@ app = flask.Flask(__name__,
                   static_folder="web/static",
                   template_folder="web/templates")
 
+'''
 with app.app_context():
     pass
-
-
+'''
 def createQRCode():
     data = "NNN999"
     qr = qrcode.QRCode(border=1, version=1, box_size=10)
@@ -99,7 +99,7 @@ def default():
 @app.errorhandler(404)
 
 def not_found(e):
-    return render_template("splash.html")
+    return render_template("notfound.html", error_code=404, message="Page not found")
 
 @app.route("/", methods=["GET", "POST"])
 # @login_required
