@@ -29,6 +29,7 @@ from dotenv import load_dotenv
 
 import stripe
 stripe.api_key = os.getenv("STRIPE_PRIVATE_KEY")
+STRIPE_ENDPOINT_SECRET = os.getenv("STRIPE_ENDPOINT_SECRET")
 
 import json
 
@@ -210,6 +211,45 @@ def request_payment():
 
 
     return json.dumps(response)
+
+@app.route("/api/stripe-webhook", methods=["POST"])
+def stripe_webhook():
+    print("WEBHOOK ACTIVATED!")
+    event = None
+    payload = request.data
+
+    try:
+        event = json.loads(payload)
+    except json.decoder.JSONDecodeError as e:
+        print('Webhook error while parsing basic request.' + str(e))
+        return json.dumps(dict(success=False))
+    
+    #Verify source of request
+    sig_header = request.headers.get('stripe-signature')
+    try:
+        event = stripe.Webhook.construct_event(
+            payload, sig_header, STRIPE_ENDPOINT_SECRET
+        )
+    except stripe.error.SignatureVerificationError as e:
+        print('Webhook signature verification failed.' + str(e))
+        return json.dumps(dict(success=False))
+
+    # Handle the event
+    if event and event['type'] == 'payment_intent.succeeded':
+        payment_intent = event['data']['object']  # contains a stripe.PaymentIntent
+        print('Payment for {} succeeded'.format(payment_intent['amount']))
+        # Then define and call a method to handle the successful payment intent.
+        # handle_payment_intent_succeeded(payment_intent)
+    elif event['type'] == 'payment_method.attached':
+        payment_method = event['data']['object']  # contains a stripe.PaymentMethod
+        # Then define and call a method to handle the successful attachment of a PaymentMethod.
+        # handle_payment_method_attached(payment_method)
+    else:
+        # Unexpected event type
+        print('Unhandled event type: {}'.format(event['type']))
+
+    return json.dumps(dict(success=True))
+
 
 @app.route("/api/reset-password", methods=["POST"])
 def reset_password():
