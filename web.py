@@ -45,10 +45,10 @@ app = flask.Flask(__name__,
                   static_folder="web/static",
                   template_folder="web/templates")
 
+'''
 with app.app_context():
     pass
-
-
+'''
 def createQRCode():
     data = "NNN999"
     qr = qrcode.QRCode(border=1, version=1, box_size=10)
@@ -101,7 +101,8 @@ def default():
 @app.errorhandler(404)
 
 def not_found(e):
-    return render_template("splash.html")
+    print(e)
+    return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[3:])
 
 @app.route("/", methods=["GET", "POST"])
 # @login_required
@@ -130,7 +131,7 @@ def getGallonsJSON(): #test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
 @app.route("/api/remote-login", methods=["POST"])
-def remoteLogin():
+def remote_login():
     data = request.get_json(force=True)
     if data == None:
         return {"success": False, "username": "Issue sending data"}
@@ -147,7 +148,6 @@ def remoteLogin():
     response = db.dbManager.login(name=username.group(), password=password.group())
 
     return json.dumps(response)
-
 
 @app.route("/api/confirm-account", methods=["POST"])
 def confirm_account():
@@ -262,6 +262,21 @@ def reset_password():
         return {"success": False, "emailError": "email cannot be empty"}
     
     return json.dumps(db.dbManager.generate_reset_password(email))
+
+@app.route("/operator-login", methods=["GET", "POST"])
+def operator_login():
+    if request.method == "POST":
+        username = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("username"))
+        password = re.match("^[a-zA-Z0-9!@#$%_]+$", request.form.get("password"))
+        
+        if (username == None or password == None):
+            return {"success": False, "message": "Password or username cannot be empty"}
+        
+        response = db.dbManager.login(name=username.group(), password=password.group(), isOperator=True)
+
+        return json.dumps(response)
+    else:
+        return render_template("operator-login.html")
 
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
