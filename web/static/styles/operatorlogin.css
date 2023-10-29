@@ -13,6 +13,11 @@ body {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+form {
+    display: flex;
+    flex-direction: column;
+}
+
 h1 {
     font-family: montserrat-medium;
     text-align: center;
@@ -27,21 +32,40 @@ input[type="text"],
 input[type="password"] {
     width: 90%;
     padding: 2%;
+    margin: 0 auto;
     margin-bottom: 16px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid #828282;
+    border-radius: 6px;
 }
 
 label {
+    margin-left: 3%;
     font-family: montserrat;
 }
 
+#or {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    margin: 1vh auto;
+  }
+  
+  #or::before {
+    content: "OR";
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
+    background-color: #FFF;
+    color: #777777;
+    padding: 0 15px;
+  }
 
-
-button {
+button, 
+input[type="button"] {
     font-family: montserrat-semibold;
     width: 100%;
-    padding: 10px;
+    padding: 4%;
     background-color: #73A566;
     color: #fff;
     border: none;

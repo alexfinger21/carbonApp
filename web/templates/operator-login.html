@@ -5,7 +5,7 @@
 
 {% block content %}
     <div class="login-container">
-        <h1>Login</h1>
+        <h1>Operator Login</h1>
         <form action="/operator-login" method="POST">
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" required>
@@ -13,7 +13,11 @@
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" required>
 
-            <button type="submit">Log In</button>
+            <div class="spacer"></div>
+
+            <button id="log-in-btn" type="submit">Log In</button>
+            <div class="line" id="or"></div>
+            <input id="sign-up-btn" type="button" value="Sign Up">
         </form>
     </div>
 {% endblock %}
