@@ -32,6 +32,7 @@ label {
 input[type="text"],
 input[type="password"] {
     width: 95%;
+    min-height: 20px;
     height: 1vh;
     padding: 2%;
     margin: 0 auto;
