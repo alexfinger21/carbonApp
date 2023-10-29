@@ -1,12 +1,22 @@
 {% extends "layout.html" %}
 {% block stylesheet %}
-    <link rel="stylesheet" href="{{url_for('static',filename='styles/operatorlogin.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='styles/operator-login.css')}}">
 {% endblock %}
 
 {% block content %}
     <div class="login-container">
-        <h1>Operator Login</h1>
         <form action="/operator-login" method="POST">
+            <h3>Choose Account Type</h3>
+            <div id="acc-type-container">
+                <div class="img-container">
+                    <img class="selection-icons" select-name="usr" src="{{url_for('static', filename='images/user-icon.png')}}" alt="user selection">
+                    <p class="img-desc">User</p>
+                </div>
+                <div class="img-container">
+                    <img class="selection-icons" select-name="admin" src="{{url_for('static', filename='images/admin-icon.png')}}" alt="admin selection">
+                    <p class="img-desc">Admin</p>
+                </div>
+            </div>
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" required>
 
