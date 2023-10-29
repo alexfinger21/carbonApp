@@ -32,20 +32,28 @@ label {
 
 
 #acc-type-container {
-    width: 90%;
+    width: 100%;
     display: flex;
     flex-direction: row;
-    margin: 0 5%;
+    margin: 0 0%;
     margin-bottom: 7%;
 }
 
 .img-container {
     display: flex;
     flex-direction: column;
-    border: 2px solid #dcdcdc;
-    border-radius: 20px;
-    width: 45%;
-    margin: 0 3.75%;
+    border: 0.15em solid #dcdcdc;
+    border-radius: 10px;
+    width: 47.5%;
+}
+
+.img-container:nth-child(1) {
+  margin-right: 2.5%;
+}
+
+
+.img-container:nth-child(2) {
+  margin-left: 2.5%;
 }
 
 .selection-icons {
