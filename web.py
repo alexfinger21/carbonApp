@@ -186,6 +186,7 @@ def newAccount():
 
 @app.route("/api/request-payment", methods=["POST"])
 def request_payment():
+    print("Requesting payment", flush=True)
     data = request.get_json(force=True)
     customerId = None
     if data.get("username") == None or data.get("username") == "":
@@ -238,7 +239,7 @@ def request_payment():
         publishableKey=os.getenv("STRIPE_PUBLISHABLE_KEY")
     )
 
-    print(response)
+    print(response, flush=True)
 
 
     return json.dumps(response)
@@ -368,10 +369,10 @@ def lookup():
 
         jtxt = json.dumps(j, indent=4)
 
-        print("***************************************************")
-        print("***************************************************")
-        print("***************************************************")
-        print(jtxt, flush=True)
+        #print("***************************************************")
+        #print("***************************************************")
+        #print("***************************************************")
+        #print(jtxt, flush=True)
 
         # print(j)
 
