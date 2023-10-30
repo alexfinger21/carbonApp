@@ -78,9 +78,10 @@ input[type="password"] {
     padding: 3% 2%;
     margin: 0 auto;
     margin-bottom: 16px;
-    border: 0.15em solid #e0e0e0;
+    border: 0.1em solid #e0e0e0;
     border-radius: 6px;
     background-color: #ffffff;
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.235);
 }
 
 input[type="password"] {
@@ -138,16 +139,22 @@ input[type="button"]:hover {
     transition: background-color ease-in-out 300ms;
 }
 
+.tgl-btn {
+    margin-top: 0 !important;
+}
 #remember-desc {
     font-size: 0.9em;
     margin-left: 3%;
-    margin-top: 8%;
+    margin-top: 0.5em;
     color: #9d9d9d;
     display: block;
+    text-align: center;
     font-family: montserrat-semibold;
 }
 
 .selector-container {
+    margin-top: 1vh;
+    margin-bottom: 0.4vh;
     display: flex;
     flex-direction: row;
 }
