@@ -587,7 +587,20 @@ def changeAircraftInfo(aircraft_id, param_name, new_val) -> dict:
         except Exception as e:
             pass
 
+def retrieveCustomerId(name):
+    with db() as session:
+        userRes = list(session.execute(sqlalchemy.select(
+            User).where(User.u_name == name)).scalars())
+        return userRes[0].u_customer_id
 
+def addCustomerId(name, id):
+    print("id: ", id)
+    with db() as session:
+        userRes = list(session.execute(sqlalchemy.select(
+            User).where(User.u_name == name)).scalars())
+        userRes[0].u_customer_id = id
+        print("cooked")
+        session.commit()
 
 
 # print(login("cdx9933@gmail.com", "123"))

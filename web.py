@@ -186,15 +186,45 @@ def newAccount():
 
 @app.route("/api/request-payment", methods=["POST"])
 def request_payment():
-    customer = stripe.Customer.create()
+    print("WSP CUH")
+    data = request.get_json(force=True)
+    customerId = None
+    if data.get("username") == None or data.get("username") == "":
+        print("nahh")
+        return {"success": False, "message": "Username cannot be empty"}
+    username = re.match("^[a-zA-Z0-9_]+$", data.get("username")).group()
+    if(username == "Guest"): #make a random customer object
+        customer = stripe.Customer.create()
+    else: #attempt to retrieve customer, or create a new one
+        session = data.get("session")
+        #verify user
+        print("Name: ", username)
+        print("Session: ", session)
+        if db.dbManager.check_session(username, session).get("success"):
+            id = db.dbManager.retrieveCustomerId(username)
+            if id != "" and id != None: #payed before
+                print("Payed before")
+                customerId = id
+                
+            else: #new customer
+                print("new cuh")
+                customerId = stripe.Customer.create()["id"]
+                db.dbManager.addCustomerId(username, customerId)
+        else:
+            #invalid session
+            print("invalid cuh")
+            return json.dumps(dict(success = False))
+        
+
+    
     ephemeralKey = stripe.EphemeralKey.create(
-        customer=customer['id'],
+        customer=customerId,
         stripe_version='2023-08-16',
     )
     paymentIntent = stripe.PaymentIntent.create(
         amount=6969,
         currency='usd',
-        customer=customer['id'],
+        customer=customerId,
         #optional (enabled default).
         automatic_payment_methods={
             'enabled': True,
@@ -205,9 +235,11 @@ def request_payment():
         success = True,
         clientSecret = paymentIntent.client_secret,
         ephemeralKeySecret=ephemeralKey.secret,
-        customerId=customer['id'],
+        customerId=customerId,
         publishableKey=os.getenv("STRIPE_PUBLISHABLE_KEY")
     )
+
+    print(response)
 
 
     return json.dumps(response)
