@@ -7,11 +7,13 @@ body {
 .login-container {
     width: 70%;
     max-width: 400px;
-    margin: 2vh auto;
-    padding: 2vh;
+    margin-top: 3vh;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2%;
     background-color: #fff;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.235);
 }
 
 form {
@@ -73,17 +75,24 @@ input[type="password"] {
     font-family: montserrat;
     width: 95%;
     font-size: 1em;
-    padding: 2%;
+    padding: 3% 2%;
     margin: 0 auto;
     margin-bottom: 16px;
-    border: 2px solid #e0e0e0;
+    border: 0.1em solid #e0e0e0;
     border-radius: 6px;
-    background-color: #f5f5f5;
+    background-color: #ffffff;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: 0.1em solid #73a566ac;
 }
 
 label {
+    margin-top: 1vh;
     margin-left: 1%;
-    font-family: montserrat;
+    color: #73A566;
+    font-family: montserrat-bold;
 }
 
 #or {
@@ -111,12 +120,14 @@ input[type="button"] {
     width: 100%;
     padding: 4% 2%;
     color: #fff;
+    font-size: 1em;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     background-color: #73A566;
     transition: background-color ease-in-out 300ms;
 }
+
 button:hover,
 input[type="button"]:hover {
     background-color: #5c8552;
