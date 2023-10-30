@@ -222,7 +222,7 @@ def request_payment():
         stripe_version='2023-08-16',
     )
     paymentIntent = stripe.PaymentIntent.create(
-        amount=6969,
+        amount=2000,
         currency='usd',
         customer=customerId,
         #optional (enabled default).
