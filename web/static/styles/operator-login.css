@@ -44,7 +44,7 @@ label {
 .img-container {
     display: flex;
     flex-direction: column;
-    border: 0.15em solid #dcdcdc;
+    border: 0.08em solid #dcdcdc;
     border-radius: 10px;
     width: 47.5%;
 }
