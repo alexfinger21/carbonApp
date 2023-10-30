@@ -328,7 +328,7 @@ def confirm_reset_password():
     if (token == "null" or username == "null"):
         return redirect("/")
     
-    return render_template("resetpassword.html", token=token, username=username)
+    return render_template("reset-password.html", token=token, username=username)
 
 @app.route("/api/validate", methods=["POST"])
 @api_login_required
