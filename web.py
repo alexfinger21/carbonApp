@@ -186,7 +186,6 @@ def newAccount():
 
 @app.route("/api/request-payment", methods=["POST"])
 def request_payment():
-    print("WSP CUH")
     data = request.get_json(force=True)
     customerId = None
     if data.get("username") == None or data.get("username") == "":
@@ -194,7 +193,7 @@ def request_payment():
         return {"success": False, "message": "Username cannot be empty"}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username")).group()
     if(username == "Guest"): #make a random customer object
-        customer = stripe.Customer.create()
+        customerId = stripe.Customer.create()
     else: #attempt to retrieve customer, or create a new one
         session = data.get("session")
         #verify user
