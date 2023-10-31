@@ -1,4 +1,9 @@
 {% extends "layout.html" %}
+
+{% block title %}
+    <title>Greenskies Login</title>
+{% endblock %}
+
 {% block stylesheet %}
     <link rel="stylesheet" href="{{url_for('static',filename='styles/operator-login.css')}}">
 {% endblock %}
@@ -17,15 +22,24 @@
                     <p class="img-desc">Admin</p>
                 </div>
             </div>
-            <label for="username">Username:</label>
+            <label for="username">Email or Username:</label>
             <input type="text" id="username" name="username" required>
 
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" required>
 
-            <div class="spacer"></div>
+            <div class="selector-container">
+                <div class="checkbox-wrapper-6">
+                    <input class="tgl tgl-light" id="cb1-6" type="checkbox"/>
+                    <label class="tgl-btn" for="cb1-6">
+                </div>
 
+                <p id="remember-desc">Remember Me</p>
+            </div>
+            
+            <div class="spacer"></div>
             <button id="log-in-btn" type="submit">Log In</button>
+
             <div class="line" id="or"></div>
             <input id="sign-up-btn" type="button" value="Sign Up">
         </form>
