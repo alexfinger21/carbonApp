@@ -184,10 +184,20 @@ def newAccount():
 
     return json.dumps(response)
 
+@app.route("/api/publishable-key", methods=["POST"])
+def fetch_public_key():
+    print("GIMME")
+    return json.dumps(os.getenv("STRIPE_PUBLISHABLE_KEY"))
+
 @app.route("/api/request-payment", methods=["POST"])
 def request_payment():
     print("Requesting payment", flush=True)
     data = request.get_json(force=True)
+    cost = data.get("cost")
+    if(type(cost) != int or cost < 0 or cost > 50000): #check cost is valid
+        print(type(cost))
+        print(type(cost) == int)
+        return json.dumps(dict(success = False))
     customerId = None
     if data.get("username") == None or data.get("username") == "":
         print("nahh")
@@ -207,12 +217,12 @@ def request_payment():
                 customerId = id
                 
             else: #new customer
-                print("new cuh")
+                print("new customer")
                 customerId = stripe.Customer.create()["id"]
                 db.dbManager.addCustomerId(username, customerId)
         else:
             #invalid session
-            print("invalid cuh")
+            print("invalid customer")
             return json.dumps(dict(success = False))
         
 
@@ -222,7 +232,7 @@ def request_payment():
         stripe_version='2023-08-16',
     )
     paymentIntent = stripe.PaymentIntent.create(
-        amount=2000,
+        amount=cost,
         currency='usd',
         customer=customerId,
         #optional (enabled default).
@@ -480,7 +490,6 @@ if __name__ == "__main__":
 
     Session(app)
     CORS(app)
-
     
     createMail(app)
     app.run(host="0.0.0.0", port=8080, debug=True)
