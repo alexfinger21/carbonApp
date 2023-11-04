@@ -298,7 +298,7 @@ def reset_password():
     data = request.get_json(force=True)
     
     email = re.match(
-        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email")).group()
     
     if (email == None or email == ""):
         return {"success": False, "emailError": "email cannot be empty"}
@@ -323,7 +323,7 @@ def operator_login():
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
     data = request.get_json(force=True)
-    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"])
+    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
     
     if (new_password == None or new_password == ""):
         return {"success": False, "passwordError": "password cannot be empty"}
