@@ -302,12 +302,12 @@ def reset_password():
     data = request.get_json(force=True)
     
     email = re.match(
-        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email")).group()
+        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
     
-    if (email == None or email == ""):
+    if (email == None):
         return {"success": False, "emailError": "email cannot be empty"}
     
-    return json.dumps(db.dbManager.generate_reset_password(email))
+    return json.dumps(db.dbManager.generate_reset_password(email.group()))
 
 @app.route("/operator-login", methods=["GET", "POST"])
 def operator_login():
