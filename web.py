@@ -304,7 +304,7 @@ def reset_password():
     email = re.match(
         "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
     
-    if (email == None):
+    if (email == None or email == ""):
         return {"success": False, "emailError": "email cannot be empty"}
     
     return json.dumps(db.dbManager.generate_reset_password(email.group()))
