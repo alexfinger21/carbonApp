@@ -327,12 +327,12 @@ def operator_login():
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
     data = request.get_json(force=True)
-    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"]).group()
+    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"])
     
     if (new_password == None or new_password == ""):
         return {"success": False, "passwordError": "password cannot be empty"}
     
-    return json.dumps(db.dbManager.reset_password(new_password, data["token"]))
+    return json.dumps(db.dbManager.reset_password(new_password.group(), data["token"]))
 
 @app.route("/reset-password", methods=["GET"])
 def confirm_reset_password():
