@@ -1,3 +1,4 @@
+#IMPORT
 import json
 import time
 import sqlalchemy
@@ -29,8 +30,7 @@ else:
 
 load_dotenv()
 
-
-
+#IMPORT DONE
 
 def generateRandomToken(size=15):
     return secrets.token_urlsafe(size)[:size]  # to truncate
@@ -599,8 +599,13 @@ def addCustomerId(name, id):
         userRes = list(session.execute(sqlalchemy.select(
             User).where(User.u_name == name)).scalars())
         userRes[0].u_customer_id = id
-        print("cooked")
         session.commit()
+
+def retrieveUserByCustomerId(id):
+    with db() as session:
+        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)))
+
+        return userRes[0]
 
 
 # print(login("cdx9933@gmail.com", "123"))
