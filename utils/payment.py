@@ -1,4 +1,4 @@
-from mail import sendMail
+from utils.mail import sendMail
 import db
 from datetime import datetime
 
