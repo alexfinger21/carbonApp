@@ -114,13 +114,6 @@ def default():
     #new splash
     return render_template("splash.html")
 
-
-@app.route("/email", methods=["GET", "POST"])
-# @login_required
-def emailPage():
-    print(sendMail("thedarthdot@gmail.com", "654321"))
-    return render_template("email.html", code="696969")
-
 @app.route("/api/logout", methods=["POST"])
 @api_login_required
 def logout():
@@ -153,8 +146,14 @@ def remote_login():
 
     return json.dumps(response)
 
+#ACCOUNT CONFIRMATION AFTER MAKING A NEW ACCOUNT
+
+@app.route("/confirm-account", methods=["GET"])
+def confirm_account_web():
+    return render_template("verify-email.html")
+
 @app.route("/api/confirm-account", methods=["POST"])
-def confirm_account():
+def api_confirm_account():
     data = request.get_json(force=True)
     if data.get("code") == None or data.get("username") == None or re.match("^[0-9]{6}$", data.get("code")) == None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) == None:
         return {"success": False, "username": "Username or code cannot be empty"}
