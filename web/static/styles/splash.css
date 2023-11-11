@@ -79,3 +79,14 @@ body {
 #splash-button-container button {
     z-index: 20;
 }
+
+#splash-split-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+#splash-EPA-container {
+    flex: 1;
+    background-color: transparent;
+}

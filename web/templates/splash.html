@@ -13,14 +13,17 @@
             <p id="splash-container1-title">Non Profit for the Planet</p>
             <p id="splash-container1-subtitle">In Development</p>
             <div id="splash-button-container">
-                {{utils.button(name="Get The App", width="20vw")}}
-                {{utils.button(name="Learn More", width="20vw")}}
+                {{utils.button(name="Get The App", width="min(25vw, 20vh)")}}
+                {{utils.button(name="Learn More", width="min(25vw, 20vh)")}}
             </div>
         </div>
     </div>
     <div id="splash-split-container">
         <div id="splash-EPA-container">
-            <p id="splash-container1-title">Green Power Partnership</p>
+            <p class="header">Green Power Partnership</p>
+        </div>
+        <div id="splash-EPA-container">
+            <p class="header">Green Power Partnership</p>
         </div>
     </div>
 {% endblock %}
