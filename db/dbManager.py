@@ -603,7 +603,7 @@ def addCustomerId(name, id):
 
 def retrieveUserByCustomerId(id):
     with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)))
+        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)).scalars())
 
         return userRes[0]
 

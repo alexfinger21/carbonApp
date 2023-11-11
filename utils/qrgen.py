@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 import os
 import requests
 import json
@@ -55,6 +55,6 @@ def getQrCodes(icao):
     path = addTimestampDir("gen")
     
     for departure in j["scheduled_departures"]:
-        createQRCode(path, departure["registration"])
+        createQRCode(path, departure["ident_icao"])
         
 getQrCodes("KCGF")
