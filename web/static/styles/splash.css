@@ -79,3 +79,29 @@ body {
 #splash-button-container button {
     z-index: 20;
 }
+
+#splash-split-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: 50vh;
+}
+
+#splash-EPA-container {
+    flex: 1;
+    background-color: transparent;
+}
+
+.splash-divider {
+    display: flex;
+    width: 5px;
+    border: none;
+    border-left: 2px dashed var(--lightGray);
+    margin-top: 2.5vh;
+}
+
+#EPA-image {
+    width: 30%;
+    height: auto;
+    margin-left: 5%;
+}
