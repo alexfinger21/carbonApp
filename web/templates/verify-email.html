@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block stylesheet %}
+    <link rel="stylesheet" href="{{url_for('static', filename='styles/splash.css')}}">
+{% endblock %}
+
+{% block title %}
+    <title>Greenskies: Verify Email</title>
+{% endblock %}
+
+{% block content %}
+    <script src="{{ url_for('static', filename='scripts/verify-email.js') }}"></script>
+    <div id="digits-list">
+        <input/>
+        <input/>
+        <input/>
+        <input/>
+        <input/>
+        <input/>
+    </div>
+{% endblock %}
