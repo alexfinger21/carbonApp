@@ -127,6 +127,25 @@ def logout():
 def getGallonsJSON(): #test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
+@app.route("/api/calculate-RECs", methods=["GET"])
+@api_login_required
+def calculate_recs():
+    flightTime = request.args.get("time") if request.args.get("time") else None
+    flightDistance = request.args.get("dist") if request.args.get("dist") else None
+    planeType = request.args.get("type") if request.args.get("type") else 10
+    if (not flightTime): #for now
+        return json.dumps({"success": False, "message": "Please provide a flight time"})
+    
+    return json.dumps({
+        "success": True,
+        "message": "Successful", 
+        "cost": calculateCost(flightTime, planeType),
+        "recs": calculateRecs(flightTime, planeType)
+    })
+    
+    
+    
+
 @app.route("/api/remote-login", methods=["POST"])
 def remote_login():
     data = request.get_json(force=True)
