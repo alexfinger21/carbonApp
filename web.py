@@ -239,7 +239,7 @@ def request_payment():
                 try :
                     retrievedCustomer = stripe.Customer.retrieve(id) #if this line doesn't error, id is valid
                     customerId = id
-                except stripe.error.RequestError: #invalid id
+                except stripe.error.InvalidRequestError: #invalid id
                     print("id is invalid")
                     customerId = stripe.Customer.create()["id"]
                     db.dbManager.addCustomerId(username, customerId)
