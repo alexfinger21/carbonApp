@@ -235,6 +235,8 @@ def request_payment():
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: #payed before
+                retrievedCustomer = stripe.Customer.retrieve(id)
+                print("RETRIEVED CUSTOMER: ", retrievedCustomer, flush=True)
                 print("Payed before")
                 customerId = id
                 
