@@ -67,6 +67,17 @@ def createQRCode():
 createQRCode()
 
 
+def GPHPlaneType(planeType):
+    match planeType:
+        case "small": #small private
+            return 10
+        case "medium": #large private or small commercial
+            return 20
+        case "large": #commercial
+            return 30
+        case _:
+            return 10
+
 def calculateRecs(filed_ete, GallonsPerHour):
     print(str(filed_ete) + " - " + str(GallonsPerHour))
     return '{:.2f}'.format(
@@ -132,15 +143,16 @@ def getGallonsJSON(): #test this code
 def calculate_recs():
     flightTime = request.args.get("time") if request.args.get("time") else None
     flightDistance = request.args.get("dist") if request.args.get("dist") else None
-    planeType = request.args.get("type") if request.args.get("type") else 10
+    planeCostPerHour = GPHPlaneType(request.args.get("type"))
+    
     if (not flightTime): #for now
         return json.dumps({"success": False, "message": "Please provide a flight time"})
     
     return json.dumps({
         "success": True,
         "message": "Successful", 
-        "cost": calculateCost(flightTime, planeType),
-        "recs": calculateRecs(flightTime, planeType)
+        "cost": calculateCost(flightTime, planeCostPerHour),
+        "recs": calculateRecs(flightTime, planeCostPerHour)
     })
     
     

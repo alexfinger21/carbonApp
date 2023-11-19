@@ -36,7 +36,7 @@ class Aircraft(Base):
         return "<Aircraft (Code='%s', Aircraft='%a', CostPerHour='%d', GallonsPerHour='%d')>" % (self.Code, self.Aircraft, self.CostPerHour, self.GallonsPerHour)
 
 class Admin_User(Base):
-    __tablename__ = 'admin_user'
+    __tablename__ = "admin_user"
     u_id = Column(Integer, primary_key=True, autoincrement=True)
     u_name = Column(String(100))
     u_email = Column(String(100))
@@ -50,6 +50,15 @@ class Admin_User(Base):
     u_session = Column(String(100))
     
     def __repr__(self):
-        return "<User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s', u_confirmed='%s', u_confirmed_on='%s', u_confirmed_key'%s')>" % (
+        return "<Admin_User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s', u_confirmed='%s', u_confirmed_on='%s', u_confirmed_key'%s')>" % (
             self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at, self.u_session, self.u_confirmed, self.u_confirmed_on, self.u_confirmed_key)
+
+class Tails(Base):
+    __tablename__ = "tails"
+    t_id = Column(Integer, primary_key=True, autoincrement=True)
+    tail_num = Column(String(15), nullable=False)
+    CostPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
+    GallonsPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
     
+    def __repr__(self):
+        return "<Tails (t_id='%d', tail_num='%s', CostPerHour='%d', GallonsPerHour='%d')>" % (self.t_id, self.tail_num, self.CostPerHour, self.GallonsPerHour)
