@@ -247,8 +247,16 @@ def request_payment():
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: #payed before
-                print("Payed before")
-                customerId = id
+                #check if customer id is valid
+                try :
+                    retrievedCustomer = stripe.Customer.retrieve(id) #if this line doesn't error, id is valid
+                    customerId = id
+                except stripe.error.InvalidRequestError: #invalid id
+                    print("id is invalid")
+                    customerId = stripe.Customer.create()["id"]
+                    db.dbManager.addCustomerId(username, customerId)
+                else: #Some other error?
+                    return json.dumps(dict(success = False))
                 
             else: #new customer
                 print("new customer")
