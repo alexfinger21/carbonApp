@@ -24,9 +24,9 @@ from utils.mail import sendMail
 
 # for testing purposes
 if __name__ == "__main__":
-    from models import Base, User, Aircraft, Admin_User
+    from models import Base, User, Aircraft, Admin_User, Tails
 else:
-    from .models import Base, User, Aircraft, Admin_User
+    from .models import Base, User, Aircraft, Admin_User, Tails
 
 load_dotenv()
 
@@ -607,7 +607,24 @@ def retrieveUserByCustomerId(id):
 
         return userRes[0]
 
+def getCostByTail(tail_num):
+    with db() as session:
+        try:
+            costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_num)).scalars())
 
+            if (len(costRes) == 1):
+                return {
+                    "success": True,
+                    "data": costRes[0],
+                }
+            else:
+                return {
+                    "sucess": False,
+                    "message": "Could not find tail"
+                }
+        except Exception as e:
+            print("There was an error retrieving tail number from Tails table: " + str(e), flush=True)
+            return {"success": False, "message": "An Error Occured on the Server"}
 # print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))

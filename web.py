@@ -431,10 +431,14 @@ def lookup():
         flightcount = len(j["flights"])
 
         if (flightcount < 1):
-            return {
-                "success": False,
-                "message": "Not found",
-            }
+            dbTailData = db.dbManager.getCostByTail(ident)
+            if (dbTailData["success"]):
+                return calculateCost(dbTailData.CostPerHour)
+            else:
+                return {
+                    "success": False,
+                    "message": dbTailData["message"],
+                }
 
         data = []
         aircraftCode = findAircraftCode(j["flights"])
