@@ -57,6 +57,7 @@ class Tails(Base):
     __tablename__ = "tails"
     t_id = Column(Integer, primary_key=True, autoincrement=True)
     tail_num = Column(String(15), nullable=False)
+    type = Column(String(15), nullable=False)
     CostPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
     GallonsPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
     

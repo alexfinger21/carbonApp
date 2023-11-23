@@ -8,6 +8,8 @@ from bcrypt import gensalt, hashpw, checkpw
 from os import getenv
 from dotenv import load_dotenv
 import requests
+import difflib
+
 from datetime import datetime, timedelta
 
 from sqlalchemy.sql import text
@@ -529,7 +531,7 @@ def getAircraftPricing(valStart, valEnd):
         }
         
     with db() as session:
-        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {valStart}, {valEnd-valStart};")) #normal for loop
+        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};")) #normal for loop
         
         for row in res:
             print(row, flush=True)
@@ -609,16 +611,11 @@ def retrieveUserByCustomerId(id):
 
         return userRes[0]
 
-def getCostByTail(tail_num) -> dict:
-    """changes aircraft info, creates own session
-    Args:
-        aircraft_id (int): aircraft id
-        param_name (str): name of parameter to change
-        new_val (any): value to change to
-    """
+def getCostByTail(tail_number) -> any:
+
     with db() as session:
         try:
-            costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_num)).scalars())
+            costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
 
             if (len(costRes) == 1):
                 return {
@@ -626,10 +623,33 @@ def getCostByTail(tail_num) -> dict:
                     "data": costRes[0],
                 }
             else:
-                requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_num}")
-                regexRes = re.match(f"(?<=({tail_num} \()).+(?=( owned))",requestRes)
+                requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
+                regexRes = re.search(f"(?<=({tail_number} \()).{{,50}}(?=( owned))", str(requestRes.content))
+                print("shalom aqui")
                 if (regexRes):
-                    requestRes = regexRes.group()
+                    print(regexRes)
+                    regexRes = regexRes.group()
+                    '''
+                    mostSimilar = list(session.execute(text("""SELECT
+                                                    Code,
+                                                    aircraft,
+                                                    :Aircraft,
+                                                    levenshtein_limit_n(Aircraft, :Aircraft, 50) as levenshtein_distance
+                                                FROM
+                                                    aircraft
+                                                ORDER BY
+                                                    levenshtein_distance ASC
+                                                LIMIT 5;
+                                                            
+                                                            """), {"Aircraft": regexRes}))
+                    '''
+                    aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
+                    aircraftTableMap = [x.Aircraft for x in aircraftTable]
+                    
+                    match = difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0]
+                    
+                    return aircraftTable[aircraftTableMap.index(match)]
+                    #newPlaneTail = Tails(tail_num=tail_num, CostPerHour=None, GallonsPerHour=None)
                 return {
                     "sucess": False,
                     "message": "Could not find tail"
@@ -640,3 +660,4 @@ def getCostByTail(tail_num) -> dict:
 # print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
+print(getCostByTail("N57MH"))
