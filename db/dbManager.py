@@ -1,11 +1,13 @@
 #IMPORT
 import json
+import re
 import time
 import sqlalchemy
 from sqlalchemy.orm import sessionmaker, scoped_session
 from bcrypt import gensalt, hashpw, checkpw
 from os import getenv
 from dotenv import load_dotenv
+import requests
 from datetime import datetime, timedelta
 
 from sqlalchemy.sql import text
@@ -607,7 +609,13 @@ def retrieveUserByCustomerId(id):
 
         return userRes[0]
 
-def getCostByTail(tail_num):
+def getCostByTail(tail_num) -> dict:
+    """changes aircraft info, creates own session
+    Args:
+        aircraft_id (int): aircraft id
+        param_name (str): name of parameter to change
+        new_val (any): value to change to
+    """
     with db() as session:
         try:
             costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_num)).scalars())
@@ -618,6 +626,10 @@ def getCostByTail(tail_num):
                     "data": costRes[0],
                 }
             else:
+                requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_num}")
+                regexRes = re.match(f"(?<=({tail_num} \()).+(?=( owned))",requestRes)
+                if (regexRes):
+                    requestRes = regexRes.group()
                 return {
                     "sucess": False,
                     "message": "Could not find tail"
