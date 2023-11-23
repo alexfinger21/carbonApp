@@ -625,31 +625,23 @@ def getCostByTail(tail_number) -> any:
             else:
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 regexRes = re.search(f"(?<=({tail_number} \()).{{,50}}(?=( owned))", str(requestRes.content))
-                print("shalom aqui")
                 if (regexRes):
                     print(regexRes)
                     regexRes = regexRes.group()
-                    '''
-                    mostSimilar = list(session.execute(text("""SELECT
-                                                    Code,
-                                                    aircraft,
-                                                    :Aircraft,
-                                                    levenshtein_limit_n(Aircraft, :Aircraft, 50) as levenshtein_distance
-                                                FROM
-                                                    aircraft
-                                                ORDER BY
-                                                    levenshtein_distance ASC
-                                                LIMIT 5;
-                                                            
-                                                            """), {"Aircraft": regexRes}))
-                    '''
                     aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
                     aircraftTableMap = [x.Aircraft for x in aircraftTable]
                     
-                    match = difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0]
+                    match = aircraftTable[aircraftTableMap.index(difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0])]
+                    match = dict(GallonsPerHour=float(match.GallonsPerHour), CostPerHour=float(match.CostPerHour), Code=match.Code, Aircraft=match.Aircraft)       
+                                
+                    newTail = Tails(tail_num=tail_number, **match)
+                    session.add(newTail)
+                    session.commit()
                     
-                    return aircraftTable[aircraftTableMap.index(match)]
-                    #newPlaneTail = Tails(tail_num=tail_num, CostPerHour=None, GallonsPerHour=None)
+                    return {
+                            "Success": True, 
+                            "data": match
+                    }
                 return {
                     "sucess": False,
                     "message": "Could not find tail"
@@ -660,4 +652,4 @@ def getCostByTail(tail_number) -> any:
 # print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
-print(getCostByTail("N57MH"))
+#print(getCostByTail("N194WM"))

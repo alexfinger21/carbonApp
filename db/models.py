@@ -57,9 +57,10 @@ class Tails(Base):
     __tablename__ = "tails"
     t_id = Column(Integer, primary_key=True, autoincrement=True)
     tail_num = Column(String(15), nullable=False)
-    type = Column(String(15), nullable=False)
+    Code = Column(String(15), nullable=False)
+    Aircraft = Column(String(100), nullable=False)
     CostPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
     GallonsPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
     
     def __repr__(self):
-        return "<Tails (t_id='%d', tail_num='%s', CostPerHour='%d', GallonsPerHour='%d')>" % (self.t_id, self.tail_num, self.CostPerHour, self.GallonsPerHour)
+        return "<Tails (t_id='%d', tail_num='%s', CostPerHour='%d', GallonsPerHour='%d', Code='%s', Aircraft='%s')>" % (self.t_id, self.tail_num, self.CostPerHour, self.GallonsPerHour, self.Code, self.Aircraft)

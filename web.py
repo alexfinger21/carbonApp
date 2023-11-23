@@ -437,7 +437,12 @@ def lookup():
         if (flightcount < 1):
             dbTailData = db.dbManager.getCostByTail(ident)
             if (dbTailData["success"]):
-                return calculateCost(dbTailData.CostPerHour)
+                return {
+                    "registration": ident,
+                    "aircraftType": dbTailData.Aircraft,
+                    "cost": calculateCost(dbTailData.CostPerHour, dbTailData.GallonsPerHour),
+                    "recs": calculateRecs(dbTailData.CostPerHour, dbTailData.GallonsPerHour),
+                }
             else:
                 return {
                     "success": False,
