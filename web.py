@@ -139,15 +139,19 @@ def getGallonsJSON(): #test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
 @app.route("/api/calculate-RECs", methods=["GET"])
-@api_login_required
 def calculate_recs():
+    print("uh huh")
     flightTime = request.args.get("time") if request.args.get("time") else None
     flightDistance = request.args.get("dist") if request.args.get("dist") else None
     planeCostPerHour = GPHPlaneType(request.args.get("type"))
-    
+
+    print("yeahh")
+
     if (not flightTime): #for now
+        print("dammit")
         return json.dumps({"success": False, "message": "Please provide a flight time"})
     
+    print("successs")
     return json.dumps({
         "success": True,
         "message": "Successful", 
@@ -503,9 +507,6 @@ def lookup():
             "success": False,
             "message": "An error occured on the server"
         }
-
-    return render_template("notfound.html", ident=ident)
-
 
 if __name__ == "__main__":
 
