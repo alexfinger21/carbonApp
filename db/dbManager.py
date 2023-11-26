@@ -8,6 +8,8 @@ from bcrypt import gensalt, hashpw, checkpw
 from os import getenv
 from dotenv import load_dotenv
 import requests
+import difflib
+
 from datetime import datetime, timedelta
 
 from sqlalchemy.sql import text
@@ -73,11 +75,22 @@ def getSession() -> None:
 db = getSession()
 
 
-def generate_email_token(user) -> None:
+def generate_email_token(user) -> dict:
     """ Generates email token for a specified user. 
         param user (models.User): models.py user to generate the token for
         session has to be commited after executing this function
+        Double check for email_verify_token
     """
+    if (user.u_confirmed_on):
+        withinTimeLimit = (user.u_confirmed_on + timedelta(
+                    minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
+        if (withinTimeLimit):
+            return {
+                "success": False, 
+                "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
+                "message": "token already generated!"
+                }
+    
     code = str(int(random.random() * 1_000_000))
 
     code = "000000"[0:6-len(code)] + code  # random code
@@ -87,15 +100,17 @@ def generate_email_token(user) -> None:
 
     print(user.u_email)
 
-    sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies")
+    sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")")
+    return {"success": True, "timeLeft": EMAIL_EXPIRATION_MINUTES*60, "message": "generated email successfully!"}
 
 
-def verify_email_token(code, name) -> dict:
+def verify_email_token(code, name, isOperator=False) -> dict:
     """ verifies email token, creates own session
 
     Args:
         code (str): code to verify email token
         name (str): name of the user
+        isAdmin (bool=False): user is an admin
 
     Returns:
         dict: message to be returned
@@ -103,7 +118,8 @@ def verify_email_token(code, name) -> dict:
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(
-                User).where(User.u_name == name)).scalars())
+                User).where(User.u_name == name)).scalars()) if not isOperator else list(session.execute(sqlalchemy.select(
+                Admin_User).where(Admin_User.u_name == name)).scalars())
 
             if len(userRes) < 1:
                 return {"success": False, "message": "Token is invalid!"}
@@ -248,11 +264,12 @@ def check_user(name, password, session, isOperator=False) -> dict:
 
         if (res):
             if userRes[0].u_confirmed == False:  # if user is not verified, send new email
-                generate_email_token(userRes[0])
+                emailRes = generate_email_token(userRes[0])
                 session.commit()
                 return {
                     "success": False,
                     "verify": False,
+                    "timeLeft": emailRes.get("timeLeft"),
                     "email": userRes[0].u_email,
                     "username": userRes[0].u_name,
                     "message": "Account not verified!"
@@ -281,7 +298,7 @@ def reset_session(name, session, isOperator=False) -> (str | None):
 
     try:
         userType = User if not isOperator else Admin_User
-        userRes = list(session.execute(sqlalchemy.select(User).where((userType.u_name == name) | (
+        userRes = list(session.execute(sqlalchemy.select(userType).where((userType.u_name == name) | (
             userType.u_email == name))).scalars())  # check if user matches email or username
 
         if len(userRes) > 1:
@@ -529,7 +546,7 @@ def getAircraftPricing(valStart, valEnd):
         }
         
     with db() as session:
-        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {valStart}, {valEnd-valStart};")) #normal for loop
+        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};")) #normal for loop
         
         for row in res:
             print(row, flush=True)
@@ -609,16 +626,11 @@ def retrieveUserByCustomerId(id):
 
         return userRes[0]
 
-def getCostByTail(tail_num) -> dict:
-    """changes aircraft info, creates own session
-    Args:
-        aircraft_id (int): aircraft id
-        param_name (str): name of parameter to change
-        new_val (any): value to change to
-    """
+def getCostByTail(tail_number) -> any:
+
     with db() as session:
         try:
-            costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_num)).scalars())
+            costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
 
             if (len(costRes) == 1):
                 return {
@@ -626,10 +638,25 @@ def getCostByTail(tail_num) -> dict:
                     "data": costRes[0],
                 }
             else:
-                requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_num}")
-                regexRes = re.match(f"(?<=({tail_num} \()).+(?=( owned))",requestRes)
+                requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
+                regexRes = re.search(f"(?<=({tail_number} \()).{{,50}}(?=( owned))", str(requestRes.content))
                 if (regexRes):
-                    requestRes = regexRes.group()
+                    print(regexRes)
+                    regexRes = regexRes.group()
+                    aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
+                    aircraftTableMap = [x.Aircraft for x in aircraftTable]
+                    
+                    match = aircraftTable[aircraftTableMap.index(difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0])]
+                    match = dict(GallonsPerHour=float(match.GallonsPerHour), CostPerHour=float(match.CostPerHour), Code=match.Code, Aircraft=match.Aircraft)       
+                                
+                    newTail = Tails(tail_num=tail_number, **match)
+                    session.add(newTail)
+                    session.commit()
+                    
+                    return {
+                            "Success": True, 
+                            "data": match
+                    }
                 return {
                     "sucess": False,
                     "message": "Could not find tail"
@@ -640,3 +667,4 @@ def getCostByTail(tail_num) -> dict:
 # print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
+#print(getCostByTail("N194WM"))
