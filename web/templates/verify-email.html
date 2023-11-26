@@ -1,6 +1,7 @@
 {% extends "layout.html" %}
 {% block stylesheet %}
     <link rel="stylesheet" href="{{url_for('static', filename='styles/splash.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles/verify-email.css')}}">
 {% endblock %}
 
 {% block title %}
@@ -9,6 +10,18 @@
 
 {% block content %}
     <script src="{{ url_for('static', filename='scripts/verify-email.js') }}"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js" defer></script> <!--jquery CDN-->
+
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+
+
+    <div class="header">Hi, you need to verify your email to continue</div>
+    <div class="header">Code has been sent to {{userEmail}} </div>
+    <div class="header" timeoutVal={{timeLeft}} id="timeout">Code will expire in: </div>
+
     <div id="digits-list">
         <input/>
         <input/>
@@ -17,4 +30,6 @@
         <input/>
         <input/>
     </div>
+
+    <button type="button" id="resend">Resend token</button>
 {% endblock %}

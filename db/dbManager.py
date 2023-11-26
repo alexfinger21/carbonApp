@@ -75,11 +75,22 @@ def getSession() -> None:
 db = getSession()
 
 
-def generate_email_token(user) -> None:
+def generate_email_token(user) -> dict:
     """ Generates email token for a specified user. 
         param user (models.User): models.py user to generate the token for
         session has to be commited after executing this function
+        Double check for email_verify_token
     """
+    if (user.u_confirmed_on):
+        withinTimeLimit = (user.u_confirmed_on + timedelta(
+                    minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
+        if (withinTimeLimit):
+            return {
+                "success": False, 
+                "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
+                "message": "token already generated!"
+                }
+    
     code = str(int(random.random() * 1_000_000))
 
     code = "000000"[0:6-len(code)] + code  # random code
@@ -89,15 +100,17 @@ def generate_email_token(user) -> None:
 
     print(user.u_email)
 
-    sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies")
+    sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")")
+    return {"success": True, "timeLeft": EMAIL_EXPIRATION_MINUTES*60, "message": "generated email successfully!"}
 
 
-def verify_email_token(code, name) -> dict:
+def verify_email_token(code, name, isOperator=False) -> dict:
     """ verifies email token, creates own session
 
     Args:
         code (str): code to verify email token
         name (str): name of the user
+        isAdmin (bool=False): user is an admin
 
     Returns:
         dict: message to be returned
@@ -105,7 +118,8 @@ def verify_email_token(code, name) -> dict:
     with db() as session:
         try:
             userRes = list(session.execute(sqlalchemy.select(
-                User).where(User.u_name == name)).scalars())
+                User).where(User.u_name == name)).scalars()) if not isOperator else list(session.execute(sqlalchemy.select(
+                Admin_User).where(Admin_User.u_name == name)).scalars())
 
             if len(userRes) < 1:
                 return {"success": False, "message": "Token is invalid!"}
@@ -250,11 +264,12 @@ def check_user(name, password, session, isOperator=False) -> dict:
 
         if (res):
             if userRes[0].u_confirmed == False:  # if user is not verified, send new email
-                generate_email_token(userRes[0])
+                emailRes = generate_email_token(userRes[0])
                 session.commit()
                 return {
                     "success": False,
                     "verify": False,
+                    "timeLeft": emailRes.get("timeLeft"),
                     "email": userRes[0].u_email,
                     "username": userRes[0].u_name,
                     "message": "Account not verified!"
@@ -283,7 +298,7 @@ def reset_session(name, session, isOperator=False) -> (str | None):
 
     try:
         userType = User if not isOperator else Admin_User
-        userRes = list(session.execute(sqlalchemy.select(User).where((userType.u_name == name) | (
+        userRes = list(session.execute(sqlalchemy.select(userType).where((userType.u_name == name) | (
             userType.u_email == name))).scalars())  # check if user matches email or username
 
         if len(userRes) > 1:

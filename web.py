@@ -13,6 +13,8 @@ from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
 from utils.payment import handle_payment_intent_succeeded
 
+from utils.constants import EMAIL_EXPIRATION_MINUTES, EXPIRATION_DATE_DAYS
+
 from operator import itemgetter
 
 from flask import render_template, g, url_for
@@ -21,6 +23,7 @@ from flask import Response
 from flask import redirect
 from flask import session
 from flask import request
+from flask import make_response
 
 from flask_session import Session
 from flask_cors import CORS
@@ -182,10 +185,6 @@ def remote_login():
     return json.dumps(response)
 
 #ACCOUNT CONFIRMATION AFTER MAKING A NEW ACCOUNT
-
-@app.route("/confirm-account", methods=["GET"])
-def confirm_account_web():
-    return render_template("verify-email.html")
 
 @app.route("/api/confirm-account", methods=["POST"])
 def api_confirm_account():
@@ -362,10 +361,42 @@ def operator_login():
         
         response = db.dbManager.login(name=username.group(), password=password.group(), isOperator=True)
 
+        if (not response["success"] and response.get("email") != None and not response.get("verify")):
+    
+            returnResponse = make_response(render_template("verify-email.html", userEmail=response["email"], timeLeft=response["timeLeft"]))
+            returnResponse.set_cookie(key="user", 
+                                      value=response["username"] + "/" + response["email"], 
+                                      max_age=datetime.datetime.now() + datetime.timedelta(days=EXPIRATION_DATE_DAYS), 
+                                      expires=datetime.datetime.now() + datetime.timedelta(days=EXPIRATION_DATE_DAYS),
+                                      secure=True,
+                                      httponly=True
+            )
+            
+            return returnResponse
+
         return json.dumps(response)
     else:
         return render_template("operator-login.html")
 
+@app.route("/verify-email", methods=["POST"])
+def web_verify_email():
+    user = request.cookies.get("user")
+    data = request.get_json(force=True)
+    
+    
+    if (not user):
+        return "User not found!"
+    
+    user = user.split("/")
+    
+    print(user)
+    
+    res = db.dbManager.verify_email_token(data.get("digits"), user[0], isOperator=True)
+    
+    print(res)
+    
+    return res
+    
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
     data = request.get_json(force=True)
