@@ -158,9 +158,6 @@ def calculate_recs():
         "cost": calculateCost(flightTime, planeCostPerHour),
         "recs": calculateRecs(flightTime, planeCostPerHour)
     })
-    
-    
-    
 
 @app.route("/api/remote-login", methods=["POST"])
 def remote_login():
@@ -221,6 +218,7 @@ def newAccount():
         name=username.group(), mail=email.group(), password=password.group())
 
     return json.dumps(response)
+
 
 @app.route("/api/publishable-key", methods=["POST"])
 def fetch_public_key():
