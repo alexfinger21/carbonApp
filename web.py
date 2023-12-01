@@ -89,10 +89,9 @@ def calculateRecs(filed_ete, GallonsPerHour):
 
 def calculateCost(filed_ete, GallonsPerHour):
     print(str(filed_ete) + " - " + str(GallonsPerHour))
-    #return '${:.2f}'.format(
-    #    float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
-    #)
-    return float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
+    return '${:.2f}'.format(
+        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
+    )
 
 def findAircraftCode(flights):
     for flight in flights:
