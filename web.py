@@ -89,9 +89,10 @@ def calculateRecs(filed_ete, GallonsPerHour):
 
 def calculateCost(filed_ete, GallonsPerHour):
     print(str(filed_ete) + " - " + str(GallonsPerHour))
-    return '${:.2f}'.format(
-        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
-    )
+    #return '${:.2f}'.format(
+    #    float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
+    #)
+    return float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
 
 def findAircraftCode(flights):
     for flight in flights:
@@ -147,11 +148,8 @@ def calculate_recs():
     flightTime = request.args.get("time") if request.args.get("time") else None
     flightDistance = request.args.get("dist") if request.args.get("dist") else None
     planeCostPerHour = GPHPlaneType(request.args.get("type"))
-
-    print("yeahh")
-
+    
     if (not flightTime): #for now
-        print("dammit")
         return json.dumps({"success": False, "message": "Please provide a flight time"})
     
     print("successs")
