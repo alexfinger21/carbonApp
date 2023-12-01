@@ -339,12 +339,15 @@ def stripe_webhook():
 @app.route("/api/reset-password", methods=["POST"])
 def reset_password():
     data = request.get_json(force=True)
+
+    if data.get("email") == None or data.get("email") == "":
+        print("nahh")
+        return {"success": False, "message": "email cannot be empty"}
     
-    email = re.match(
-        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
     
     if (email == None or email == ""):
-        return {"success": False, "emailError": "email cannot be empty"}
+        return {"success": False, "message": "email cannot be empty"}
     
     return json.dumps(db.dbManager.generate_reset_password(email.group()))
 
