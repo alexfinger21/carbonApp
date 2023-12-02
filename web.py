@@ -87,10 +87,12 @@ def calculateRecs(filed_ete, GallonsPerHour):
         float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37
     )
 
-def calculateCost(filed_ete, GallonsPerHour):
-    print(str(filed_ete) + " - " + str(GallonsPerHour))
+def calculateRecsPerHour(GallonsPerHour):
+    return float(GallonsPerHour) / 44.37
+
+def calculateCost(filed_ete, CostPerHour):
     return '${:.2f}'.format(
-        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37 * 20
+        float(filed_ete) / 3600 * float(CostPerHour)
     )
 
 def findAircraftCode(flights):
@@ -143,7 +145,6 @@ def getGallonsJSON(): #test this code
 
 @app.route("/api/calculate-RECs", methods=["GET"])
 def calculate_recs():
-    print("uh huh")
     flightTime = request.args.get("time") if request.args.get("time") else None
     flightDistance = request.args.get("dist") if request.args.get("dist") else None
     planeCostPerHour = GPHPlaneType(request.args.get("type"))
@@ -463,14 +464,17 @@ def lookup():
 
         flightcount = len(j["flights"])
 
-        if (flightcount < 1):
+        if (flightcount < 1): #lookup in database aircraft table
             dbTailData = db.dbManager.getCostByTail(ident)
-            if (dbTailData.get("success")):
+            if (dbTailData.get("success") == True):
+                data = dbTailData.get("data")
                 return {
+                    "success": True,
+                    "assistiveData": True, #means data is not complete
                     "registration": ident,
-                    "aircraftType": dbTailData.data.Aircraft,
-                    "cost": calculateCost(dbTailData.CostPerHour, dbTailData.GallonsPerHour),
-                    "recs": calculateRecs(dbTailData.CostPerHour, dbTailData.GallonsPerHour),
+                    "aircraftType": data.get("Aircraft"),
+                    "costPerHour": data.get("CostPerHour"),
+                    "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
                 }
             else:
                 return {
@@ -504,7 +508,7 @@ def lookup():
                     "distance": flight["route_distance"],
                     "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                     "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
-                    "cost": calculateCost(flight["filed_ete"], info["GallonsPerHour"]),
+                    "cost": calculateCost(flight["filed_ete"], info["CostPerHour"]),
                     "icao": flight["ident_icao"],
                     "iata": flight["ident_iata"],
                 }

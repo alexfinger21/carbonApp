@@ -583,7 +583,7 @@ def getAircraftInfo(code) -> dict:
             aircraftRes = list(session.execute(sqlalchemy.select(
                 Aircraft).where(Aircraft.Code == code)).scalars())
             if len(aircraftRes) == 1:
-                return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CPH": aircraftRes[0].CostPerHour, "GallonsPerHour": aircraftRes[0].GallonsPerHour}
+                return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CostPerHour": aircraftRes[0].CostPerHour, "GallonsPerHour": aircraftRes[0].GallonsPerHour}
             return {"success": False, "message": "An Error Occured on the Server"}
         except Exception as e:
             print("There was an error retrieving aircraft: " + str(e), flush=True)
@@ -628,18 +628,25 @@ def retrieveUserByCustomerId(id):
 
 def getCostByTail(tail_number) -> any:
 
+    print('h')
+
     with db() as session:
         try:
             costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
+            print(costRes)
 
-            if (len(costRes) == 1):
+            if (len(costRes) == 1): #disabled for now
+                info = dict(GallonsPerHour=float(costRes[0].GallonsPerHour), CostPerHour=float(costRes[0].CostPerHour), Code=costRes[0].Code, Aircraft=costRes[0].Aircraft)       
+
                 return {
                     "success": True,
-                    "data": costRes[0],
+                    "data": info,
                 }
             else:
+                print('go: ', tail_number)
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
-                regexRes = re.search(f"(?<=({tail_number} \()).{{,50}}(?=( owned))", str(requestRes.content))
+                regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))
+                #print(requestRes.content)
                 if (regexRes):
                     print(regexRes)
                     regexRes = regexRes.group()
@@ -648,14 +655,17 @@ def getCostByTail(tail_number) -> any:
                     
                     match = aircraftTable[aircraftTableMap.index(difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0])]
                     match = dict(GallonsPerHour=float(match.GallonsPerHour), CostPerHour=float(match.CostPerHour), Code=match.Code, Aircraft=match.Aircraft)       
+
+                    print("match: ")
+                    print(match)
                                 
                     newTail = Tails(tail_num=tail_number, **match)
                     session.add(newTail)
                     session.commit()
                     
                     return {
-                            "success": True, 
-                            "data": match
+                        "success": True, 
+                        "data": match
                     }
                 return {
                     "success": False,
