@@ -654,11 +654,11 @@ def getCostByTail(tail_number) -> any:
                     session.commit()
                     
                     return {
-                            "Success": True, 
+                            "success": True, 
                             "data": match
                     }
                 return {
-                    "sucess": False,
+                    "success": False,
                     "message": "Could not find tail"
                 }
         except Exception as e:
