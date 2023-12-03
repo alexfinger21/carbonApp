@@ -184,7 +184,7 @@ def remote_login():
 @app.route("/api/confirm-account", methods=["POST"])
 def api_confirm_account():
     data = request.get_json(force=True)
-    if data.get("code") == None or data.get("username") == None or re.match("NH", data.get("code")) == None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) == None:
+    if data.get("code") == None or data.get("username") == None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) == None:
         return {"success": False, "username": "Username or code cannot be empty"}
     
     

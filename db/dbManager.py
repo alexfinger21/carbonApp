@@ -76,6 +76,7 @@ db = getSession()
 
 
 def generate_email_token(user) -> dict:
+    print("GENERATING")
     """ Generates email token for a specified user. 
         param user (models.User): models.py user to generate the token for
         session has to be commited after executing this function
@@ -84,13 +85,15 @@ def generate_email_token(user) -> dict:
     if (user.u_confirmed_on):
         withinTimeLimit = (user.u_confirmed_on + timedelta(
                     minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
-        if (withinTimeLimit):
+        if (not withinTimeLimit):
+            print("NUH UH!")
             return {
                 "success": False, 
                 "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
                 "message": "token already generated!"
                 }
     
+    print("keep going!")
     code = str(int(random.random() * 1_000_000))
 
     code = "000000"[0:6-len(code)] + code  # random code
@@ -98,6 +101,7 @@ def generate_email_token(user) -> dict:
     user.u_confirmed_key = code
     user.u_confirmed_on = datetime.utcnow()
 
+    print("Email:")
     print(user.u_email)
 
     sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")")
