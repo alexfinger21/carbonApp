@@ -82,6 +82,7 @@ def generate_email_token(user) -> dict:
         session has to be commited after executing this function
         Double check for email_verify_token
     """
+    print("USER CONFIRMED ON: " + str(user.u_confirmed_on))
     if (user.u_confirmed_on):
         withinTimeLimit = (user.u_confirmed_on + timedelta(
                     minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
