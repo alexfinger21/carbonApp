@@ -85,8 +85,7 @@ def generate_email_token(user) -> dict:
     if (user.u_confirmed_on):
         withinTimeLimit = (user.u_confirmed_on + timedelta(
                     minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
-        if (not withinTimeLimit):
-            print("NUH UH!")
+        if (withinTimeLimit):
             return {
                 "success": False, 
                 "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
