@@ -130,6 +130,12 @@ def default():
     #new splash
     return render_template("splash.html")
 
+@app.route("/policy", methods=["GET", "POST"]) #privacy policy page
+# @login_required
+def policy():
+    return render_template("policy.html")
+
+
 @app.route("/api/logout", methods=["POST"])
 @api_login_required
 def logout():
