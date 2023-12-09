@@ -95,8 +95,9 @@ def generate_email_token(user) -> dict:
             
             if (len(user) != 1):
                 return {"success": False, "message": "User cannot be found"}
-            generate_email_token(user[0])
+            return_val = generate_email_token(user[0])
             session.commit()
+            return return_val
     
     app.logger.warning("GENERATING")
     app.logger.warning("USER CONFIRMED ON: " + str(user.u_confirmed_on))
