@@ -390,7 +390,7 @@ def resend_verify_email():
         return {"success": False, "message": "email cannot be empty"}
 
     
-    return db.dbManager.generate_email_token(email)
+    return db.dbManager.generate_email_token(email.group())
 
 @app.route("/verify-email", methods=["POST"])
 def web_verify_email():
