@@ -379,6 +379,18 @@ def operator_login():
         return json.dumps(response)
     else:
         return render_template("operator-login.html")
+    
+@app.route("/api/resend-verify-email", methods=["POST"])
+def resend_verify_email():
+    data = request.get_json(force=True)
+    
+    email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    
+    if (email == None or email == ""):
+        return {"success": False, "message": "email cannot be empty"}
+
+    
+    return db.dbManager.generate_email_token(email)
 
 @app.route("/verify-email", methods=["POST"])
 def web_verify_email():
