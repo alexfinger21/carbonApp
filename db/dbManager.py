@@ -88,9 +88,10 @@ def generate_email_token(user) -> dict:
         Double check for email_verify_token
     """
     
+    
     if (type(user) is str):
         with db() as session:
-            user = list(session.execute(sqlalchemy.select(User).where((User.u_email == id) | (User.u_name == id))).scalars())
+            user = list(session.execute(sqlalchemy.select(User).where((User.u_email == user) | (User.u_name == user))).scalars())
             
             if (len(user) != 1):
                 return {"success": False, "message": "User cannot be found"}
