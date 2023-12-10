@@ -11,7 +11,7 @@ import re
 import qrcode
 from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
-from utils.payment import handle_payment_intent_succeeded
+from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp 
 
 from utils.constants import EMAIL_EXPIRATION_MINUTES, EXPIRATION_DATE_DAYS
 
@@ -121,7 +121,7 @@ def default():
 @app.errorhandler(404)
 
 def not_found(e):
-    print(e)
+    app.logger.warning(e)
     return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[3:])
 
 @app.route("/", methods=["GET", "POST"])
@@ -140,7 +140,7 @@ def policy():
 @api_login_required
 def logout():
     data = request.get_json(force=True)
-    print(data)
+    app.logger.warning(data)
     logout_res = db.dbManager.logout(data.get("username"), data.get("session"))
     return json.dumps(logout_res)
 
@@ -225,21 +225,19 @@ def newAccount():
 
 @app.route("/api/publishable-key", methods=["POST"])
 def fetch_public_key():
-    print("GIMME")
     return json.dumps(os.getenv("STRIPE_PUBLISHABLE_KEY"))
 
 @app.route("/api/request-payment", methods=["POST"])
 def request_payment():
-    print("Requesting payment", flush=True)
+    app.logger.warning("Requesting payment")
     data = request.get_json(force=True)
     cost = data.get("cost")
     if(type(cost) != int or cost < 0 or cost > 50000): #check cost is valid
-        print(type(cost))
-        print(type(cost) == int)
+        app.logger.warning(type(cost))
+        app.logger.warning(type(cost) == int)
         return json.dumps(dict(success = False))
     customerId = None
     if data.get("username") == None or data.get("username") == "":
-        print("nahh")
         return {"success": False, "message": "Username cannot be empty"}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username")).group()
     if(username == "Guest"): #make a random customer object
@@ -247,8 +245,8 @@ def request_payment():
     else: #attempt to retrieve customer, or create a new one
         session = data.get("session")
         #verify user
-        print("Name: ", username)
-        print("Session: ", session)
+        app.logger.warning("Name: ", username)
+        app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: #payed before
@@ -257,19 +255,19 @@ def request_payment():
                     retrievedCustomer = stripe.Customer.retrieve(id) #if this line doesn't error, id is valid
                     customerId = id
                 except stripe.error.InvalidRequestError: #invalid id
-                    print("id is invalid")
+                    app.logger.warning("id is invalid")
                     customerId = stripe.Customer.create()["id"]
                     db.dbManager.addCustomerId(username, customerId)
                 else: #Some other error?
                     return json.dumps(dict(success = False))
                 
             else: #new customer
-                print("new customer")
+                app.logger.warning("new customer")
                 customerId = stripe.Customer.create()["id"]
                 db.dbManager.addCustomerId(username, customerId)
         else:
             #invalid session
-            print("invalid customer")
+            app.logger.warning("invalid customer")
             return json.dumps(dict(success = False))
         
 
@@ -296,21 +294,21 @@ def request_payment():
         publishableKey=os.getenv("STRIPE_PUBLISHABLE_KEY")
     )
 
-    print(response, flush=True)
+    app.logger.warning(response)
 
 
     return json.dumps(response)
 
 @app.route("/api/stripe-webhook", methods=["POST"])
 def stripe_webhook():
-    print("WEBHOOK ACTIVATED!")
+    app.logger.warning("WEBHOOK ACTIVATED!")
     event = None
     payload = request.data
 
     try:
         event = json.loads(payload)
     except json.decoder.JSONDecodeError as e:
-        print('Webhook error while parsing basic request.' + str(e))
+        app.logger.error('Webhook error while parsing basic request.' + str(e))
         return json.dumps(dict(success=False))
     
     #Verify source of request
@@ -320,13 +318,13 @@ def stripe_webhook():
             payload, sig_header, STRIPE_ENDPOINT_SECRET
         )
     except stripe.error.SignatureVerificationError as e:
-        print('Webhook signature verification failed. Error: ' + str(e))
+        app.logger.error('Webhook signature verification failed. Error: ' + str(e))
         return json.dumps(dict(success=False))
 
     # Handle the event
     if event and event['type'] == 'payment_intent.succeeded':
         payment_intent = event['data']['object']  # contains a stripe.PaymentIntent
-        print('Payment for {} succeeded'.format(payment_intent['amount']))
+        app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
         # Then define and call a method to handle the successful payment intent.
         
         handle_payment_intent_succeeded(payment_intent, RECs = format(payment_intent['amount']/20/100, ".2f"))
@@ -335,7 +333,7 @@ def stripe_webhook():
         # Then define and call a method to handle the successful attachment of a PaymentMethod.
     else:
         # Unexpected event type
-        print('Unhandled event type: {}'.format(event['type']))
+        app.logger.warning('Unhandled event type: {}'.format(event['type']))
 
     return json.dumps(dict(success=True))
 
@@ -345,7 +343,6 @@ def reset_password():
     data = request.get_json(force=True)
 
     if data.get("email") == None or data.get("email") == "":
-        print("nahh")
         return {"success": False, "message": "email cannot be empty"}
     
     email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
@@ -382,6 +379,18 @@ def operator_login():
         return json.dumps(response)
     else:
         return render_template("operator-login.html")
+    
+@app.route("/api/resend-verify-email", methods=["POST"])
+def resend_verify_email():
+    data = request.get_json(force=True)
+    
+    email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    
+    if (email == None or email == ""):
+        return {"success": False, "message": "email cannot be empty"}
+
+    
+    return db.dbManager.generate_email_token(email.group())
 
 @app.route("/verify-email", methods=["POST"])
 def web_verify_email():
@@ -394,11 +403,7 @@ def web_verify_email():
     
     user = user.split("/")
     
-    print(user)
-    
     res = db.dbManager.verify_email_token(data.get("digits"), user[0], isOperator=True)
-    
-    print(res)
     
     return res
     
@@ -519,29 +524,29 @@ def lookup():
                     "iata": flight["ident_iata"],
                 }
             except Exception as e:
-                print("Exception getting flight details: " + str(e))
-                print("flight info: ")
-                print(flight)
+                app.logger.error("Exception getting flight details: " + str(e))
+                app.logger.error("flight info: ")
+                app.logger.error(flight)
 
                 return {
                     "success": False,
                     "message": "Flight Info Is Not Complete",
                 }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
-                print(d)
                 return {"success": True,  "flights": [d]}
 
             data.append(d)
 
         # debugging
 
+        """
         def printDict(d):
             print("\n".join(f"{k}: {v}" for k, v in d.items()))
 
         for d in data:
             printDict(d)
             print("\n")
-
+        """
         return {
             "success": True,
             "flights":  data
@@ -582,7 +587,11 @@ if __name__ == "__main__":
     Session(app)
     CORS(app)
     
+    app.logger.warning("WARNING = INFO")
+    
     createMail(app)
+    db.dbManager.getApp(app)
+    paymentGetApp(app)
     app.run(host="0.0.0.0", port=8080, debug=True)
     
     

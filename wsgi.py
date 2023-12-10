@@ -1,10 +1,12 @@
 import datetime
 import os
+import db
 
 from utils.constants import DOMAIN_NAME
 
 from flask_cors import CORS
 from utils.mail import createMail
+from utils.payment import getApp as paymentGetApp 
 from web import app
 from flask_session import Session
 
@@ -38,8 +40,11 @@ app.config.update(dict(
 Session(app)
 CORS(app)
 
-app.logger.info("working on creating mail")
+app.logger.warning("working on creating mail")
+
 createMail(app)
+db.dbManager.getApp(app)
+paymentGetApp(app)
 
 if __name__ == "__main__":
     app.run()

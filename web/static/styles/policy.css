@@ -1,0 +1,6 @@
+#policy-container {
+    height: 90vh;
+    overflow-y: scroll;
+    padding-left: 2vw;
+    padding-right: 2vw;
+}

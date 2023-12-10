@@ -36,6 +36,12 @@ load_dotenv()
 
 #IMPORT DONE
 
+app = None
+
+def getApp(globalApp):
+    global app
+    app = globalApp
+
 def generateRandomToken(size=15):
     return secrets.token_urlsafe(size)[:size]  # to truncate
 
@@ -76,24 +82,37 @@ db = getSession()
 
 
 def generate_email_token(user) -> dict:
-    print("GENERATING")
     """ Generates email token for a specified user. 
-        param user (models.User): models.py user to generate the token for
+        param user (models.User or username/email): models.py user (or email/username) to generate the token for
         session has to be commited after executing this function
         Double check for email_verify_token
     """
-    print("USER CONFIRMED ON: " + str(user.u_confirmed_on))
+    
+    
+    if (type(user) is str):
+        with db() as session:
+            user = list(session.execute(sqlalchemy.select(User).where((User.u_email == user) | (User.u_name == user))).scalars())
+            
+            if (len(user) != 1):
+                return {"success": False, "message": "User cannot be found"}
+            return_val = generate_email_token(user[0])
+            session.commit()
+            return return_val
+    
+    app.logger.warning("GENERATING")
+    app.logger.warning("USER CONFIRMED ON: " + str(user.u_confirmed_on))
+    
     if (user.u_confirmed_on):
         withinTimeLimit = (user.u_confirmed_on + timedelta(
                     minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
         if (withinTimeLimit):
             return {
-                "success": False, 
-                "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
-                "message": "token already generated!"
+                    "success": False, 
+                    "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
+                    "message": "token already generated!"
                 }
     
-    print("keep going!")
+    app.logger.warning("keep going!")
     code = str(int(random.random() * 1_000_000))
 
     code = "000000"[0:6-len(code)] + code  # random code
@@ -101,8 +120,8 @@ def generate_email_token(user) -> dict:
     user.u_confirmed_key = code
     user.u_confirmed_on = datetime.utcnow()
 
-    print("Email:")
-    print(user.u_email)
+    app.logger.warning("Email:")
+    app.logger.warning(user.u_email)
 
     sendMail(user.u_email, "Your code is " + str(code), link=False, subject="Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")")
     return {"success": True, "timeLeft": EMAIL_EXPIRATION_MINUTES*60, "message": "generated email successfully!"}
@@ -131,7 +150,7 @@ def verify_email_token(code, name, isOperator=False) -> dict:
             withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(
                 minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
 
-            print(f"WITHIN TIME LIMIT: {withinTimeLimit}")
+            app.logger.warning(f"WITHIN TIME LIMIT: {withinTimeLimit}")
 
             if userRes[0].u_confirmed_key == code:
                 if withinTimeLimit: 
@@ -149,7 +168,7 @@ def verify_email_token(code, name, isOperator=False) -> dict:
             else:
                 return {"success": False, "message": "Token is invalid!"}
         except Exception as e:
-            print("There was an error with verifying the user: " + str(e), flush=True)
+            app.logger.error("There was an error with verifying the user: " + str(e))
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 
@@ -197,7 +216,7 @@ def add_user(name=None, mail=None, password=None, isOperator=False) -> dict:
 
             return {"success": True, "username": name, "email": mail, "session": sessionRes}
         except Exception as e:
-            print("There was an error with creating the user: " + str(e), flush=True)
+            app.logger.error("There was an error with creating the user: " + str(e))
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 
@@ -234,8 +253,8 @@ def check_session(name, user_session, isOperator=False) -> dict:
             else:
                 return {"success": False, "session": False, "message": "Session is incorrect or expired!"}
         except Exception as e:
-            print("There was an error with checking the session: " +
-                  str(e), flush=True)
+            app.logger.error("There was an error with checking the session: " +
+                  str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
 
 
@@ -285,7 +304,7 @@ def check_user(name, password, session, isOperator=False) -> dict:
 
         return {"success": False, "passwordError": "Username or Password is Incorrect"}
     except Exception as e:
-        print("There was an error on checking user step: " + str(e), flush=True)
+        app.logger.error("There was an error on checking user step: " + str(e))
         return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 
@@ -318,7 +337,7 @@ def reset_session(name, session, isOperator=False) -> (str | None):
 
         return sessionRes
     except Exception as e:
-        print("There was error on the reset session step: " + str(e), flush=True)
+        app.logger.error("There was error on the reset session step: " + str(e))
 
 
 def reset_password(new_pass, token) -> dict:
@@ -351,7 +370,6 @@ def reset_password(new_pass, token) -> dict:
                 timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
             if (userRes[0].u_reset_pass == False or datetime.utcnow() > timeout_time):
-                print("lets cook ")
                 generate_reset_password(userRes[0].u_email, userRes=userRes)
                 session.commit()
 
@@ -381,8 +399,8 @@ def reset_password(new_pass, token) -> dict:
 
         except Exception as e:
             traceback.print_exc()
-            print("There was an error at resetting the password step: " +
-                  str(e), flush=True)
+            app.logger.error("There was an error at resetting the password step: " +
+                  str(e))
             return dict(success=False,
                         message="Server error"
                         )
@@ -442,7 +460,7 @@ def generate_reset_password(email, userRes=None):
             }
     except Exception as e:
         traceback.print_exc()
-        print(f"An error occured on the server: {e}")
+        app.logger.error(f"An error occured on the server: {e}")
 
         return {
             "success": False,
@@ -462,12 +480,12 @@ def login(name, password, isOperator=False) -> dict:
         dict: message
     """
     with db() as session:
-        print(name, password, isOperator)
+        app.logger.warning(name, password, isOperator)
         loginResult = check_user(name, password, session, isOperator=isOperator)
-        print(loginResult)
+        app.logger.warning(loginResult)
         if (loginResult["success"] == True):
             sessionRes = reset_session(name, session, isOperator=isOperator)
-            print("success for login! Session: " + sessionRes)
+            app.logger.warning("success for login! Session: " + sessionRes)
             session.commit()
             loginResult["session"] = sessionRes
         return loginResult
@@ -484,8 +502,8 @@ def change_user_param(user, param_name, new_val) -> None:
     try:
         user[param_name] = new_val
     except Exception as e:
-        print("There was an error in changing parameter of user: " +
-              str(e), flush=True)
+        app.logger.error("There was an error in changing parameter of user: " +
+              str(e))
 
 def change_aircraft_param(plane, param_name, new_val) -> None:
     """changes parameter of aircraft
@@ -498,8 +516,8 @@ def change_aircraft_param(plane, param_name, new_val) -> None:
     try:
         plane[param_name] = new_val
     except Exception as e:
-        print("There was an exception in changing parameter of aircraft: " +
-                str(e), flush=True)
+        app.logger.error("There was an exception in changing parameter of aircraft: " +
+                str(e))
     
     
 
@@ -531,9 +549,8 @@ def logout(name, session_val, isOperator=False) -> dict:
                 "message": "Couldn't find user!"
             }
         except Exception as e:
-            print("There was an error on logging out the user: " + str(e), flush=True)
+            app.logger.error("There was an error on logging out the user: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
-
 
 def getAircraftPricing(valStart, valEnd):
     """gets current aircraft pricing, exclusive (Creates own session)
@@ -552,11 +569,11 @@ def getAircraftPricing(valStart, valEnd):
     with db() as session:
         res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};")) #normal for loop
         
+        """
         for row in res:
-            print(row, flush=True)
+            print(row)
+        """
         
-        
-
 def getGallonsPerHourJSON():
     """gets the DB gallons per hour
 
@@ -568,8 +585,8 @@ def getGallonsPerHourJSON():
             res = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
             return res
         except Exception as e:
-            print("There was an error retrieving gallons per hour: " +
-                  str(e), flush=True)
+            app.logger.error("There was an error retrieving gallons per hour: " +
+                  str(e))
             return list()
 
 
@@ -590,7 +607,7 @@ def getAircraftInfo(code) -> dict:
                 return {"success": True, "aircraft": aircraftRes[0].Aircraft, "CostPerHour": aircraftRes[0].CostPerHour, "GallonsPerHour": aircraftRes[0].GallonsPerHour}
             return {"success": False, "message": "An Error Occured on the Server"}
         except Exception as e:
-            print("There was an error retrieving aircraft: " + str(e), flush=True)
+            app.logger.error("There was an error retrieving aircraft: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
 
 def changeAircraftInfo(aircraft_id, param_name, new_val) -> dict:
@@ -617,7 +634,6 @@ def retrieveCustomerId(name):
         return userRes[0].u_customer_id
 
 def addCustomerId(name, id):
-    print("id: ", id)
     with db() as session:
         userRes = list(session.execute(sqlalchemy.select(
             User).where(User.u_name == name)).scalars())
@@ -632,12 +648,9 @@ def retrieveUserByCustomerId(id):
 
 def getCostByTail(tail_number) -> any:
 
-    print('h')
-
     with db() as session:
         try:
             costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
-            print(costRes)
 
             if (len(costRes) == 1): #disabled for now
                 info = dict(GallonsPerHour=float(costRes[0].GallonsPerHour), CostPerHour=float(costRes[0].CostPerHour), Code=costRes[0].Code, Aircraft=costRes[0].Aircraft)       
@@ -656,7 +669,6 @@ def getCostByTail(tail_number) -> any:
                 f.close()
                 regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))
                 if (regexRes):
-                    print(regexRes)
                     regexRes = regexRes.group()
                     aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
                     aircraftTableMap = [x.Aircraft for x in aircraftTable]
@@ -664,8 +676,8 @@ def getCostByTail(tail_number) -> any:
                     match = aircraftTable[aircraftTableMap.index(difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0])]
                     match = dict(GallonsPerHour=float(match.GallonsPerHour), CostPerHour=float(match.CostPerHour), Code=match.Code, Aircraft=match.Aircraft)       
 
-                    print("match: ")
-                    print(match)
+                    app.logger.warning("match: ")
+                    app.logger.warning(match)
                                 
                     newTail = Tails(tail_num=tail_number, **match)
                     session.add(newTail)
@@ -680,7 +692,7 @@ def getCostByTail(tail_number) -> any:
                     "message": "Could not find tail"
                 }
         except Exception as e:
-            print("There was an error retrieving tail number from Tails table: " + str(e), flush=True)
+            app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
 # print(login("cdx9933@gmail.com", "123"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
