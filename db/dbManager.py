@@ -648,9 +648,13 @@ def getCostByTail(tail_number) -> any:
                 }
             else:
                 print('go: ', tail_number)
+                print("JDJHFJFDS\n\n\n")
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
+                f = open("output.txt", "a")
+                print(str(requestRes.content))
+                f.write(str(requestRes.content))
+                f.close()
                 regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))
-                #print(requestRes.content)
                 if (regexRes):
                     print(regexRes)
                     regexRes = regexRes.group()

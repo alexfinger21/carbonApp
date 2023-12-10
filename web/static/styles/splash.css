@@ -90,6 +90,8 @@ body {
 #splash-EPA-container {
     flex: 1;
     background-color: transparent;
+    padding-right: 2vw;
+    padding-left: 2vw;
 }
 
 .splash-divider {
@@ -103,5 +105,6 @@ body {
 #EPA-image {
     width: 30%;
     height: auto;
-    margin-left: 5%;
+    float: left;
+    padding: 5vh;
 }
