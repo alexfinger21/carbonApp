@@ -166,6 +166,10 @@ def calculate_recs():
         "recs": calculateRecs(flightTime, planeCostPerHour)
     })
 
+@app.route("/contact", methods=["GET"])
+def contact_page():
+    return render_template("contact.html")
+
 @app.route("/api/remote-login", methods=["POST"])
 def remote_login():
     data = request.get_json(force=True)
