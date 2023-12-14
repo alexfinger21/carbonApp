@@ -170,6 +170,14 @@ def calculate_recs():
 def contact_page():
     return render_template("contact.html")
 
+@app.route("/contact", methods=["POST"])
+def receive_contact_form():
+    email = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")).group() if request.form.get("email") and re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")) else None
+    message = request.form.get("message")if request.form.get("message") else None
+    if email:
+        sendMail("thedarthdot@gmail.com", content="Email: " + email + "\nMessage: " + message if message else "", subject="Support Requested")
+    return render_template("contactSent.html", email=email)
+
 @app.route("/api/remote-login", methods=["POST"])
 def remote_login():
     data = request.get_json(force=True)

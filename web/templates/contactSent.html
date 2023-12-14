@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block stylesheet %}
+<link rel="stylesheet" href="{{url_for('static', filename='styles/contact.css')}}">
+{% endblock %}
+
+{% block title %}
+<title>Greenskies: Contact</title>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Message sent to {{email}}</h2>
+    <p>We will respond to you soon!</p>
+</div>
+{% endblock %}

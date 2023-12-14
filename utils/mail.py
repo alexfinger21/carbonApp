@@ -22,6 +22,7 @@ def createMail(app):
     app.logger.warning("CREATED MAIL")
 
 def sendMail(email, content, link=False, subject=None):
+    print("content is: " + content)
     new_thread = threading.Thread(target=sendMail_thread, args=(email, content, link, subject))
     new_thread.start()
 
@@ -33,6 +34,7 @@ def sendMail_thread(email, code, link, subject):
     with APP.app_context():
         try:
             msg = Message(subject=subject, sender = os.getenv("MAIL_USERNAME"), recipients=[email])
+            print("Code is: " + code)
             msg.html = render_template("email.html", code=code, link=link)
 
              #to use images in the email it's necessary to add them as attachments with a content-id
