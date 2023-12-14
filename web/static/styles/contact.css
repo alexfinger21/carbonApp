@@ -43,6 +43,12 @@ p {
     text-align: center;
 }
 
+#contact-description {
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 textarea {
     height: 25vh;
 }
