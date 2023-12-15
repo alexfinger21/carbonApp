@@ -235,6 +235,25 @@ def newAccount():
     return json.dumps(response)
 
 
+@app.route("/api/delete-account") 
+def delete_account():
+    data = request.get_json(force=True)
+    if data == None:
+        return {"success": False}
+    if data.get("username") == None or data.get("username") == "":
+        return {"success": False}
+    if data.get("password") == None or data.get("password") == "":
+        return {"success": False}
+    username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
+    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
+    
+    response = db.dbManager.remove_user(
+        name=username.group(), password=password.group())
+    print("DELETE RESPONSE: ")
+    print(response)
+
+
+
 @app.route("/api/publishable-key", methods=["POST"])
 def fetch_public_key():
     return json.dumps(os.getenv("STRIPE_PUBLISHABLE_KEY"))

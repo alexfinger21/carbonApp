@@ -219,6 +219,40 @@ def add_user(name=None, mail=None, password=None, isOperator=False) -> dict:
             app.logger.error("There was an error with creating the user: " + str(e))
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
+def remove_user(name=None, password=None) -> dict:
+    """Adds user to database, creates own session
+
+    Args:
+        name (str, optional): name. Defaults to None.
+        session (str, optional): session. Defaults to None.
+        password (str, optional): password. Defaults to None.
+
+    Returns:
+        dict: message
+    """
+    with db() as session:
+        try:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name )).scalars())  # check if user matches email or username
+            res = False
+
+            if len(userRes) < 1:
+                return {"success": False, "usernameError": "Username/Email Does Not Exist"}
+            elif len(userRes) > 1:
+                return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
+
+            # check if password matches with salt, encode converts to utf-8
+            res = checkpw(password.encode(), userRes[0].u_password)
+            print("RES: ", res)
+            if(res):
+                #userRes[0].delete()
+                print("YEP")
+                return {"success": True}
+            return {"success": False, "message": "Password does not match"}
+        except Exception as e:
+            app.logger.error("There was an error with creating the user: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server"}
+
+
 
 def check_session(name, user_session, isOperator=False) -> dict:
     """checks user session if they're logged in correctly, creates own session
