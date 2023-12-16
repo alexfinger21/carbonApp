@@ -235,14 +235,18 @@ def newAccount():
     return json.dumps(response)
 
 
-@app.route("/api/delete-account") 
+@app.route("/api/delete-account", methods=["POST"]) 
 def delete_account():
+    print("word??")
     data = request.get_json(force=True)
     if data == None:
+        print("word")
         return {"success": False}
     if data.get("username") == None or data.get("username") == "":
+        print("oh")
         return {"success": False}
     if data.get("password") == None or data.get("password") == "":
+        print("oh word")
         return {"success": False}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
     password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
@@ -251,6 +255,7 @@ def delete_account():
         name=username.group(), password=password.group())
     print("DELETE RESPONSE: ")
     print(response)
+    return json.dumps(response)
 
 
 

@@ -220,7 +220,7 @@ def add_user(name=None, mail=None, password=None, isOperator=False) -> dict:
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
 def remove_user(name=None, password=None) -> dict:
-    """Adds user to database, creates own session
+    """Removes user from database, creates own session
 
     Args:
         name (str, optional): name. Defaults to None.
@@ -236,16 +236,16 @@ def remove_user(name=None, password=None) -> dict:
             res = False
 
             if len(userRes) < 1:
-                return {"success": False, "usernameError": "Username/Email Does Not Exist"}
+                return {"success": False, "message": "Username/Email Does Not Exist"}
             elif len(userRes) > 1:
-                return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
+                return {"success": False, "message": "An Error Occured on the Server: More Than One Response for Username"}
 
             # check if password matches with salt, encode converts to utf-8
             res = checkpw(password.encode(), userRes[0].u_password)
             print("RES: ", res)
             if(res):
-                #userRes[0].delete()
-                print("YEP")
+                session.delete(userRes[0])
+                session.commit()
                 return {"success": True}
             return {"success": False, "message": "Password does not match"}
         except Exception as e:
