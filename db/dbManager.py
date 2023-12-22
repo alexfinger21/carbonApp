@@ -109,7 +109,7 @@ def generate_email_token(user) -> dict:
             return {
                     "success": False, 
                     "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
-                    "message": "token already generated!"
+                    "message": "There is already a valid existing code!"
                 }
     
     app.logger.warning("keep going!")
@@ -242,7 +242,6 @@ def remove_user(name=None, password=None) -> dict:
 
             # check if password matches with salt, encode converts to utf-8
             res = checkpw(password.encode(), userRes[0].u_password)
-            print("RES: ", res)
             if(res):
                 session.delete(userRes[0])
                 session.commit()
@@ -694,11 +693,9 @@ def getCostByTail(tail_number) -> any:
                     "data": info,
                 }
             else:
-                print('go: ', tail_number)
-                print("JDJHFJFDS\n\n\n")
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 f = open("output.txt", "a")
-                print(str(requestRes.content))
+                #print(str(requestRes.content))
                 f.write(str(requestRes.content))
                 f.close()
                 regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))

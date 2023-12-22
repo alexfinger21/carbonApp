@@ -82,17 +82,19 @@ def GPHPlaneType(planeType):
             return 10
 
 def calculateRecs(filed_ete, GallonsPerHour):
-    print(str(filed_ete) + " - " + str(GallonsPerHour))
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 #placeholder value
     return '{:.2f}'.format(
-        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37
+        float(filed_ete) / 3600 * float(gph) / 44.37
     )
 
 def calculateRecsPerHour(GallonsPerHour):
-    return float(GallonsPerHour) / 44.37
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 #placeholder value
+    return float(gph) / 44.37
 
 def calculateCost(filed_ete, CostPerHour):
+    cost = float(CostPerHour) if float(CostPerHour) > 0 else 5 #to prevent payment errors
     return '${:.2f}'.format(
-        float(filed_ete) / 3600 * float(CostPerHour)
+        float(filed_ete) / 3600 * float(cost)
     )
 
 def findAircraftCode(flights):
@@ -158,7 +160,6 @@ def calculate_recs():
     if (not flightTime): #for now
         return json.dumps({"success": False, "message": "Please provide a flight time"})
     
-    print("successs")
     return json.dumps({
         "success": True,
         "message": "Successful", 
@@ -236,24 +237,18 @@ def newAccount():
 
 @app.route("/api/delete-account", methods=["POST"]) 
 def delete_account():
-    print("word??")
     data = request.get_json(force=True)
     if data == None:
-        print("word")
         return {"success": False}
     if data.get("username") == None or data.get("username") == "":
-        print("oh")
         return {"success": False}
     if data.get("password") == None or data.get("password") == "":
-        print("oh word")
         return {"success": False}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
     password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
     
     response = db.dbManager.remove_user(
         name=username.group(), password=password.group())
-    print("DELETE RESPONSE: ")
-    print(response)
     return json.dumps(response)
 
 
@@ -280,8 +275,9 @@ def request_payment():
     else: #attempt to retrieve customer, or create a new one
         session = data.get("session")
         #verify user
-        app.logger.warning("Name: ", username)
-        app.logger.warning("Session: ", session)
+        print("USERNAME: ", username)
+        #app.logger.warning("Name: ", username)
+        #app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: #payed before
@@ -473,7 +469,6 @@ def validate():
 @app.route("/api/find", methods=["POST"])
 @api_login_required
 def lookup():
-
     ident_json = request.get_json(force=True)["ident"]
 
     if (not ident_json):
@@ -519,7 +514,7 @@ def lookup():
                     "assistiveData": True, #means data is not complete
                     "registration": ident,
                     "aircraftType": data.get("Aircraft"),
-                    "costPerHour": data.get("CostPerHour"),
+                    "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else 5,
                     "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
                 }
             else:
