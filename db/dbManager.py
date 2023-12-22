@@ -109,7 +109,7 @@ def generate_email_token(user) -> dict:
             return {
                     "success": False, 
                     "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
-                    "message": "token already generated!"
+                    "message": "There is already a valid existing code!"
                 }
     
     app.logger.warning("keep going!")
@@ -218,6 +218,39 @@ def add_user(name=None, mail=None, password=None, isOperator=False) -> dict:
         except Exception as e:
             app.logger.error("There was an error with creating the user: " + str(e))
             return {"success": False, "passwordError": "An Error Occured on the Server"}
+
+def remove_user(name=None, password=None) -> dict:
+    """Removes user from database, creates own session
+
+    Args:
+        name (str, optional): name. Defaults to None.
+        session (str, optional): session. Defaults to None.
+        password (str, optional): password. Defaults to None.
+
+    Returns:
+        dict: message
+    """
+    with db() as session:
+        try:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name )).scalars())  # check if user matches email or username
+            res = False
+
+            if len(userRes) < 1:
+                return {"success": False, "message": "Username/Email Does Not Exist"}
+            elif len(userRes) > 1:
+                return {"success": False, "message": "An Error Occured on the Server: More Than One Response for Username"}
+
+            # check if password matches with salt, encode converts to utf-8
+            res = checkpw(password.encode(), userRes[0].u_password)
+            if(res):
+                session.delete(userRes[0])
+                session.commit()
+                return {"success": True}
+            return {"success": False, "message": "Password does not match"}
+        except Exception as e:
+            app.logger.error("There was an error with creating the user: " + str(e))
+            return {"success": False, "message": "An Error Occured on the Server"}
+
 
 
 def check_session(name, user_session, isOperator=False) -> dict:
@@ -661,8 +694,11 @@ def getCostByTail(tail_number) -> any:
                 }
             else:
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
+                f = open("output.txt", "a")
+                #print(str(requestRes.content))
+                f.write(str(requestRes.content))
+                f.close()
                 regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))
-                #print(requestRes.content)
                 if (regexRes):
                     regexRes = regexRes.group()
                     aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())

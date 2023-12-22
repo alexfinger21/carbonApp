@@ -82,17 +82,19 @@ def GPHPlaneType(planeType):
             return 10
 
 def calculateRecs(filed_ete, GallonsPerHour):
-    print(str(filed_ete) + " - " + str(GallonsPerHour))
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 #placeholder value
     return '{:.2f}'.format(
-        float(filed_ete) / 3600 * float(GallonsPerHour) / 44.37
+        float(filed_ete) / 3600 * float(gph) / 44.37
     )
 
 def calculateRecsPerHour(GallonsPerHour):
-    return float(GallonsPerHour) / 44.37
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 #placeholder value
+    return float(gph) / 44.37
 
 def calculateCost(filed_ete, CostPerHour):
+    cost = float(CostPerHour) if float(CostPerHour) > 0 else 5 #to prevent payment errors
     return '${:.2f}'.format(
-        float(filed_ete) / 3600 * float(CostPerHour)
+        float(filed_ete) / 3600 * float(cost)
     )
 
 def findAircraftCode(flights):
@@ -158,13 +160,23 @@ def calculate_recs():
     if (not flightTime): #for now
         return json.dumps({"success": False, "message": "Please provide a flight time"})
     
-    print("successs")
     return json.dumps({
         "success": True,
         "message": "Successful", 
         "cost": calculateCost(flightTime, planeCostPerHour),
         "recs": calculateRecs(flightTime, planeCostPerHour)
     })
+
+@app.route("/contact", methods=["GET", "POST"])
+def contact_page():
+    if request.method == "GET":
+        return render_template("contact.html")
+    else:
+        email = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")).group() if request.form.get("email") and re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")) else None
+        message = request.form.get("message") if request.form.get("message") else None
+        if email:
+            sendMail("cdx9933@gmail.com", content="Email: " + email + "\nMessage: " + message if message else "", subject="Support Requested")
+        return render_template("contactSent.html", email=email)
 
 @app.route("/api/remote-login", methods=["POST"])
 def remote_login():
@@ -223,6 +235,24 @@ def newAccount():
     return json.dumps(response)
 
 
+@app.route("/api/delete-account", methods=["POST"]) 
+def delete_account():
+    data = request.get_json(force=True)
+    if data == None:
+        return {"success": False}
+    if data.get("username") == None or data.get("username") == "":
+        return {"success": False}
+    if data.get("password") == None or data.get("password") == "":
+        return {"success": False}
+    username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
+    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
+    
+    response = db.dbManager.remove_user(
+        name=username.group(), password=password.group())
+    return json.dumps(response)
+
+
+
 @app.route("/api/publishable-key", methods=["POST"])
 def fetch_public_key():
     return json.dumps(os.getenv("STRIPE_PUBLISHABLE_KEY"))
@@ -245,8 +275,9 @@ def request_payment():
     else: #attempt to retrieve customer, or create a new one
         session = data.get("session")
         #verify user
-        app.logger.warning("Name: ", username)
-        app.logger.warning("Session: ", session)
+        print("USERNAME: ", username)
+        #app.logger.warning("Name: ", username)
+        #app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: #payed before
@@ -438,7 +469,6 @@ def validate():
 @app.route("/api/find", methods=["POST"])
 @api_login_required
 def lookup():
-
     ident_json = request.get_json(force=True)["ident"]
 
     if (not ident_json):
@@ -484,7 +514,7 @@ def lookup():
                     "assistiveData": True, #means data is not complete
                     "registration": ident,
                     "aircraftType": data.get("Aircraft"),
-                    "costPerHour": data.get("CostPerHour"),
+                    "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else 5,
                     "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
                 }
             else:
