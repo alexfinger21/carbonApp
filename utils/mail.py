@@ -21,11 +21,11 @@ def createMail(app):
     APP_MAIL = Mail(app=app)
     app.logger.warning("CREATED MAIL")
 
-def sendMail(email, content, link=False, subject=None):
-    new_thread = threading.Thread(target=sendMail_thread, args=(email, content, link, subject))
+def sendMail(email, content, link=False, subject=None, isVerify=False):
+    new_thread = threading.Thread(target=sendMail_thread, args=(email, content, link, subject, isVerify))
     new_thread.start()
 
-def sendMail_thread(email, code, link, subject):
+def sendMail_thread(email, code, link, subject, isVerify):
     global APP_MAIL
     while (APP_MAIL == None):
         time.sleep(EMAIL_LOAD_WAIT_PERIOD)
@@ -33,7 +33,7 @@ def sendMail_thread(email, code, link, subject):
     with APP.app_context():
         try:
             msg = Message(subject=subject, sender = os.getenv("MAIL_USERNAME"), recipients=[email])
-            msg.html = render_template("email.html", code=code, link=link)
+            msg.html = render_template("email.html", code=code, link=link, isVerify=isVerify)
 
              #to use images in the email it's necessary to add them as attachments with a content-id
 
