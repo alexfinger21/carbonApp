@@ -171,7 +171,6 @@ def verify_email_token(code, name, isOperator=False) -> dict:
             app.logger.error("There was an error with verifying the user: " + str(e))
             return {"success": False, "passwordError": "An Error Occured on the Server"}
 
-
 def add_user(name=None, mail=None, password=None, isOperator=False) -> dict:
     """Adds user to database, creates own session
 
@@ -483,7 +482,7 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_session = randomToken
 
             sendMail(userRes[0].u_email, "Click to reset your password", subject="Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")",
-                     link=f"https://{DOMAIN_NAME}/reset-password?token={randomToken}&username={userRes[0].u_name}")
+                     link=f"https://{DOMAIN_NAME}/reset-password?token={randomToken}&username={userRes[0].u_name}", isVerify=False)
 
             session.commit()
 

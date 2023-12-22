@@ -175,7 +175,7 @@ def contact_page():
         email = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")).group() if request.form.get("email") and re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")) else None
         message = request.form.get("message") if request.form.get("message") else None
         if email:
-            sendMail("cdx9933@gmail.com", content="Email: " + email + "\nMessage: " + message if message else "", subject="Support Requested")
+            sendMail("cdx9933@gmail.com", content="Email: " + email + "\nMessage: " + message if message else "", subject="Support Requested", isVerify=False)
         return render_template("contactSent.html", email=email)
 
 @app.route("/api/remote-login", methods=["POST"])
