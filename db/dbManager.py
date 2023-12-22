@@ -482,7 +482,7 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
-            sendMail(userRes[0].u_email, "Click me to reset your password", subject="Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")",
+            sendMail(userRes[0].u_email, "Click to reset your password", subject="Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")",
                      link=f"https://{DOMAIN_NAME}/reset-password?token={randomToken}&username={userRes[0].u_name}")
 
             session.commit()
@@ -693,12 +693,17 @@ def getCostByTail(tail_number) -> any:
                     "data": info,
                 }
             else:
+                print("tail: ", tail_number)
+                print(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
-                f = open("output.txt", "a")
+                #debugging:
+                #f = open("output.txt", "a")
                 #print(str(requestRes.content))
-                f.write(str(requestRes.content))
-                f.close()
+                #f.write(str(requestRes.content))
+                #f.close()
                 regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))
+                print("REGEX RES: ")
+                print(regexRes)
                 if (regexRes):
                     regexRes = regexRes.group()
                     aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
