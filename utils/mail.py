@@ -1,3 +1,4 @@
+from datetime import datetime
 import time
 from flask_mail import Mail, Message
 from flask import render_template
@@ -7,6 +8,8 @@ import threading
 import os
 
 from dotenv import load_dotenv
+
+from utils.constants import DOMAIN_NAME
 
 load_dotenv()
 
@@ -21,8 +24,20 @@ def createMail(app):
     APP_MAIL = Mail(app=app)
     app.logger.warning("CREATED MAIL")
 
-def sendMail(email, content, link=False, subject=None, isVerify=False):
-    new_thread = threading.Thread(target=sendMail_thread, args=(email, content, link, subject, isVerify))
+def sendMail(email, content, template=None, *args, **kwargs):
+    assert template != None, "ERROR: no template given to sendMail function"
+    args = None
+    if template == "reset-password":
+        args = (email, content, kwargs.get("link"), "Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", False)
+    elif template == "verify-email":
+        args = (email, content, False, "Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", True)
+    elif template == "contact":
+        args = (email, content, False, "Support Requested", False)
+    elif template == "payment-success":
+        args = (email, content, False, f"Greenskies payment on {datetime.now().strftime('%m/%d/%Y, %H:%M:%S')}", False)
+    else:
+        AttributeError("Email template doesn't exist!")
+    new_thread = threading.Thread(target=sendMail_thread, args=args)
     new_thread.start()
 
 def sendMail_thread(email, code, link, subject, isVerify):
