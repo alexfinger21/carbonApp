@@ -132,10 +132,18 @@ def default():
     #new splash
     return render_template("splash.html")
 
+@app.route("/tails/<tail>", methods=["GET", "POST"])
+def getApp(tail=None):
+    return redirect("/")
+
 @app.route("/policy", methods=["GET", "POST"]) #privacy policy page
 # @login_required
 def policy():
     return render_template("policy.html")
+
+@app.route("/qr-codes")
+def demoQr():
+    return render_template("qr-codes.html")
 
 
 @app.route("/api/logout", methods=["POST"])
@@ -175,7 +183,11 @@ def contact_page():
         email = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")).group() if request.form.get("email") and re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")) else None
         message = request.form.get("message") if request.form.get("message") else None
         if email:
-            sendMail("cdx9933@gmail.com", content="Email: " + email + "\nMessage: " + message if message else "", subject="Support Requested", isVerify=False)
+            sendMail(email="greenskyemailverify@gmail.com",
+                     template="email.html",
+                     content="Email: " + email + "\nMessage: " + message if message else "",
+                     subject="Support Requested",
+                     isVerify=False)
         return render_template("contactSent.html", email=email)
 
 @app.route("/api/remote-login", methods=["POST"])

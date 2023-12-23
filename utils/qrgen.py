@@ -24,7 +24,7 @@ def addTimestampDir(name):
     return path
     
 
-def createQRCode(folder, data):
+def createQRCode(folder, data, name="Unnamed"):
     print(folder)
     qr = qrcode.QRCode(
         border = 1,
@@ -38,7 +38,7 @@ def createQRCode(folder, data):
     
     img = qr.make_image(fill_color="black", back_color = "white")
     
-    img.save(folder + f"\{data}" + ".png")
+    img.save(folder + f"\{name}" + ".png")
 
 def getQrCodes(icao):
     payload = {}
@@ -55,6 +55,19 @@ def getQrCodes(icao):
     path = addTimestampDir("gen")
     
     for departure in j["scheduled_departures"]:
-        createQRCode(path, departure["ident_icao"])
+        code = departure["ident_icao"]
+        createQRCode(path, "https://skies.green/tails/"+code, code)
         
-getQrCodes("KCGF")
+def customQrCode(code, path=None):
+    if not path:
+        path=addTimestampDir("gen")
+    createQRCode(path, "https://skies.green/tails/"+code, code)
+
+#getQrCodes("KCGF")
+path = addTimestampDir("gen")
+customQrCode("N883TW", path)
+customQrCode("N9021H", path)
+customQrCode("N1LF", path)
+customQrCode("N721TW", path)
+customQrCode("N102DU", path)
+customQrCode("N968NN", path)
