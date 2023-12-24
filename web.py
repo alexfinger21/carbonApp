@@ -141,7 +141,7 @@ def getApp(tail=None):
 def policy():
     return render_template("policy.html")
 
-@app.route("/codes")
+@app.route("/codes", methods=["GET"])
 def demoQr():
     qrs = []
     url = "./web/static/qr2/"
@@ -150,6 +150,9 @@ def demoQr():
             qrs.append(filename)
     return render_template("qr-codes.html", files=qrs)
 
+@app.route("/app-portal", methods=["GET"])
+def app_portal():
+    return render_template("app-portal.html")
 
 @app.route("/api/logout", methods=["POST"])
 @api_login_required
@@ -253,6 +256,7 @@ def newAccount():
 
 
 @app.route("/api/delete-account", methods=["POST"]) 
+@api_login_required
 def delete_account():
     data = request.get_json(force=True)
     if data == None:

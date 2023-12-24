@@ -24,21 +24,21 @@ def createMail(app):
     APP_MAIL = Mail(app=app)
     app.logger.warning("CREATED MAIL")
 
-def sendMail(email, content, template=None, *args, **kwargs):
+def sendMail(email, content, template=None, **kwargs):
     assert template != None, "ERROR: no template given to sendMail function"
-    args = None
+    sendArgs = None
     if template == "reset-password":
-        args = (email, content, "email.html", kwargs.get("link"), "Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", False)
+        sendArgs = (email, content, "email.html", kwargs.get("link"), "Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", False)
     elif template == "verify-email":
-        args = (email, content, "email.html", False, "Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", True)
+        sendArgs = (email, content, "email.html", False, "Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", True)
     elif template == "contact":
-        args = (email, content, "email.html", False, "Support Requested", False)
+        sendArgs = (email, content, "email.html", False, "Support Requested", False)
     elif template == "payment-success":
-        args = (email, content, "email.html", False, f"Greenskies payment on {datetime.now().strftime('%m/%d/%Y, %H:%M:%S')}", False)
+        sendArgs = (email, content, "email.html", False, f"Greenskies payment on {datetime.now().strftime('%m/%d/%Y, %H:%M:%S')}", False)
     else:
-        AttributeError("Email template doesn't exist!")
+        raise AttributeError("Email template doesn't exist!")
         
-    new_thread = threading.Thread(target=sendMail_thread, args=args)
+    new_thread = threading.Thread(target=sendMail_thread, args=sendArgs)
     new_thread.start()
 
 def sendMail_thread(email, content, template, link, subject, isVerify):

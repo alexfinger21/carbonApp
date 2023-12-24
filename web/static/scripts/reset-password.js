@@ -22,5 +22,3 @@ window.addEventListener("load", () => {
         }
     }, 1000)
 })
-
-console.log("got here")
