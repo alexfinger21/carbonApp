@@ -123,14 +123,8 @@ def generate_email_token(user) -> dict:
     app.logger.warning("Email:")
     app.logger.warning(user.u_email)
 
-    sendMail(
-        email=user.u_email,
-        template="email.html",
-        content="Your code is " + str(code),
-        link=False,
-        subject="Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")",
-        isVerify=True
-    )
+    sendMail(user.u_email, "Your code is " + str(code), template="verify-email")
+    
     return {"success": True, "timeLeft": EMAIL_EXPIRATION_MINUTES*60, "message": "generated email successfully!"}
 
 

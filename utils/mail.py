@@ -24,24 +24,24 @@ def createMail(app):
     APP_MAIL = Mail(app=app)
     app.logger.warning("CREATED MAIL")
 
-def sendMail(email, content, template=None, *args, **kwargs):
+def sendMail(email, content, template=None, **kwargs):
     assert template != None, "ERROR: no template given to sendMail function"
-    args = None
+    sendArgs = None
     if template == "reset-password":
-        args = (email, content, kwargs.get("link"), "Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", False)
+        sendArgs = (email, content, "email.html", kwargs.get("link"), "Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", False)
     elif template == "verify-email":
-        args = (email, content, False, "Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", True)
+        sendArgs = (email, content, "email.html", False, "Verify Email for Green Skies (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")", True)
     elif template == "contact":
-        args = (email, content, False, "Support Requested", False)
+        sendArgs = (email, content, "email.html", False, "Support Requested", False)
     elif template == "payment-success":
-        args = (email, content, False, f"Greenskies payment on {datetime.now().strftime('%m/%d/%Y, %H:%M:%S')}", False)
+        sendArgs = (email, content, "email.html", False, f"Greenskies payment on {datetime.now().strftime('%m/%d/%Y, %H:%M:%S')}", False)
     else:
-        AttributeError("Email template doesn't exist!")
+        raise AttributeError("Email template doesn't exist!")
         
-    new_thread = threading.Thread(target=sendMail_thread, args=args)
+    new_thread = threading.Thread(target=sendMail_thread, args=sendArgs)
     new_thread.start()
 
-def sendMail_thread(email, code, link, subject, isVerify):
+def sendMail_thread(email, content, template, link, subject, isVerify):
     global APP_MAIL
     while (APP_MAIL == None):
         time.sleep(EMAIL_LOAD_WAIT_PERIOD)
@@ -49,7 +49,7 @@ def sendMail_thread(email, code, link, subject, isVerify):
     with APP.app_context():
         try:
             msg = Message(subject=subject, sender = os.getenv("MAIL_USERNAME"), recipients=[email])
-            msg.html = render_template("email.html", code=code, link=link, isVerify=isVerify)
+            msg.html = render_template(template, content=content, link=link, isVerify=isVerify)
 
              #to use images in the email it's necessary to add them as attachments with a content-id
 

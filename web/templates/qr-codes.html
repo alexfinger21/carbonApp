@@ -1,6 +1,8 @@
 {% extends "layout.html" %}
 {% block stylesheet %}
-<link rel="stylesheet" href="{{url_for('static', filename='styles/splash.css')}}">
+<link rel="stylesheet" href="{{url_for('static', filename='styles/qr-codes.css')}}">
+<link rel="stylesheet" href="{{url_for('static', filename='lightbox/lightbox/dist/css/lightbox.css')}}">
+
 {% endblock %}
 
 {% block title %}
@@ -8,5 +10,20 @@
 {% endblock %}
 
 {% block content %}
+<p class="header">Click on a QR code to enlarge it</p>
 
+<div class="grid">
+    <script src="{{ url_for('static', filename='lightbox/lightbox/dist/js/lightbox-plus-jquery.js') }}"></script>
+
+    {% for filename in files %}
+    <div class="border">
+        <a class="item" href="{{url_for('static', filename='qr2/'+filename)}}" data-lightbox="image-1" data-title="{{filename}}">
+            <img class="qr-img" src="{{url_for('static', filename='qr2/'+filename)}}"
+                alt="{{'QR Code ' + filename}}">
+        </a>
+    </div>
+        
+    {% endfor %}
+
+</div>
 {% endblock %}

@@ -141,10 +141,18 @@ def getApp(tail=None):
 def policy():
     return render_template("policy.html")
 
-@app.route("/qr-codes")
+@app.route("/codes", methods=["GET"])
 def demoQr():
-    return render_template("qr-codes.html")
+    qrs = []
+    url = "./web/static/qr2/"
+    for filename in os.listdir(url):
+        if filename.endswith(".png"):
+            qrs.append(filename)
+    return render_template("qr-codes.html", files=qrs)
 
+@app.route("/app-portal", methods=["GET"])
+def app_portal():
+    return render_template("app-portal.html")
 
 @app.route("/api/logout", methods=["POST"])
 @api_login_required
@@ -184,7 +192,7 @@ def contact_page():
         message = request.form.get("message") if request.form.get("message") else None
         if email:
             sendMail(email="greenskyemailverify@gmail.com",
-                     template="email.html",
+                     template="verify-email",
                      content="Email: " + email + "\nMessage: " + message if message else "",
                      subject="Support Requested",
                      isVerify=False)
@@ -248,6 +256,7 @@ def newAccount():
 
 
 @app.route("/api/delete-account", methods=["POST"]) 
+@api_login_required
 def delete_account():
     data = request.get_json(force=True)
     if data == None:
