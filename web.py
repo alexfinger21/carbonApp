@@ -599,9 +599,7 @@ def lookup():
             "message": "An error occured on the server"
         }
 
-if __name__ == "__main__":
-
-
+def createApp() -> flask.Flask:
     app.config["SESSION_PERMANENT"] = True
     app.config["SESSION_TYPE"] = "filesystem"
     app.config["PERMANENT_SESSION_LIFETIME"] = datetime.timedelta(hours=4)
@@ -634,6 +632,9 @@ if __name__ == "__main__":
     createMail(app)
     db.dbManager.getApp(app)
     paymentGetApp(app)
+    
+    return app
+
+if __name__ == "__main__":
+    app = createApp()
     app.run(host="0.0.0.0", port=8080, debug=True)
-    
-    
