@@ -14,6 +14,7 @@ class testMail(unittest.TestCase):
             template = "payment-success",
             content = f"Thank you for contributing {5} REC to neutralize the plane's carbon footprint!"
         )
+        print("\n CHECK greenskiesemailverify EMAIL \n")
         app.run()
         
         
