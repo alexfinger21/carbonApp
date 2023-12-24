@@ -121,3 +121,6 @@ sudo ln -s /etc/nginx/sites-available/<app_name> /etc/nginx/sites-enabled
     sudo ufw allow 'Nginx Full'
 ```
 
+## Testing
+
+* To test, simply make sure your environment (.venv) is enabled and run the following command: `python -m testing.[test-name]`

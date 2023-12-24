@@ -37,6 +37,7 @@ def sendMail(email, content, template=None, *args, **kwargs):
         args = (email, content, "email.html", False, f"Greenskies payment on {datetime.now().strftime('%m/%d/%Y, %H:%M:%S')}", False)
     else:
         AttributeError("Email template doesn't exist!")
+        
     new_thread = threading.Thread(target=sendMail_thread, args=args)
     new_thread.start()
 
@@ -63,7 +64,11 @@ def sendMail_thread(email, content, template, link, subject, isVerify):
                         fType = "images/png"
                     else:
                         APP.logger.error("Could not find image type of", fName[-3:] )
-                    msg.attach(fName, fType, open(fPath, "rb").read(), "inline", headers=[["Content-ID", "<"+fName+">"],])
+                        
+                    file = open(fPath, "rb")
+                    msg.attach(fName, fType, file.read(), "inline", headers=[["Content-ID", "<"+fName+">"],])
+                    
+                    file.close()
 
             APP_MAIL.send(msg)
             
