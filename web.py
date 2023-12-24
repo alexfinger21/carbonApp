@@ -141,9 +141,14 @@ def getApp(tail=None):
 def policy():
     return render_template("policy.html")
 
-@app.route("/qr-codes")
+@app.route("/codes")
 def demoQr():
-    return render_template("qr-codes.html")
+    qrs = []
+    url = "./web/static/qr2/"
+    for filename in os.listdir(url):
+        if filename.endswith(".png"):
+            qrs.append(filename)
+    return render_template("qr-codes.html", files=qrs)
 
 
 @app.route("/api/logout", methods=["POST"])
@@ -184,7 +189,7 @@ def contact_page():
         message = request.form.get("message") if request.form.get("message") else None
         if email:
             sendMail(email="greenskyemailverify@gmail.com",
-                     template="email.html",
+                     template="verify-email",
                      content="Email: " + email + "\nMessage: " + message if message else "",
                      subject="Support Requested",
                      isVerify=False)
