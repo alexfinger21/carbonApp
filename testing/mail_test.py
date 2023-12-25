@@ -1,8 +1,6 @@
 import unittest
-from utils.mail import createMail, sendMail
+from utils.mail import sendMail
 from web import createApp
-from time import sleep
-import threading
 
 class testMail(unittest.TestCase):
     def test_complete_transaction(self):
