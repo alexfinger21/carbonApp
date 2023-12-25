@@ -146,6 +146,7 @@ def verify_email_token(code, name, isOperator=False) -> dict:
                 Admin_User).where(Admin_User.u_name == name)).scalars())
 
             if len(userRes) < 1:
+                print("nope!!")
                 return {"success": False, "message": "Token is invalid!"}
 
             withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(
@@ -165,6 +166,7 @@ def verify_email_token(code, name, isOperator=False) -> dict:
                 else:
                     generate_email_token(userRes[0])
                     session.commit()
+                    print("timed out")
                     return {"success": False, "timeout": True, "message": "Token timed out; check email for new token"}
             else:
                 return {"success": False, "message": "Token is invalid!"}
@@ -392,11 +394,13 @@ def reset_password(new_pass, token) -> dict:
 
             if len(userRes) < 1:
                 return dict(success=False,
-                            message="Couldn't find user!"
+                            message="Link is Invalid",
+                            logOut=True,
                             )
             if len(userRes) > 1:
                 return dict(success=False,
-                            message=f"Server error - count = {len(userRes)}"
+                            message=f"Multiple Users Found",
+                            logOut=True,
                             )
 
             timeout_time = userRes[0].u_timeout + \
@@ -407,7 +411,8 @@ def reset_password(new_pass, token) -> dict:
                 session.commit()
 
                 return dict(success=False,
-                            message="password reset timeout, check email for new code"
+                            message="Link is expired, check email for new link",
+                            logOut=True
                             )
 
             if (token == userRes[0].u_session):
@@ -482,13 +487,12 @@ def generate_reset_password(email, userRes=None):
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
-            sendMail(
-                email=userRes[0].u_email,
-                content="Click to reset your password",
-                subject="Greenskies Reset Password (" + datetime.now().strftime("%m/%d/%Y, %H:%M:%S") + ")",
+            sendMail(userRes[0].u_email,
+                "Click to reset your password",
                 link=f"https://{DOMAIN_NAME}/reset-password?token={randomToken}&username={userRes[0].u_name}",
-                isVerify=False
-            )
+                template="reset-password")
+
+            
 
             session.commit()
 
@@ -584,7 +588,7 @@ def logout(name, session_val, isOperator=False) -> dict:
                 }
             return {
                 "success": False,
-                "message": "Couldn't find user!"
+                "message": "User Not Found"
             }
         except Exception as e:
             app.logger.error("There was an error on logging out the user: " + str(e))

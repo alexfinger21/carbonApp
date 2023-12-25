@@ -16,6 +16,7 @@ from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetA
 from utils.constants import EMAIL_EXPIRATION_MINUTES, EXPIRATION_DATE_DAYS
 
 from operator import itemgetter
+from password_strength import PasswordPolicy
 
 from flask import render_template, g, url_for
 from flask import request
@@ -44,6 +45,8 @@ load_dotenv()
 
 apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 apiKey = os.getenv("API_KEY")
+
+passwordPolicy = PasswordPolicy.from_names(strength=0.2)
 
 #IMPORT DONE
 
@@ -167,6 +170,15 @@ def logout():
 def getGallonsJSON(): #test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
+@app.route("/api/check-password", methods=["POST"])
+def checkPasswordStrength(): #test this code
+    data = request.get_json(force=True)
+    if not data.get("password"):
+        return json.dumps({"success": False, "message": "Please provide a password"})
+    if len(passwordPolicy.test(data.get("password"))) == 0: #passed the test
+        return json.dumps({"success": True, "message": "Successful"})
+    return json.dumps({"success": False, "message": "Password is too weak"})
+
 @app.route("/api/calculate-RECs", methods=["GET"])
 def calculate_recs():
     flightTime = request.args.get("time") if request.args.get("time") else None
@@ -190,12 +202,9 @@ def contact_page():
     else:
         email = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")).group() if request.form.get("email") and re.match("^[a-zA-Z0-9@_.]+$", request.form.get("email")) else None
         message = request.form.get("message") if request.form.get("message") else None
+        name = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("name")).group() if request.form.get("name") and re.match("^[a-zA-Z0-9@_.]+$", request.form.get("name")) else None
         if email:
-            sendMail(email="greenskyemailverify@gmail.com",
-                     template="verify-email",
-                     content="Email: " + email + "\nMessage: " + message if message else "",
-                     subject="Support Requested",
-                     isVerify=False)
+            sendMail("greenskyemailverify@gmail.com", "Email: " + email + "\nName: "+ name if name else None + "\nMessage: " + message if message else "", template="contact" )
         return render_template("contactSent.html", email=email)
 
 @app.route("/api/remote-login", methods=["POST"])
@@ -245,10 +254,11 @@ def newAccount():
     password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
     
     
-    if (username == None or username == "" or email == None or password == None or password == ""):
-        return {"success": False, "passwordError": "Password, username, or email cannot be empty"}
-        
+    if username == None or username == "" or email == None or password == None or password == "":
+        return {"success": False, "passwordError": "Password, username, and email cannot be empty"}
     
+    if len(passwordPolicy.test(password)) != 0:
+        return {"success": False, "passwordError": "Password is too weak"}
     response = db.dbManager.add_user(
         name=username.group(), mail=email.group(), password=password.group())
 
@@ -310,7 +320,8 @@ def request_payment():
                     app.logger.warning("id is invalid")
                     customerId = stripe.Customer.create()["id"]
                     db.dbManager.addCustomerId(username, customerId)
-                else: #Some other error?
+                except Exception as e: #Some other error?
+                    app.logger.warning("Unidentified Payment Error: ", e)
                     return json.dumps(dict(success = False))
                 
             else: #new customer
@@ -379,7 +390,7 @@ def stripe_webhook():
         app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
         # Then define and call a method to handle the successful payment intent.
         
-        handle_payment_intent_succeeded(payment_intent, RECs = format(payment_intent['amount']/20/100, ".2f"))
+        handle_payment_intent_succeeded(payment_intent, amount=format(payment_intent['amount']))
     elif event['type'] == 'payment_method.attached':
         payment_method = event['data']['object']  # contains a stripe.PaymentMethod
         # Then define and call a method to handle the successful attachment of a PaymentMethod.
@@ -465,7 +476,11 @@ def validate_reset_password():
     new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"])
     
     if (new_password == None or new_password == ""):
-        return {"success": False, "passwordError": "password cannot be empty"}
+        return {"success": False, "passwordError": "Please provide a password", "logOut": False}
+    
+    if len(passwordPolicy.test(new_password)) != 0:
+        return {"success": False, "passwordError": "Password is too weak", "logOut": False}
+    
     
     return json.dumps(db.dbManager.reset_password(new_password.group(), data["token"]))
 

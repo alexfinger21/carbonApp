@@ -9,14 +9,16 @@ def getApp(globalApp):
     
     app = globalApp
 
-def handle_payment_intent_succeeded(payment_intent, RECs=0):
+def handle_payment_intent_succeeded(payment_intent, amount=0):
+    print("on word :()")
     try:
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
         
         sendMail(
             email = user.u_email,
             template = "payment-success",
-            content = f"Thank you for contributing {RECs} REC to neutralize the plane's carbon footprint!"
+            content = f"""Your payment of ${amount} has been received and is going towards offsetting the selected percentage of CO2 emissions from your flight.
+            We thank you on behalf of our children's planet and future."""
         )
     except Exception as e:
         app.logger.error("There was an error sending success REC email: " + str(e), flush=True)
