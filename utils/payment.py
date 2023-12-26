@@ -21,5 +21,5 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
             We thank you on behalf of our children's planet and future."""
         )
     except Exception as e:
-        app.logger.error("There was an error sending success REC email: " + str(e), flush=True)
+        app.logger.error("There was an error sending success REC email: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}

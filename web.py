@@ -390,7 +390,7 @@ def stripe_webhook():
         app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
         # Then define and call a method to handle the successful payment intent.
         
-        handle_payment_intent_succeeded(payment_intent, amount=format(payment_intent['amount']))
+        handle_payment_intent_succeeded(payment_intent, amount=payment_intent['amount'])
     elif event['type'] == 'payment_method.attached':
         payment_method = event['data']['object']  # contains a stripe.PaymentMethod
         # Then define and call a method to handle the successful attachment of a PaymentMethod.
