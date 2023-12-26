@@ -87,7 +87,8 @@ def generate_email_token(user, resendCode=False) -> dict:
         session has to be commited after executing this function
         Double check for email_verify_token
     """
-    
+    print("RECEIVED: ")
+    print(resendCode)
     
     if (type(user) is str):
         with db() as session:
@@ -95,7 +96,7 @@ def generate_email_token(user, resendCode=False) -> dict:
             
             if (len(user) != 1):
                 return {"success": False, "message": "User cannot be found"}
-            return_val = generate_email_token(user[0])
+            return_val = generate_email_token(user[0], resendCode=resendCode)
             session.commit()
             return return_val
     
