@@ -81,7 +81,7 @@ def getSession() -> scoped_session:
 db = getSession()
 
 
-def generate_email_token(user) -> dict:
+def generate_email_token(user, resendCode) -> dict:
     """ Generates email token for a specified user. 
         param user (models.User or username/email): models.py user (or email/username) to generate the token for
         session has to be commited after executing this function
@@ -104,7 +104,8 @@ def generate_email_token(user) -> dict:
     
     if (user.u_confirmed_on):
         withinTimeLimit = (user.u_confirmed_on + timedelta(
-                    minutes=EMAIL_EXPIRATION_MINUTES)) > datetime.utcnow()
+                    minutes=EMAIL_EXPIRATION_MINUTES if not resendCode else EMAIL_EXPIRATION_MINUTES/20)) > datetime.utcnow()
+        
         if (withinTimeLimit):
             return {
                     "success": False, 

@@ -448,12 +448,13 @@ def resend_verify_email():
     data = request.get_json(force=True)
     
     email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    resendCode = bool(data.get(resendCode))
     
     if (email == None or email == ""):
         return {"success": False, "message": "email cannot be empty"}
 
     
-    return db.dbManager.generate_email_token(email.group())
+    return db.dbManager.generate_email_token(email.group(), resendCode)
 
 @app.route("/verify-email", methods=["POST"])
 def web_verify_email():
