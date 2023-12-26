@@ -81,7 +81,7 @@ def getSession() -> scoped_session:
 db = getSession()
 
 
-def generate_email_token(user, resendCode) -> dict:
+def generate_email_token(user, resendCode=False) -> dict:
     """ Generates email token for a specified user. 
         param user (models.User or username/email): models.py user (or email/username) to generate the token for
         session has to be commited after executing this function
