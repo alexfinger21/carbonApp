@@ -12,7 +12,15 @@ def getApp(globalApp):
 def handle_payment_intent_succeeded(payment_intent, amount=0):
     print("on word :()")
     try:
+        if payment_intent.get("customer") == None:
+            app.logger.warning("Payment Succeeded: User Unidentified (no customer ID)")
+            return {"success": False, "message": "User Unidentified"}
+        
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
+
+        if user == None or user.get("u_email") == None:
+            app.logger.warning("Payment Succeeded: User Unidentified (email not found)")
+            return {"success": False, "message": "User Unidentified"}
         
         sendMail(
             email = user.u_email,
