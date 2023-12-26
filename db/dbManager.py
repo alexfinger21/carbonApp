@@ -109,7 +109,10 @@ def generate_email_token(user, resendCode) -> dict:
         if (withinTimeLimit):
             return {
                     "success": False, 
-                    "timeLeft": (user.u_confirmed_on + timedelta(minutes=EMAIL_EXPIRATION_MINUTES) - datetime.utcnow()).total_seconds(), 
+                    "timeLeft": 
+                        (user.u_confirmed_on + timedelta(
+                        minutes=EMAIL_EXPIRATION_MINUTES if not resendCode else EMAIL_EXPIRATION_MINUTES/20)
+                        - datetime.utcnow()).total_seconds(), 
                     "message": "There is already a valid existing code!"
                 }
     
