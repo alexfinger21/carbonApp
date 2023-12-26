@@ -17,7 +17,7 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
         sendMail(
             email = user.u_email,
             template = "payment-success",
-            content = f"""Your payment of ${amount} has been received and is going towards offsetting the selected percentage of CO2 emissions from your flight.
+            content = f"""Your payment of ${amount / 100} has been received and is going towards offsetting the selected percentage of CO2 emissions from your flight.
             We thank you on behalf of our children's planet and future."""
         )
     except Exception as e:
