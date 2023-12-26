@@ -13,9 +13,7 @@ class testMail(unittest.TestCase):
             content = f"Thank you for contributing {5} REC to neutralize the plane's carbon footprint!"
         )
         print("\n CHECK greenskiesemailverify EMAIL \n")
-        app.run()
-        
-        
+        app.run()      
         
 if __name__ == '__main__':
     unittest.main()

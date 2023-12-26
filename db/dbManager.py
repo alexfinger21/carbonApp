@@ -46,7 +46,7 @@ def generateRandomToken(size=15):
     return secrets.token_urlsafe(size)[:size]  # to truncate
 
 
-def getSession() -> None:
+def getSession() -> scoped_session:
     """   
         creates a database connection pool
         - return type: void
