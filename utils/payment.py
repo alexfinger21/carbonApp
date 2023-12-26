@@ -16,14 +16,10 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
             app.logger.warning("Payment Succeeded: User Unidentified (no customer ID)")
             return {"success": False, "message": "User Unidentified"}
         
-        app.logger.warning("Got here 1")
-        
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
 
-        app.logger.warning("Got here 2")
-
-        if user == None or user.get("u_email") == None:
-            app.logger.warning("Payment Succeeded: User Unidentified (email not found)")
+        if user == None:
+            app.logger.warning("Payment Succeeded: User Unidentified (user not found)")
             return {"success": False, "message": "User Unidentified"}
         
         sendMail(

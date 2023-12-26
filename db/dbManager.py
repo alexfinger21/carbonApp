@@ -685,9 +685,6 @@ def addCustomerId(name, id):
 def retrieveUserByCustomerId(id):
     with db() as session:
         userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)).scalars())
-        
-        app.logger.warning("got here 1.5: ")
-        app.logger.warning(userRes)
         return userRes[0] if userRes != None and len(userRes) >= 1 else None
 
 def getCostByTail(tail_number) -> any:
