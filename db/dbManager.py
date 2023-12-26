@@ -106,6 +106,8 @@ def generate_email_token(user, resendCode=False) -> dict:
         withinTimeLimit = (user.u_confirmed_on + timedelta(
                     minutes=EMAIL_EXPIRATION_MINUTES if not resendCode else EMAIL_EXPIRATION_MINUTES/20)) > datetime.utcnow()
         
+        print(withinTimeLimith)
+        
         if (withinTimeLimit):
             return {
                     "success": False, 
