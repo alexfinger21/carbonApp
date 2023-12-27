@@ -11,7 +11,7 @@ function buildCSS(cb) { //concatenates all the CSS into one file
 }
 
 function buildHTML(cb) {
-    gulp.src(['web/dev/**', '!web/dev/static/styles/**/*'])
+    gulp.src(['web/dev/**', '!web/dev/static/styles/**/*.css'])
     .pipe(gulp.dest('web/build'))
     .on('end', cb) // Wait for the stream to end before invoking the callback
 }
