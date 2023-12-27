@@ -13,7 +13,7 @@ class User(Base):
     u_timeout = Column(DateTime(timezone=True), default=datetime.utcnow, nullable=True)
     u_created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_updated_at = Column(DateTime(timezone=True), default=datetime.utcnow)
-    u_session = Column(String(100))
+    u_session = Column(String(191))
     u_confirmed = Column(Boolean, default=False)
     u_confirmed_on = Column(DateTime(timezone=True))
     u_confirmed_key = Column(String(100))
