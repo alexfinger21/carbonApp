@@ -32,7 +32,7 @@ function watchFiles(cb) { //watches files for changes
 }
 exports.default = watchFiles
 
-exports.buildAll = gulp.parallel(buildCSS, buildJS, buildHTML)
+exports.buildAll = gulp.series(buildCSS, buildHTML, buildJS)
 exports.buildCSS = buildCSS
 exports.buildHTML = buildHTML
 exports.buildJS = buildJS

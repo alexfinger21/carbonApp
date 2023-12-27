@@ -124,3 +124,16 @@ sudo ln -s /etc/nginx/sites-available/<app_name> /etc/nginx/sites-enabled
 ## Testing
 
 * To test, simply make sure your environment (.venv) is enabled and run the following command: `python -m testing.[test-name]`
+
+## Gulp
+
+* We use gulp to automate tasks like minifying.
+
+* To install gulp, simply `type npm i`
+* The gulp commands are:
+
+*   `gulp buildAll` - builds everything
+*   `gulp buildHTML` - builds HTML
+*   `gulp buildJS` - builds Javascript
+*   `gulp buildCSS` - builds the CSS into one file (greensky.css)
+*   `gulp` - default task; run this in order for gulp to watch changes to your code and automatically construct the build directory
