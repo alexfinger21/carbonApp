@@ -3,3 +3,4 @@ __pycache__
 flask_session/
 **/*.pyc
 utils/gen
+node_modules

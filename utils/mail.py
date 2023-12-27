@@ -55,7 +55,7 @@ def sendMail_thread(email, content, template, link, subject, isVerify):
 
              #to use images in the email it's necessary to add them as attachments with a content-id
 
-            imageDir = os.path.join(os.path.dirname(__file__), "../web/static/images/email") #dir for email images
+            imageDir = os.path.join(os.path.dirname(__file__), "../web/build/static/images/email") #dir for email images
             for fName in os.listdir(imageDir):
                 fPath = os.path.join(imageDir, fName)
                 if(os.path.isfile(fPath)): #if the image exists, add it as an attachments

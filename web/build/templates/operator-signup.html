@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block stylesheet %}
+    <link rel="stylesheet" href="{{url_for('static',filename='styles/greensky.css')}}">
+{% endblock %}
+
+{% block title %}
+    <title>Greenskies Signup</title>
+{% endblock %}
+
+{% block content %}
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="/operator-login" method="POST">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="username">Email:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="re-password">Re-enter Password:</label>
+            <input type="password" id="re-password" name="re-password" required>
+
+            <button type="submit">Log In</button>
+        </form>
+    </div>
+{% endblock %}

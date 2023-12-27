@@ -52,8 +52,8 @@ passwordPolicy = PasswordPolicy.from_names(strength=0.2)
 
 app = flask.Flask(__name__,
                   static_url_path="",
-                  static_folder="web/static",
-                  template_folder="web/templates")
+                  static_folder="web/dev/static" if int(os.getenv("BUILD")) == 0 else "web/build/static",
+                  template_folder="web/dev/templates" if int(os.getenv("BUILD")) == 0 else "web/build/templates")
 
 '''
 with app.app_context():
@@ -67,7 +67,7 @@ def createQRCode():
 
     img = qr.make_image(fill_color="black", back_color="white")
 
-    img.save("./web/static/qr/" + data + ".png")
+    img.save("./web/build/static/qr/" + data + ".png")
 
 
 createQRCode()
@@ -147,7 +147,7 @@ def policy():
 @app.route("/codes", methods=["GET"])
 def demoQr():
     qrs = []
-    url = "./web/static/qr2/"
+    url = "./web/build/static/qr2/"
     for filename in os.listdir(url):
         if filename.endswith(".png"):
             qrs.append(filename)

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <center>
+            <table border="1" cellpadding="25" cellspacing="25">
+                <tr>
+                    {% for q in qr %}
+                    <td align="center">
+                        <b>{{ q.tail }}</b><br>
+                        <img border="0" width="150" src="qr/{{ q.tail }}.png"></img>
+                    </td>
+                    {% if loop.index % 3 == 0 %}
+                </tr>
+                <tr>
+                    {% endif %}
+                    {% endfor %}
+                </tr>
+            </table>
+        </center>
+    </body>
+
+</html>

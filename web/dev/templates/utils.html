@@ -1,0 +1,26 @@
+{% macro header() %}
+    <div id="header-container">
+        <div id="header-title-container">
+            <div id ="header-logo-container">
+                <img id="header-logo-image" alt="green skies logo" src="{{url_for('static', filename='images/logo.png')}}">
+                <a href="{{url_for('static', filename='/')}}" class="header-label">Green Skies</a>
+            </div>
+        </div>
+        <div id="header-links-container">
+            <a href="{{url_for('static', filename='/operator-login')}}" class="header-button" style="--underline: min(14vw, 9.5vh)">Operator</a>
+            <a href="{{url_for('static', filename='/contact')}}" class="header-button" style="--underline: min(18vw, 11.5vh)">Contact Us</a>
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro button(name="Button", width="25vw") %}
+    <button class="btn-56" style="width: {{width}};" role="button">{{name}}</button>
+{% endmacro %}
+
+{% macro sidebar() %}
+    <aside class="sidebar">
+        <div class="wrapper">
+            <p> hey</p>
+        </div>
+    </aside>
+{%endmacro %}

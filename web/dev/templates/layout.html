@@ -1,0 +1,23 @@
+{% import 'utils.html' as utils  %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles/greensky.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles/greensky.css')}}">
+    {% block stylesheet %}{% endblock %}
+    <!--FAVICON-->
+    <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='images/favicon.ico')}}">
+    {% block title %}{% endblock %}
+</head> 
+
+<body>
+    <script src="{{ url_for('static', filename='scripts/utils.js') }}"></script>
+    {{utils.header()}}
+    {% block content %}{% endblock %}
+</body>
+
+</html>
