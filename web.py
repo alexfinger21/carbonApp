@@ -163,6 +163,7 @@ def logout():
     data = request.get_json(force=True)
     app.logger.warning(data)
     logout_res = db.dbManager.logout(data.get("username"), data.get("session"))
+    app.logger.warning(logout_res)
     return json.dumps(logout_res)
 
 @app.route("/api/get-gallons-JSON", methods=["GET"])

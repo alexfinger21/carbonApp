@@ -17,7 +17,7 @@ from sqlalchemy.sql import text
 import traceback #debugging
 
 from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
-EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME
+EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME, MAX_LOGINS
 
 import secrets
 import random
@@ -287,10 +287,10 @@ def check_session(name, user_session, isOperator=False) -> dict:
             elif userRes[0].u_confirmed == False:
                 return {"success": False, "verify": False}
 
-            timeoutTime = userRes[0].u_timeout + \
-                timedelta(days=EXPIRATION_DATE_DAYS)
+            previousSessions = [x for x in userRes[0].u_session.split('/') if len(x) > 0]
+            previousTimestamps = [x for x in str(userRes[0].u_timeout).split('/') if len(x) > 0]
 
-            if (userRes[0].u_session == user_session and len(user_session) > 0 and timeoutTime >= datetime.utcnow() and not userRes[0].u_reset_pass):
+            if (user_session in previousSessions and len(user_session) > 0 and datetime.strptime(previousTimestamps[previousSessions.index(user_session)], "%Y-%m-%d %H:%M:%S") + timedelta(days=EXPIRATION_DATE_DAYS) >= datetime.utcnow() and not userRes[0].u_reset_pass):
                 return {"success": True, "message": "Session authenticated!"}
             else:
                 return {"success": False, "session": False, "message": "Session is incorrect or expired!"}
@@ -368,15 +368,33 @@ def reset_session(name, session, isOperator=False) -> (str | None):
 
         if len(userRes) > 1:
             return "There's a bug - More than 1 result returned"
+        
+        if len(userRes) < 1:
+            return "error; user not found"
 
-
-        timestamp = datetime.utcnow()
-
-        userRes[0].u_timeout = timestamp
-
+        timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
         sessionRes = str(uuid4())
+        
+        previousSessions = [x for x in userRes[0].u_session.split('/') if len(x) > 0]
+        previousTimestamps = [x for x in str(userRes[0].u_timeout).split('/') if len(x) > 0]
 
-        userRes[0].u_session = sessionRes
+        if (len(previousSessions) < MAX_LOGINS):
+            previousSessions.append(sessionRes)
+            previousTimestamps.append(timestamp)
+        else:   
+            tsIndices = [previousTimestamps.index(x) for x in previousTimestamps if x < timestamp]
+            
+            if len(tsIndices) > 0:
+                previousSessions[tsIndices[0]] = sessionRes
+                previousTimestamps[tsIndices[0]] = timestamp
+            else:
+                lowestInd = previousSessions.index(sorted([(x, x-timestamp) for x in previousSessions], key=lambda x: x[0]))
+                
+                previousSessions[lowestInd] = sessionRes
+                previousTimestamps[lowestInd] = timestamp
+
+        userRes[0].u_session = ''.join(str(x) + '/' for x in previousSessions)
+        userRes[0].u_timeout = ''.join(str(x) + '/' for x in previousTimestamps)
 
         return sessionRes
     except Exception as e:
@@ -407,11 +425,11 @@ def reset_password(new_pass, token) -> dict:
                             )
             if len(userRes) > 1:
                 return dict(success=False,
-                            message=f"Multiple Users Found",
+                            message="Multiple Users Found",
                             logOut=True,
                             )
 
-            timeout_time = userRes[0].u_timeout + \
+            timeout_time = datetime.strptime(userRes[0].u_timeout, "%Y-%m-%d %H:%M:%S") + \
                 timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
             if (userRes[0].u_reset_pass == False or datetime.utcnow() > timeout_time):
@@ -480,7 +498,7 @@ def generate_reset_password(email, userRes=None):
             
             if (userRes[0].u_timeout):
                 
-                tokenTimeout = userRes[0].u_timeout + \
+                tokenTimeout = datetime.strptime(userRes[0].u_timeout, "%Y-%m-%d %H:%M:%S") + \
                 timedelta(minutes=EMAIL_EXPIRATION_MINUTES)
 
                 if tokenTimeout and userRes[0].u_reset_pass == True and tokenTimeout >= datetime.utcnow():
@@ -491,7 +509,7 @@ def generate_reset_password(email, userRes=None):
 
             randomToken = generateRandomToken(size=64)
 
-            userRes[0].u_timeout = datetime.utcnow()
+            userRes[0].u_timeout = str(datetime.utcnow()) + ' '
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
@@ -530,12 +548,12 @@ def login(name, password, isOperator=False) -> dict:
         dict: message
     """
     with db() as session:
-        app.logger.warning(name, password, isOperator)
+        app.logger.warning(f"{name} + {password} + {str(isOperator)}")
         loginResult = check_user(name, password, session, isOperator=isOperator)
         app.logger.warning(loginResult)
         if (loginResult["success"] == True):
             sessionRes = reset_session(name, session, isOperator=isOperator)
-            app.logger.warning("success for login! Session: " + sessionRes)
+            app.logger.warning("success for login! Session: " + str(sessionRes))
             session.commit()
             loginResult["session"] = sessionRes
         return loginResult
@@ -583,12 +601,14 @@ def logout(name, session_val, isOperator=False) -> dict:
     """
     with db() as session:
         try:
+            userType = User if not isOperator else Admin_User
             
-            userRes = list(session.execute(sqlalchemy.select(User).where(
-                (User.u_name == name) & (User.u_session == session_val))).scalars())
-            if len(userRes) == 1:
-                userRes[0].u_timeout = None
-                userRes[0].u_session = None
+            userRes = list(session.execute(sqlalchemy.select(userType).where(
+                (userType.u_name == name))).scalars())
+            
+            if len(userRes) == 1 and userRes[0].u_session.find(session_val):
+                userRes[0].u_timeout = ""
+                userRes[0].u_session = ""
                 session.commit()
                 return {
                     "success": True,
@@ -746,7 +766,7 @@ def getCostByTail(tail_number) -> any:
         except Exception as e:
             app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
-# print(login("cdx9933@gmail.com", "123"))
+#print(login("cdx9933@gmail.com", "1234"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
 #print(getCostByTail("N194WM"))

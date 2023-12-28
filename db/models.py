@@ -10,7 +10,7 @@ class User(Base):
     u_name = Column(String(100))
     u_email = Column(String(100))
     u_password = Column(String(100))
-    u_timeout = Column(DateTime(timezone=True), default=datetime.utcnow, nullable=True)
+    u_timeout = Column(String(191), default=str(datetime.utcnow()))
     u_created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_updated_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_session = Column(String(191))
