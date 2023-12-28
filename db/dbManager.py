@@ -509,7 +509,7 @@ def generate_reset_password(email, userRes=None):
 
             randomToken = generateRandomToken(size=64)
 
-            userRes[0].u_timeout = str(datetime.utcnow())
+            userRes[0].u_timeout = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
             userRes[0].u_reset_pass = True
             userRes[0].u_session = randomToken
 
@@ -517,8 +517,6 @@ def generate_reset_password(email, userRes=None):
                 "Click to reset your password",
                 link=f"https://{DOMAIN_NAME}/reset-password?token={randomToken}&username={userRes[0].u_name}",
                 template="reset-password")
-
-            
 
             session.commit()
 
