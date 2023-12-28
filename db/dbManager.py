@@ -287,8 +287,8 @@ def check_session(name, user_session, isOperator=False) -> dict:
             elif userRes[0].u_confirmed == False:
                 return {"success": False, "verify": False}
 
-            previousSessions = [x for x in userRes[0].u_session.split('/') if len(x) > 0]
-            previousTimestamps = [x for x in str(userRes[0].u_timeout).split('/') if len(x) > 0]
+            previousSessions = [x for x in userRes[0].u_session.split('/') if len(x) > 0] if userRes[0].u_session else []
+            previousTimestamps = [x for x in str(userRes[0].u_timeout).split('/') if len(x) > 0] if userRes[0].u_timeout else []
 
             if (user_session in previousSessions and len(user_session) > 0 and datetime.strptime(previousTimestamps[previousSessions.index(user_session)], "%Y-%m-%d %H:%M:%S") + timedelta(days=EXPIRATION_DATE_DAYS) >= datetime.utcnow() and not userRes[0].u_reset_pass):
                 return {"success": True, "message": "Session authenticated!"}
@@ -375,8 +375,8 @@ def reset_session(name, session, isOperator=False) -> (str | None):
         timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
         sessionRes = str(uuid4())
         
-        previousSessions = [x for x in userRes[0].u_session.split('/') if len(x) > 0]
-        previousTimestamps = [x for x in str(userRes[0].u_timeout).split('/') if len(x) > 0]
+        previousSessions = [x for x in userRes[0].u_session.split('/') if len(x) > 0] if userRes[0].u_session else []
+        previousTimestamps = [x for x in str(userRes[0].u_timeout).split('/') if len(x) > 0] if userRes[0].u_timeout else []
 
         if (len(previousSessions) < MAX_LOGINS):
             previousSessions.append(sessionRes)
