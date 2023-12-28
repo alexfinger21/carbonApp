@@ -369,6 +369,7 @@ def reset_session(name, session, isOperator=False) -> (str | None):
         if len(userRes) > 1:
             return "There's a bug - More than 1 result returned"
 
+
         timestamp = datetime.utcnow()
 
         userRes[0].u_timeout = timestamp
