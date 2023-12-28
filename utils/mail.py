@@ -49,7 +49,7 @@ def sendMail_thread(email, content, template, link, subject, isVerify):
         
     with APP.app_context():
         try:
-            print("EMail to send to: " + email)
+            print("Email to send to: " + email)
             msg = Message(subject=subject, sender = os.getenv("MAIL_USERNAME"), recipients=[email])
             msg.html = render_template(template, content=content, link=link, isVerify=isVerify)
 
