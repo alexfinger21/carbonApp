@@ -1,5 +1,6 @@
 from utils.mail import sendMail
 import db
+from db.models import Payment_History
 from datetime import datetime
 
 app = None
@@ -17,7 +18,7 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
             return {"success": False, "message": "User Unidentified"}
         
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
-
+        new_payment = Payment_History()
         if user == None:
             app.logger.warning("Payment Succeeded: User Unidentified (user not found)")
             return {"success": False, "message": "User Unidentified"}

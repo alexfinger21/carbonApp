@@ -470,7 +470,7 @@ def reset_password(new_pass, token) -> dict:
                         )
 
 
-def generate_reset_password(email, userRes=None):
+def generate_reset_password(email, userRes=None) -> dict:
     """generates reset password token, creates own session
 
     Args:
@@ -620,7 +620,7 @@ def logout(name, session_val, isOperator=False) -> dict:
             app.logger.error("There was an error on logging out the user: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
 
-def getAircraftPricing(valStart, valEnd):
+def getAircraftPricing(valStart, valEnd) -> dict:
     """gets current aircraft pricing, exclusive (Creates own session)
 
     Args:
@@ -708,7 +708,7 @@ def addCustomerId(name, id):
         userRes[0].u_customer_id = id
         session.commit()
 
-def retrieveUserByCustomerId(id):
+def retrieveUserByCustomerId(id) -> (User | None):
     with db() as session:
         userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)).scalars())
         return userRes[0] if userRes != None and len(userRes) >= 1 else None
