@@ -1,5 +1,7 @@
-from sqlalchemy import Column, Sequence, Integer, String, DateTime, DECIMAL, Text, Boolean, VARCHAR
+from sqlalchemy import Column, ForeignKey, Sequence, Integer, String, DateTime, DECIMAL, Text, Boolean, VARCHAR
 from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import relationship
+
 from datetime import datetime
 
 Base = declarative_base()
@@ -21,8 +23,7 @@ class User(Base):
     u_customer_id = Column(VARCHAR(255), default="")
     
     def __repr__(self):
-        return "<User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s', u_confirmed='%s', u_confirmed_on='%s', u_confirmed_key'%s', u_reset_pass='%s')>" % (
-            self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at, self.u_session, self.u_confirmed, self.u_confirmed_on, self.u_confirmed_key, self.u_reset_pass, self.u_customer_id)
+        return f"<User (u_id='{self.u_id}', u_name='{self.u_name}', u_email='{self.u_email}', u_password='{self.u_password}', u_timeout='{self.u_timeout}', u_created_at='{self.u_created_at}', u_updated_at='{self.u_updated_at}', u_session='{self.u_session}', u_confirmed='{self.u_confirmed}', u_confirmed_on='{self.u_confirmed_on}', u_confirmed_key='{self.u_confirmed_key}', u_reset_pass='{self.u_reset_pass}', u_customer_id='{self.u_customer_id}')>"
 
 
 class Aircraft(Base):
@@ -33,7 +34,7 @@ class Aircraft(Base):
     CostPerHour = Column(DECIMAL(precision=10, scale=2))
     GallonsPerHour = Column(DECIMAL(precision=10, scale=2))
     def __repr__(self):
-        return "<Aircraft (Code='%s', Aircraft='%a', CostPerHour='%d', GallonsPerHour='%d')>" % (self.Code, self.Aircraft, self.CostPerHour, self.GallonsPerHour)
+        return f"<Aircraft (Code='{self.Code}', Aircraft='{self.Aircraft}', CostPerHour='{self.CostPerHour}', GallonsPerHour='{self.GallonsPerHour}')>"
 
 class Admin_User(Base):
     __tablename__ = "admin_user"
@@ -41,8 +42,8 @@ class Admin_User(Base):
     u_name = Column(String(100))
     u_email = Column(String(100))
     u_password = Column(String(100))
-    u_session = Column(String(100))
-    u_timeout = Column(DateTime(timezone=True), default=datetime.utcnow, nullable=True)
+    u_session = Column(String(191))
+    u_timeout = Column(String(191), default=str(datetime.utcnow()))
     u_created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_updated_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     u_confirmed = Column(Boolean, default=False)
@@ -51,8 +52,7 @@ class Admin_User(Base):
     u_reset_pass = Column(Boolean, default=False)
     
     def __repr__(self):
-        return "<Admin_User (u_id='%d', u_name='%s', u_email='%s', u_password='%s', u_timeout='%s', u_created_at='%s', u_updated_at='%s', u_session='%s', u_confirmed='%s', u_confirmed_on='%s', u_confirmed_key'%s', u_reset_pass'%s')>" % (
-            self.u_id, self.u_name, self.u_email, self.u_password, self.u_timeout, self.u_created_at, self.u_updated_at, self.u_session, self.u_confirmed, self.u_confirmed_on, self.u_confirmed_key, self.u_reset_pass)
+        return f"<Admin_User (u_id='{self.u_id}', u_name='{self.u_name}', u_email='{self.u_email}', u_password='{self.u_password}', u_timeout='{self.u_timeout}', u_created_at='{self.u_created_at}', u_updated_at='{self.u_updated_at}', u_session='{self.u_session}', u_confirmed='{self.u_confirmed}', u_confirmed_on='{self.u_confirmed_on}', u_confirmed_key='{self.u_confirmed_key}', u_reset_pass='{self.u_reset_pass}')>"
 
 class Tails(Base):
     __tablename__ = "tails"
@@ -64,4 +64,15 @@ class Tails(Base):
     GallonsPerHour = Column(DECIMAL(precision=10, scale=2), nullable=True)
     
     def __repr__(self):
-        return "<Tails (t_id='%d', tail_num='%s', CostPerHour='%d', GallonsPerHour='%d', Code='%s', Aircraft='%s')>" % (self.t_id, self.tail_num, self.CostPerHour, self.GallonsPerHour, self.Code, self.Aircraft)
+        return f"<Tails (t_id='{self.t_id}', tail_num='{self.tail_num}', CostPerHour='{self.CostPerHour}', GallonsPerHour='{self.GallonsPerHour}', Code='{self.Code}', Aircraft='{self.Aircraft}')>"
+
+class Payment_History(Base):
+    __tablename__ = "payment_history"
+    p_id = Column(Integer, primary_key=True, autoincrement=True)
+    u_id = Column(Integer, ForeignKey("user.u_id"), nullable=False) #no ondelete="CASCADE" b/c we want the payments to stay even if the account is deleted by the user
+    offset_percent = Column(Integer, nullable=False)
+    money_spent = Column(DECIMAL(precision=10, scale=2), nullable=False)
+    recs = Column(DECIMAL(precision=5, scale=2), nullable=False)
+
+    def __repr__(self):
+        return f"<Payment_History (p_id={self.p_id}, u_id={self.u_id}, offset_percent={self.offset_percent}, money_spent={self.money_spent}, recs={self.recs})>"
