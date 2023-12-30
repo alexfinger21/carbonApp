@@ -14,7 +14,8 @@ from datetime import datetime, timedelta
 
 from sqlalchemy.sql import text
 
-import traceback #debugging
+import traceback
+from db.models import Payment_History #debugging
 
 from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
 EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME, MAX_LOGINS
@@ -684,6 +685,8 @@ def changeAircraftInfo(aircraft_id, param_name, new_val) -> dict:
         aircraft_id (int): aircraft id
         param_name (str): name of parameter to change
         new_val (any): value to change to
+    Returns:
+        dict: message
     """
 
     with db() as session:
@@ -695,7 +698,13 @@ def changeAircraftInfo(aircraft_id, param_name, new_val) -> dict:
         except Exception as e:
             pass
 
-def retrieveCustomerId(name):
+def retrieveCustomerId(name) -> int:
+    """retrieves customer id, creates own session
+    Args:
+        name (str): username of customer
+    Returns:
+    int: customer id
+    """
     with db() as session:
         userRes = list(session.execute(sqlalchemy.select(
             User).where(User.u_name == name)).scalars())
@@ -709,12 +718,23 @@ def addCustomerId(name, id):
         session.commit()
 
 def retrieveUserByCustomerId(id) -> (User | None):
+    """gets user by customer id, creates own session
+    Args:
+        id (int): id of user
+    Returns:
+        User object
+    """
     with db() as session:
         userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)).scalars())
         return userRes[0] if userRes != None and len(userRes) >= 1 else None
 
-def getCostByTail(tail_number) -> any:
-
+def getCostByTail(tail_number) -> dict:
+    """Gets aircraft cost based on tail number, creates own session
+    Args:
+        tail_number (str): tail number of the aircraft
+    Returns:
+        dict: message
+    """
     with db() as session:
         try:
             costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
@@ -764,6 +784,34 @@ def getCostByTail(tail_number) -> any:
         except Exception as e:
             app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
+        
+def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -> dict:
+    """creates new payment history row, creates own session
+        Args:
+            username (str): name of user
+            offset_percent (int): percent offset by the flight
+            money_spent (float): amount of money spent on flight
+            recs (float): RECs offset
+        Returns: 
+            dict: message
+    
+    """
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
+
+            if (len(userRes) != 1):
+                return {
+                    "success": False,
+                    "message": "User not found or more than one user returned."
+                }
+            
+            new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent, recs=recs)
+            session.add(new_payment_history)
+            session.commit()
+    except Exception as e:
+        app.logger.error("There was an error creating new payment_history object: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
 #print(login("cdx9933@gmail.com", "1234"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))

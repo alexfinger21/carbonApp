@@ -73,6 +73,8 @@ class Payment_History(Base):
     offset_percent = Column(Integer, nullable=False)
     money_spent = Column(DECIMAL(precision=10, scale=2), nullable=False)
     recs = Column(DECIMAL(precision=5, scale=2), nullable=False)
+    
+    user = relationship("user", backref="payment_histories")
 
     def __repr__(self):
         return f"<Payment_History (p_id={self.p_id}, u_id={self.u_id}, offset_percent={self.offset_percent}, money_spent={self.money_spent}, recs={self.recs})>"
