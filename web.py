@@ -1,35 +1,26 @@
-#IMPORT
-from datetime import timedelta
+# IMPORT
+import json
+import db
+
 import flask
 import datetime
 import requests
-import json
-import pathlib
-import glob
 import os
 import re
 import qrcode
 from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
-from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp 
+from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp
 
-from utils.constants import EMAIL_EXPIRATION_MINUTES, EXPIRATION_DATE_DAYS
-
-from operator import itemgetter
 from password_strength import PasswordPolicy
 
-from flask import render_template, g, url_for
+from flask import render_template
 from flask import request
-from flask import Response
 from flask import redirect
-from flask import session
-from flask import request
 from flask import make_response
 
 from flask_session import Session
 from flask_cors import CORS
-
-from flask_sqlalchemy import SQLAlchemy
 
 from dotenv import load_dotenv
 
@@ -37,9 +28,6 @@ import stripe
 stripe.api_key = os.getenv("STRIPE_PRIVATE_KEY")
 STRIPE_ENDPOINT_SECRET = os.getenv("STRIPE_ENDPOINT_SECRET")
 
-import json
-
-import db
 
 load_dotenv()
 
@@ -48,7 +36,7 @@ apiKey = os.getenv("API_KEY")
 
 passwordPolicy = PasswordPolicy.from_names(strength=0.2)
 
-#IMPORT DONE
+#  IMPORT DONE
 
 app = flask.Flask(__name__,
                   static_url_path="",
@@ -63,7 +51,7 @@ def createQRCode():
     data = "NNN999"
     qr = qrcode.QRCode(border=1, version=1, box_size=10)
 
-    qr.add_data(data)  # check discord brob blud bluddyu
+    qr.add_data(data)  #  check discord brob blud bluddyu
 
     img = qr.make_image(fill_color="black", back_color="white")
 
@@ -75,32 +63,39 @@ createQRCode()
 
 def GPHPlaneType(planeType):
     match planeType:
-        case "small": #small private
+        case "small":
+            #   small private
             return 10
-        case "medium": #large private or small commercial
+        case "medium":
+            #   large private or small commercial
             return 20
-        case "large": #commercial
+        case "large":
+            #   commercial
             return 30
         case _:
             return 10
 
 def calculateRecs(filed_ete, GallonsPerHour):
-    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 #placeholder value
+
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
     return '{:.2f}'.format(
-        float(filed_ete) / 3600 * float(gph) / 44.37
-    )
+            float(filed_ete) / 3600 * float(gph) / 44.37
+            )
 
 def calculateRecsPerHour(GallonsPerHour):
-    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 #placeholder value
+
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
     return float(gph) / 44.37
 
 def calculateCost(filed_ete, CostPerHour):
-    cost = float(CostPerHour) if float(CostPerHour) > 0 else 5 #to prevent payment errors
+
+    cost = float(CostPerHour) if float(CostPerHour) > 0 else 5 # to prevent payment errors
     return '${:.2f}'.format(
-        float(filed_ete) / 3600 * float(cost)
-    )
+            float(filed_ete) / 3600 * float(cost)
+            )
 
 def findAircraftCode(flights):
+
     for flight in flights:
         if flight["aircraft_type"] != None:
             return str(flight["aircraft_type"])
@@ -108,39 +103,38 @@ def findAircraftCode(flights):
 
 """
 @app.route('/', methods=['GET', 'POST'])
-# @login_required
+#  @login_required
 def default():
     print("working on creating mail", flush=True)
     print(app.config, flush=True)
-    
+
     qr = []
     for qrfile in glob.glob(str(pathlib.Path(__file__).parent.resolve())+"/web/static/qr/*.png"):
         qr.append({'tail': qrfile[-10:][:6]})
     qr = sorted(qr, key=itemgetter("tail"), reverse=True)
 
-    #
+    # 
 
     return render_template('examples.html', qr=qr)
 """
 
 @app.errorhandler(404)
-
 def not_found(e):
     app.logger.warning(e)
     return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[3:]), 404
 
 @app.route("/", methods=["GET", "POST"])
-# @login_required
+#  @login_required
 def default():
-    #new splash
+    #  new splash
     return render_template("splash.html")
 
 @app.route("/tails/<tail>", methods=["GET", "POST"])
 def getApp(tail=None):
     return redirect("/")
 
-@app.route("/policy", methods=["GET", "POST"]) #privacy policy page
-# @login_required
+@app.route("/policy", methods=["GET", "POST"]) # privacy policy page
+#  @login_required
 def policy():
     return render_template("policy.html")
 
@@ -168,15 +162,15 @@ def logout():
 
 @app.route("/api/get-gallons-JSON", methods=["GET"])
 @api_login_required
-def getGallonsJSON(): #test this code
+def getGallonsJSON(): # test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
 @app.route("/api/check-password", methods=["POST"])
-def checkPasswordStrength(): #test this code
+def checkPasswordStrength(): # test this code
     data = request.get_json(force=True)
     if not data.get("password"):
         return json.dumps({"success": False, "message": "Please provide a password"})
-    if len(passwordPolicy.test(data.get("password"))) == 0: #passed the test
+    if len(passwordPolicy.test(data.get("password"))) == 0: # passed the test
         return json.dumps({"success": True, "message": "Successful"})
     return json.dumps({"success": False, "message": "Password is too weak"})
 
@@ -185,16 +179,16 @@ def calculate_recs():
     flightTime = request.args.get("time") if request.args.get("time") else None
     flightDistance = request.args.get("dist") if request.args.get("dist") else None
     planeCostPerHour = GPHPlaneType(request.args.get("type"))
-    
-    if (not flightTime): #for now
+
+    if (not flightTime): # for now
         return json.dumps({"success": False, "message": "Please provide a flight time"})
-    
+
     return json.dumps({
         "success": True,
         "message": "Successful", 
         "cost": calculateCost(flightTime, planeCostPerHour),
         "recs": calculateRecs(flightTime, planeCostPerHour)
-    })
+        })
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact_page():
@@ -211,57 +205,57 @@ def contact_page():
 @app.route("/api/remote-login", methods=["POST"])
 def remote_login():
     data = request.get_json(force=True)
-    if data == None:
+    if data is None:
         return {"success": False, "username": "Issue sending data"}
-    if data.get("username") == None or data.get("username") == "":
+    if data.get("username") is None or data.get("username") == "":
         return {"success": False, "username": "Username cannot be empty"}
-    if data.get("password") == None or data.get("password") == "":
+    if data.get("password") is None or data.get("password") == "":
         return {"success": False, "password": "Password cannot be empty"}
     username = re.match("^[a-zA-Z0-9@.]+$", data.get("username"))
-    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
-    
-    if (username == None or password == None):
+    password = re.match("^[a-zA-Z0-9!@# $%_]+$", data.get("password"))
+
+    if (username is None or password is None):
         return {"success": False, "password": "Password or username cannot be empty"}
-    
+
     response = db.dbManager.login(name=username.group(), password=password.group())
 
     return json.dumps(response)
 
-#ACCOUNT CONFIRMATION AFTER MAKING A NEW ACCOUNT
+# ACCOUNT CONFIRMATION AFTER MAKING A NEW ACCOUNT
 
 @app.route("/api/confirm-account", methods=["POST"])
 def api_confirm_account():
     data = request.get_json(force=True)
-    if data.get("code") == None or data.get("username") == None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) == None:
+    if data.get("code") is None or data.get("username") is None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) is None:
         return {"success": False, "username": "Username or code cannot be empty"}
-    
-    
+
+
     return json.dumps(db.dbManager.verify_email_token(re.match("^[0-9]{6}$", data.get("code")).group(), re.match("^[a-zA-Z0-9@.]+$", data.get("username")).group()))
 
 @app.route("/api/new-account", methods=["POST"])
 def newAccount():
     data = request.get_json(force=True)
-    if data == None:
+    if data is None:
         return {"success": False, "usernameError": "Issue sending data"}
-    if data.get("username") == None or data.get("username") == "":
+    if data.get("username") is None or data.get("username") == "":
         return {"success": False, "usernameError": "Username cannot be empty"}
-    if data.get("email") == None or data.get("email") == "":
+    if data.get("email") is None or data.get("email") == "":
         return {"success": False, "emailError": "Email cannot be empty"}
-    if data.get("password") == None or data.get("password") == "":
+    if data.get("password") is None or data.get("password") == "":
         return {"success": False, "passwordError": "Password cannot be empty"}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
     email = re.match(
-        "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
-    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
-    
-    
-    if username == None or username == "" or email == None or password == None or password == "":
+            "^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
+    password = re.match("^[a-zA-Z0-9!@# $%_]+$", data.get("password"))
+
+
+    if username is None or username == "" or email is None or password is None or password == "":
         return {"success": False, "passwordError": "Password, username, and email cannot be empty"}
-    
+
     if len(passwordPolicy.test(password)) != 0:
         return {"success": False, "passwordError": "Password is too weak"}
     response = db.dbManager.add_user(
-        name=username.group(), mail=email.group(), password=password.group())
+            name=username.group(), mail=email.group(), password=password.group())
 
     return json.dumps(response)
 
@@ -270,17 +264,17 @@ def newAccount():
 @api_login_required
 def delete_account():
     data = request.get_json(force=True)
-    if data == None:
+    if data is None:
         return {"success": False}
-    if data.get("username") == None or data.get("username") == "":
+    if data.get("username") is None or data.get("username") == "":
         return {"success": False}
-    if data.get("password") == None or data.get("password") == "":
+    if data.get("password") is None or data.get("password") == "":
         return {"success": False}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username"))
-    password = re.match("^[a-zA-Z0-9!@#$%_]+$", data.get("password"))
-    
+    password = re.match("^[a-zA-Z0-9!@# $%_]+$", data.get("password"))
+
     response = db.dbManager.remove_user(
-        name=username.group(), password=password.group())
+            name=username.group(), password=password.group())
     return json.dumps(response)
 
 
@@ -294,69 +288,69 @@ def request_payment():
     app.logger.warning("Requesting payment")
     data = request.get_json(force=True)
     cost = data.get("cost")
-    if(type(cost) != int or cost < 0 or cost > 50000): #check cost is valid
+    if(type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
         return json.dumps(dict(success = False))
     customerId = None
-    if data.get("username") == None or data.get("username") == "":
+    if data.get("username") is None or data.get("username") == "":
         return {"success": False, "message": "Username cannot be empty"}
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username")).group()
-    if(username == "Guest"): #make a random customer object
+    if(username == "Guest"): # make a random customer object
         customerId = stripe.Customer.create()
-    else: #attempt to retrieve customer, or create a new one
+    else: # attempt to retrieve customer, or create a new one
         session = data.get("session")
-        #verify user
+        # verify user
         print("USERNAME: ", username)
-        #app.logger.warning("Name: ", username)
-        #app.logger.warning("Session: ", session)
+        # app.logger.warning("Name: ", username)
+        # app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
-            if id != "" and id != None: #payed before
-                #check if customer id is valid
+            if id != "" and id != None: # payed before
+                # check if customer id is valid
                 try :
-                    retrievedCustomer = stripe.Customer.retrieve(id) #if this line doesn't error, id is valid
+                    retrievedCustomer = stripe.Customer.retrieve(id) # if this line doesn't error, id is valid
                     customerId = id
-                except stripe.error.InvalidRequestError: #invalid id
+                except stripe.error.InvalidRequestError: # invalid id
                     app.logger.warning("id is invalid")
                     customerId = stripe.Customer.create()["id"]
                     db.dbManager.addCustomerId(username, customerId)
-                except Exception as e: #Some other error?
+                except Exception as e: # Some other error?
                     app.logger.warning("Unidentified Payment Error: ", e)
                     return json.dumps(dict(success = False))
-                
-            else: #new customer
+
+            else: # new customer
                 app.logger.warning("new customer")
                 customerId = stripe.Customer.create()["id"]
                 db.dbManager.addCustomerId(username, customerId)
         else:
-            #invalid session
+            # invalid session
             app.logger.warning("invalid customer")
             return json.dumps(dict(success = False))
-        
 
-    
+
+
     ephemeralKey = stripe.EphemeralKey.create(
-        customer=customerId,
-        stripe_version='2023-08-16',
-    )
+            customer=customerId,
+            stripe_version='2023-08-16',
+            )
     paymentIntent = stripe.PaymentIntent.create(
-        amount=cost,
-        currency='usd',
-        customer=customerId,
-        #optional (enabled default).
-        automatic_payment_methods={
-            'enabled': True,
-        },
-    )
+            amount=cost,
+            currency='usd',
+            customer=customerId,
+            # optional (enabled default).
+            automatic_payment_methods={
+                'enabled': True,
+                },
+            )
 
     response = dict(
-        success = True,
-        clientSecret = paymentIntent.client_secret,
-        ephemeralKeySecret=ephemeralKey.secret,
-        customerId=customerId,
-        publishableKey=os.getenv("STRIPE_PUBLISHABLE_KEY")
-    )
+            success = True,
+            clientSecret = paymentIntent.client_secret,
+            ephemeralKeySecret=ephemeralKey.secret,
+            customerId=customerId,
+            publishableKey=os.getenv("STRIPE_PUBLISHABLE_KEY")
+            )
 
     app.logger.warning(response)
 
@@ -374,29 +368,29 @@ def stripe_webhook():
     except json.decoder.JSONDecodeError as e:
         app.logger.error('Webhook error while parsing basic request.' + str(e))
         return json.dumps(dict(success=False))
-    
-    #Verify source of request
+
+    # Verify source of request
     sig_header = request.headers.get('stripe-signature')
     try:
         event = stripe.Webhook.construct_event(
-            payload, sig_header, STRIPE_ENDPOINT_SECRET
-        )
+                payload, sig_header, STRIPE_ENDPOINT_SECRET
+                )
     except stripe.error.SignatureVerificationError as e:
         app.logger.error('Webhook signature verification failed. Error: ' + str(e))
         return json.dumps(dict(success=False))
 
-    # Handle the event
+    #  Handle the event
     if event and event['type'] == 'payment_intent.succeeded':
-        payment_intent = event['data']['object']  # contains a stripe.PaymentIntent
+        payment_intent = event['data']['object']  #  contains a stripe.PaymentIntent
         app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
-        # Then define and call a method to handle the successful payment intent.
-        
+        #  Then define and call a method to handle the successful payment intent.
+
         handle_payment_intent_succeeded(payment_intent, amount=payment_intent['amount'])
     elif event['type'] == 'payment_method.attached':
-        payment_method = event['data']['object']  # contains a stripe.PaymentMethod
-        # Then define and call a method to handle the successful attachment of a PaymentMethod.
+        payment_method = event['data']['object']  #  contains a stripe.PaymentMethod
+        #  Then define and call a method to handle the successful attachment of a PaymentMethod.
     else:
-        # Unexpected event type
+        #  Unexpected event type
         app.logger.warning('Unhandled event type: {}'.format(event['type']))
 
     return json.dumps(dict(success=True))
@@ -406,29 +400,29 @@ def stripe_webhook():
 def reset_password():
     data = request.get_json(force=True)
 
-    if data.get("email") == None or data.get("email") == "":
+    if data.get("email") is None or data.get("email") == "":
         return {"success": False, "message": "email cannot be empty"}
-    
+
     email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
-    
-    if (email == None or email == ""):
+
+    if (email is None or email == ""):
         return {"success": False, "message": "email cannot be empty"}
-    
+
     return json.dumps(db.dbManager.generate_reset_password(email.group()))
 
 @app.route("/operator-login", methods=["GET", "POST"])
 def operator_login():
     if request.method == "POST":
         username = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("username"))
-        password = re.match("^[a-zA-Z0-9!@#$%_]+$", request.form.get("password"))
-        
-        if (username == None or password == None):
+        password = re.match("^[a-zA-Z0-9!@# $%_]+$", request.form.get("password"))
+
+        if (username is None or password is None):
             return {"success": False, "message": "Password or username cannot be empty"}
-        
+
         response = db.dbManager.login(name=username.group(), password=password.group(), isOperator=True)
 
         if (not response["success"] and response.get("email") != None and not response.get("verify")):
-    
+
             returnResponse = make_response(render_template("verify-email.html", userEmail=response["email"], timeLeft=response["timeLeft"]))
             returnResponse.set_cookie(key="user", 
                                       value=response["username"] + "/" + response["email"], 
@@ -436,64 +430,64 @@ def operator_login():
                                       expires=datetime.datetime.now() + datetime.timedelta(days=EXPIRATION_DATE_DAYS),
                                       secure=True,
                                       httponly=True
-            )
-            
+                                      )
+
             return returnResponse
 
         return json.dumps(response)
     else:
         return render_template("operator-login.html")
-    
+
 @app.route("/api/resend-verify-email", methods=["POST"])
 def resend_verify_email():
     data = request.get_json(force=True)
-    
+
     email = re.match("^[a-zA-Z0-9._]+[@]{1}[a-zA-Z0-9._]+$", data.get("email"))
     resendCode = bool(data.get("resendCode"))
-    
-    if (email == None or email == ""):
+
+    if (email is None or email == ""):
         return {"success": False, "message": "email cannot be empty"}
 
-    
+
     return db.dbManager.generate_email_token(email.group(), resendCode=resendCode)
 
 @app.route("/verify-email", methods=["POST"])
 def web_verify_email():
     user = request.cookies.get("user")
     data = request.get_json(force=True)
-    
-    
+
+
     if (not user):
         return "User not found!"
-    
+
     user = user.split("/")
-    
+
     res = db.dbManager.verify_email_token(data.get("digits"), user[0], isOperator=True)
-    
+
     return res
-    
+
 @app.route("/api/validate-reset-password", methods=["POST"])
 def validate_reset_password():
     data = request.get_json(force=True)
-    new_password = re.match("^[a-zA-Z0-9!@#$%_]+$", data["password"])
-    
-    if (new_password == None or new_password == ""):
+    new_password = re.match("^[a-zA-Z0-9!@# $%_]+$", data["password"])
+
+    if (new_password is None or new_password == ""):
         return {"success": False, "passwordError": "Please provide a password", "logOut": False}
-    
+
     if len(passwordPolicy.test(new_password)) != 0:
         return {"success": False, "passwordError": "Password is too weak", "logOut": False}
-    
-    
+
+
     return json.dumps(db.dbManager.reset_password(new_password.group(), data["token"]))
 
 @app.route("/reset-password", methods=["GET"])
 def confirm_reset_password():
     token = request.args.get("token") if request.args.get("token") else "null"
     username = request.args.get("username") if request.args.get("username") else "null"
-    
+
     if (token == "null" or username == "null"):
         return redirect("/")
-    
+
     return render_template("reset-password.html", token=token, username=username)
 
 @app.route("/api/validate", methods=["POST"])
@@ -501,7 +495,7 @@ def confirm_reset_password():
 def validate():
     return json.dumps({
         "success": True,
-    })
+        })
 
 
 @app.route("/api/find", methods=["POST"])
@@ -511,55 +505,55 @@ def lookup():
 
     if (not ident_json):
         return {
-            "success": False,
-            "message": "Tail/flight number is formatted incorrectly",
-        }
+                "success": False,
+                "message": "Tail/flight number is formatted incorrectly",
+                }
 
     ident = re.match("[a-zA-Z0-9]+", ident_json)
-    if (ident == None):
+    if (ident is None):
         return {
-            "success": False,
-            "message": "Tail/flight number is formatted incorrectly",
-        }
+                "success": False,
+                "message": "Tail/flight number is formatted incorrectly",
+                }
     payload = {"max_pages": 1, "end": str(datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"))}
     auth_header = {"x-apikey": apiKey}
 
     ident = ident.group().capitalize().strip()
 
     response = requests.get(
-        apiUrl + f"flights/{ident}", params=payload, headers=auth_header)
+            apiUrl + f"flights/{ident}", params=payload, headers=auth_header)
 
     if response.status_code == 200:
         j = response.json()
 
         jtxt = json.dumps(j, indent=4)
 
-        #print("***************************************************")
-        #print("***************************************************")
-        #print("***************************************************")
-        #print(jtxt, flush=True)
+        # print("***************************************************")
+        # print("***************************************************")
+        # print("***************************************************")
+        # print(jtxt, flush=True)
 
-        # print(j)
+        #  print(j)
 
         flightcount = len(j["flights"])
 
-        if (flightcount < 1): #lookup in database aircraft table
+        if (flightcount < 1): # lookup in database aircraft table
             dbTailData = db.dbManager.getCostByTail(ident)
             if (dbTailData.get("success") == True):
                 data = dbTailData.get("data")
                 return {
-                    "success": True,
-                    "assistiveData": True, #means data is not complete
-                    "registration": ident,
-                    "aircraftType": data.get("Aircraft"),
-                    "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else 5,
-                    "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
-                }
+                        "success": True,
+                        "assistiveData": True, # means data is not complete
+                        "registration": ident,
+                        "aircraftType": data.get("Aircraft"),
+                        "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else 5,
+                        "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
+                        }
             else:
                 return {
-                    "success": False,
-                    "message": dbTailData["message"],
-                }
+                        "success": False,
+                        "message": dbTailData["message"],
+                        }
 
         data = []
         aircraftCode = findAircraftCode(j["flights"])
@@ -571,41 +565,41 @@ def lookup():
                     raise Exception(info["message"])
 
                 d = {
-                    "registration": flight["registration"],
-                    "origin": flight["origin"]["name"] if flight["origin"] != None else "?",
-                    "departure":
+                        "registration": flight["registration"],
+                        "origin": flight["origin"]["name"] if flight["origin"] != None else "?",
+                        "departure":
                         flight["actual_off"] if flight["actual_off"] != None
                         else flight["estimated_off"] if flight["estimated_off"] != None
                         else flight["scheduled_off"] if flight["scheduled_off"] != None
                         else "Unavailable",
-                    "arrival":
+                        "arrival":
                         flight["actual_on"] if flight["actual_on"] != None
                         else flight["estimated_on"] if flight["estimated_on"] != None
                         else flight["scheduled_on"] if flight["scheduled_on"] != None
                         else "Unavailable",
-                    "destination": flight["destination"]["name"] if flight["destination"] != None else "?",
-                    "distance": flight["route_distance"],
-                    "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
-                    "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
-                    "cost": calculateCost(flight["filed_ete"], info["CostPerHour"]),
-                    "icao": flight["ident_icao"],
-                    "iata": flight["ident_iata"],
-                }
+                        "destination": flight["destination"]["name"] if flight["destination"] != None else "?",
+                        "distance": flight["route_distance"],
+                        "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
+                        "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
+                        "cost": calculateCost(flight["filed_ete"], info["CostPerHour"]),
+                        "icao": flight["ident_icao"],
+                        "iata": flight["ident_iata"],
+                        }
             except Exception as e:
                 app.logger.error("Exception getting flight details: " + str(e))
                 app.logger.error("flight info: ")
                 app.logger.error(flight)
 
                 return {
-                    "success": False,
-                    "message": "Flight Info Is Not Complete",
-                }
+                        "success": False,
+                        "message": "Flight Info Is Not Complete",
+                        }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
                 return {"success": True,  "flights": [d]}
 
             data.append(d)
 
-        # debugging
+        #  debugging
 
         """
         def printDict(d):
@@ -616,14 +610,14 @@ def lookup():
             print("\n")
         """
         return {
-            "success": True,
-            "flights":  data
-        }
+                "success": True,
+                "flights":  data
+                }
     else:
         return {
-            "success": False,
-            "message": "An error occured on the server"
-        }
+                "success": False,
+                "message": "An error occured on the server"
+                }
 
 def createApp() -> flask.Flask:
     app.config["SESSION_PERMANENT"] = True
@@ -631,14 +625,14 @@ def createApp() -> flask.Flask:
     app.config["PERMANENT_SESSION_LIFETIME"] = datetime.timedelta(hours=4)
     app.config["SESSION_FILE_THRESHOLD"] = 100
     app.config["TEMPLATES_AUTO_RELOAD"] = True
-    
+
     app.config["MAIL_SERVER"]= os.getenv("MAIL_SERVER")
     app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")
     app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
     app.config["MAIL_USE_SSL"] = True
     app.config["MAIL_PORT"] = int(os.getenv("MAIL_PORT"))
-    #app.config["SERVER_NAME"] = "skies.green"
-    #app.config["SERVER_NAME"] = "127.0.0.1:8080"
+    # app.config["SERVER_NAME"] = "skies.green"
+    # app.config["SERVER_NAME"] = "127.0.0.1:8080"
 
     """
     app.config.update(dict(
@@ -647,18 +641,18 @@ def createApp() -> flask.Flask:
         MAIL_PASSWORD = os.getenv("MAIL_PASSWORD"),
         MAIL_USE_SSL = True,
         MAIL_PORT = int(os.getenv("MAIL_PORT")),
-    ))
+        ))
     """
 
     Session(app)
     CORS(app)
-    
+
     app.logger.warning("WARNING = INFO")
-    
+
     createMail(app)
     db.dbManager.getApp(app)
     paymentGetApp(app)
-    
+
     return app
 
 if __name__ == "__main__":

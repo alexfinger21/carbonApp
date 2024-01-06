@@ -8,11 +8,13 @@ body {
     display: block;
     width: 100vw;
     height: min(55vw, 40vh);
-    background: url("/images/splashwallpaper.jpg"), #CCC;
+    background: url("/images/plane-icon.jpg"), #CCC;
     background-blend-mode:multiply;
     background-size: cover;
-    background-position-x: 50%;
-    background-position-y: 40%;
+    background-position-x: 90%;
+    background-position-y: 35%;
+    background-repeat:no-repeat;
+    background-position: center center;
     margin-top: 0;
 }
 
@@ -38,9 +40,9 @@ body {
     width: 60vw;
     height: 25vh;
     transform: translateX(20vw) translateY(-2.5vh);
-    mask: radial-gradient(black 35%, black 10%, black 0%);
-    -webkit-mask: radial-gradient(black 30%, transparent 60%);
-    backdrop-filter: blur(5px);
+    mask: radial-gradient(black 30%, black 5%, black 0%);
+    -webkit-mask: radial-gradient(black 25%, transparent 55%);
+    backdrop-filter: blur(2px);
 }
 
 
