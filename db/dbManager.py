@@ -805,13 +805,31 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
                     "success": False,
                     "message": "User not found or more than one user returned."
                 }
-            
+
             new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent, recs=recs)
             session.add(new_payment_history)
             session.commit()
+
+            return {
+                    "success": True,
+                    "message": "Created new payment history object successfully!"
+            }
     except Exception as e:
         app.logger.error("There was an error creating new payment_history object: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
+
+def retrieveMostRecentPaymentIntent(username) -> dict:
+    """
+    username (str): user to get data from
+
+    returns:
+        dict: message
+    """
+
+    with db() as session:
+        last_payment_history = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.user == user.u_id & Payment_History.confirmed == False).one()
+
+                                    
 #print(login("cdx9933@gmail.com", "1234"))
 #print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
