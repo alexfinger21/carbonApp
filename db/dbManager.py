@@ -818,16 +818,23 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
         app.logger.error("There was an error creating new payment_history object: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-def retrieveMostRecentPaymentIntent(username) -> dict:
+def retrieveMostRecentPaymentIntent(userObj) -> dict:
     """
-    username (str): user to get data from
+    userObj (models.User): user to get data from
 
     returns:
         dict: message
     """
-
-    with db() as session:
-        last_payment_history = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.user == user.u_id & Payment_History.confirmed == False).one()
+    try:
+        with db() as session:
+            last_payment_history = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.u_id == user.u_id & Payment_History.confirmed == False).one()
+            return {
+                "success": True,
+                "lastPayment": last_payment_history
+            }
+    except Exception as e:
+        app.logger.error("There was an error retrieving most recent  payment_history object: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
 
                                     
 #print(login("cdx9933@gmail.com", "1234"))
