@@ -827,7 +827,7 @@ def retrieveMostRecentPaymentIntent(userObj) -> dict:
     """
     try:
         with db() as session:
-            last_payment_history = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.u_id == user.u_id & Payment_History.confirmed == False).one()
+            last_payment_history = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.u_id == user.u_id & Payment_History.confirmed == False)).one()
             return {
                 "success": True,
                 "lastPayment": last_payment_history
