@@ -288,6 +288,8 @@ def request_payment():
     app.logger.warning("Requesting payment")
     data = request.get_json(force=True)
     cost = data.get("cost")
+    offset_percent = data.get("offset_percent")
+    recs = data.get("recs")
     if(type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
@@ -305,6 +307,7 @@ def request_payment():
         # app.logger.warning("Name: ", username)
         # app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
+            newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: # payed before
                 # check if customer id is valid
