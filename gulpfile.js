@@ -2,6 +2,17 @@ const gulp = require("gulp")
 const concat = require("gulp-concat")
 const uglify = require("gulp-uglify")
 
+const del = import('del');
+
+async function cleanCSS(cb) {
+    //del (["web/build/static/styles/*.css"])
+    const {deleteAsync} = await del
+    const deleted = await deleteAsync(["web/build/static/styles/*.css"])
+    const deleted2 = await deleteAsync(["web/dev/static/styles/greensky.css"])
+    console.log("deleted: " + deleted.join("\n") + ", " + deleted2.join("\n"))
+    cb()
+}
+
 function buildCSS(cb) { //concatenates all the CSS into one file
     gulp.src("web/dev/static/styles/*.css")
     .pipe(concat("greensky.css"))
@@ -32,7 +43,7 @@ function watchFiles(cb) { //watches files for changes
 }
 exports.default = watchFiles
 
-exports.buildAll = gulp.series(buildCSS, buildHTML, buildJS)
+exports.buildAll = gulp.series(cleanCSS, buildCSS, buildHTML, buildJS)
 exports.buildCSS = buildCSS
 exports.buildHTML = buildHTML
 exports.buildJS = buildJS

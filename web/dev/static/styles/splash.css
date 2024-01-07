@@ -50,6 +50,14 @@ body {
     background-color: #73A566;
 }
 
+#splash-header:not([scrolledDown="true"]) img::after { /*green backdrop for logo*/
+    position:absolute;
+    top:0;
+    left:0;
+    width: 80%;
+    aspect-ratio: 1;
+    background-color: #73A566;
+}
 
 #splash-title-container {
     display: inline-block;
