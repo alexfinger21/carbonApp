@@ -307,7 +307,7 @@ def request_payment():
         # app.logger.warning("Name: ", username)
         # app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
-            newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
+            #newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: # payed before
                 # check if customer id is valid
@@ -341,6 +341,7 @@ def request_payment():
             amount=cost,
             currency='usd',
             customer=customerId,
+            metadata=dict(hello="Hello World"),
             # optional (enabled default).
             automatic_payment_methods={
                 'enabled': True,
@@ -386,6 +387,9 @@ def stripe_webhook():
     if event and event['type'] == 'payment_intent.succeeded':
         payment_intent = event['data']['object']  #  contains a stripe.PaymentIntent
         app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
+        app.logger.warning("Payment Intent: ")
+        app.logger.warning(payment_intent)
+        app.logger.warning("Metadata from Payment Intent: ", payment_intent.get("metadata"))
         #  Then define and call a method to handle the successful payment intent.
 
         handle_payment_intent_succeeded(payment_intent, amount=payment_intent['amount'])
