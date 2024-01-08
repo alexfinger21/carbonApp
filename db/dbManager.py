@@ -823,7 +823,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
         dict: message
     """
     with db() as session:
-        last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).first()
+        last_payment_history = list(session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).scalars())[0]
         app.logger.warning("last payment history is:")
         app.logger.warning(last_payment_history)
 
