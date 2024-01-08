@@ -818,7 +818,7 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
         app.logger.error("There was an error creating new payment_history object: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-def retrieveMostRecentPaymentHistory(userObj) -> dict:
+def retrieveMostRecentPaymentHistory(user) -> dict:
     """ retrieves most recent payment history
 
     userObj (models.User): user to get data from
