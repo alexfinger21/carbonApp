@@ -4,7 +4,7 @@ from web import createApp
 import requests
 from urllib.request import Request, urlopen
 import json
-
+import db
 
 class testPayment(unittest.TestCase):
     def test_successful_transaction(self):
@@ -16,8 +16,9 @@ class testPayment(unittest.TestCase):
             
         }))
 
+        newPayment = db.dbManager.createNewPaymentHistory("Alex", offset_percent=0, money_spent=0, recs=0)
+        confirmRecent = db.dbManager.confirmMostRecentPaymentHistory("Alex") 
         print("\n Test Payment SUCCESS \n")
-
         app.run()      
         
 if __name__ == '__main__':

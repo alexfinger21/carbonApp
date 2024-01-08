@@ -837,21 +837,25 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
                 "success": False,
                 "message": "No payment that wasn't confirmed found!"
                 }
+
 def confirmMostRecentPaymentHistory(user) -> dict:
     """ confirms most recent payment history
 
-    userObj (models.User): user to get data from
+    userObj (models.User | str): user to get data from
 
     returns:
         dict: message
     """
     with db() as session:
+        if type(user) is str:
+            user = list(session.execute(sqlalchemy.select(User).where(User.u_name == user)).scalars())[0]
+        print(user)
         mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
         app.logger.warning("most recent payment history received:")
         app.logger.warning(mostRecentPaymentHistory)
         if (mostRecentPaymentHistory.get("success")):
-            samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment")))
-            samePayment.confirmed = True
+            samePayment = list(session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment"))).scalars())
+            samePayment[0].confirmed = True
             session.commit()
             return {
                     "success": True,
