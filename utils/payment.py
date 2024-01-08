@@ -1,13 +1,11 @@
 from utils.mail import sendMail
 import db
-from db.models import Payment_History
-from datetime import datetime
 
 app = None
 
 def getApp(globalApp):
     global app
-    
+
     app = globalApp
 
 def handle_payment_intent_succeeded(payment_intent, amount=0):
@@ -16,12 +14,15 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
         if payment_intent.get("customer") == None:
             app.logger.warning("Payment Succeeded: User Unidentified (no customer ID)")
             return {"success": False, "message": "User Unidentified"}
-        
+
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
+
         if user == None:
             app.logger.warning("Payment Succeeded: User Unidentified (user not found)")
             return {"success": False, "message": "User Unidentified"}
-        
+
+        db.dbManager.confirmMostRecentPaymentHistory(user)
+
         sendMail(
             email = user.u_email,
             template = "payment-success",
