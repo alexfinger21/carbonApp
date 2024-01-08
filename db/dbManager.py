@@ -799,13 +799,14 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
     try:
         with db() as session:
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
-            app.logger.warning("HERE!!!! paying!!i user: " + username)
 
             if (len(userRes) != 1):
                 return {
                     "success": False,
                     "message": "User not found or more than one user returned."
                 }
+
+            app.logger.warning("HERE!!!! paying!!i user: " + username)
 
             new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs)
             session.add(new_payment_history)

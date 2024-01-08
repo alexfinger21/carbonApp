@@ -308,10 +308,11 @@ def request_payment():
         # app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
             newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
+            app.logger.warning(newPayment)
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: # payed before
                 # check if customer id is valid
-                try :
+                try:
                     retrievedCustomer = stripe.Customer.retrieve(id) # if this line doesn't error, id is valid
                     customerId = id
                 except stripe.error.InvalidRequestError: # invalid id
