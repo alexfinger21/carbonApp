@@ -857,6 +857,8 @@ def confirmMostRecentPaymentHistory(user) -> dict:
     try:
         with db() as session:
             mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
+            app.logger.warning("most recent payment history received:")
+            app.logger.warning(mostRecentPaymentHistory)
             if (mostRecentPaymentHistory.get("success")):
                 samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment").p_id).first())
                 samePayment.confirmed = True
