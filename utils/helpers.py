@@ -1,9 +1,7 @@
-import urllib
-from flask import session, redirect, request
+from flask import redirect, request
 from functools import wraps
 import json
 
-from operator import itemgetter
 
 from db import dbManager
 
@@ -23,7 +21,7 @@ def api_login_required(f):
                 return f(*args, **kwargs)
             else:
                 return json.dumps(checked_session)
-            
+
     return decorated_function
 
 def login_required(f):
