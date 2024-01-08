@@ -798,6 +798,7 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
     """
     try:
         with db() as session:
+            app.logger.warning("HERE!!!! paying!!i user: " + username)
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
 
             if (len(userRes) != 1):
