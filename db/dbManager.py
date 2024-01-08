@@ -853,16 +853,18 @@ def confirmMostRecentPaymentHistory(user) -> dict:
         dict: message
     """
     try:
-        mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
+        with db() as session:
+            mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
 
-        if (mostRecentPaymentHistory.get("success")):
-            mostRecentPaymentHistory["lastPayment"].confirmed = True
-            return {
-                    "success": True,
-                    "message": "updating payment history success!"
-                    }
-        else:
-            return mostRecentPaymentHistory
+            if (mostRecentPaymentHistory.get("success")):
+                mostRecentPaymentHistory["lastPayment"].confirmed = True
+                session.commit()
+                return {
+                        "success": True,
+                        "message": "updating payment history success!"
+                        }
+            else:
+                return mostRecentPaymentHistory
 
     except Exception as e:
         app.logger.error("There was an error updating  most recent  payment_history object: " + str(e))
