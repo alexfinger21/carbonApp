@@ -806,8 +806,6 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
                     "message": "User not found or more than one user returned."
                 }
 
-            app.logger.warning("HERE!!!! paying!!i user: " + username)
-
             new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs)
             session.add(new_payment_history)
             session.commit()

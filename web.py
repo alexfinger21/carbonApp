@@ -303,7 +303,6 @@ def request_payment():
     else: # attempt to retrieve customer, or create a new one
         session = data.get("session")
         # verify user
-        print("USERNAME: ", username)
         # app.logger.warning("Name: ", username)
         # app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):

@@ -12,15 +12,14 @@ def api_login_required(f):
     def decorated_function(*args, **kwargs):
         if (request.method == "POST"):
             data = request.get_json(force=True)
-            print(data, flush=True)
             checked_session = dbManager.check_session(data.get("username"), data.get("session"))
-            if (checked_session["success"] == True):
+            if (checked_session["success"] is True):
                 return f(*args, **kwargs)
             else:
                 return json.dumps(checked_session)
         elif (request.method == "GET"):
             checked_session = dbManager.check_session(request.args.get("username"), request.args.get("session"))
-            if (checked_session["success"] == True):
+            if (checked_session["success"] is True):
                 return f(*args, **kwargs)
             else:
                 return json.dumps(checked_session)
