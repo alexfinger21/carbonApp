@@ -841,7 +841,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
                     "message": "No payment that wasn't confirmed found!"
                     }
     except Exception as e:
-        app.logger.error("There was an error retrieving most recent  payment_history object: " + str(e))
+        app.logger.error("There was an error retrieving most recent payment_history object: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
 def confirmMostRecentPaymentHistory(user) -> dict:
@@ -866,7 +866,7 @@ def confirmMostRecentPaymentHistory(user) -> dict:
             else:
                 return mostRecentPaymentHistory
     except Exception as e:
-        app.logger.error("There was an error updating  most recent  payment_history object: " + str(e))
+        app.logger.error("There was an error updating  most recent payment_history object: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
 # print(login("cdx9933@gmail.com", "1234"))
