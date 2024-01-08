@@ -856,7 +856,7 @@ def confirmMostRecentPaymentHistory(user) -> dict:
         with db() as session:
             mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
             if (mostRecentPaymentHistory.get("success")):
-                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.p_id).first()
+                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.p_id).first())
                 samePayment.confirmed = True
                 session.commit()
                 return {
@@ -865,7 +865,6 @@ def confirmMostRecentPaymentHistory(user) -> dict:
                         }
             else:
                 return mostRecentPaymentHistory
-
     except Exception as e:
         app.logger.error("There was an error updating  most recent  payment_history object: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
