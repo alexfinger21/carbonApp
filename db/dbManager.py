@@ -826,23 +826,19 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
     returns:
         dict: message
     """
-    try:
-        with db() as session:
-            last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).first()
-            app.logger.warning(last_payment_history)
-            if (last_payment_history):
-                return {
-                        "success": True,
-                        "lastPayment": last_payment_history.p_id
-                        }
+    with db() as session:
+        last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).first()
 
+        if (last_payment_history):
             return {
-                    "success": False,
-                    "message": "No payment that wasn't confirmed found!"
+                    "success": True,
+                    "lastPayment": last_payment_history
                     }
-    except Exception as e:
-        app.logger.error("There was an error retrieving most recent  payment_history object: " + str(e))
-        return {"success": False, "message": "An Error Occured on the Server"}
+
+        return {
+                "success": False,
+                "message": "No payment that wasn't confirmed found!"
+                }
 
 def confirmMostRecentPaymentHistory(user) -> dict:
     """ confirms most recent payment history
@@ -852,19 +848,22 @@ def confirmMostRecentPaymentHistory(user) -> dict:
     returns:
         dict: message
     """
-    with db() as session:
-        mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
-        if (mostRecentPaymentHistory.get("success")):
-            samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory["lastPayment"]).first())
-            samePayment.confirmed = True
-            session.commit()
-            return {
-                    "success": True,
-                    "message": "updating payment history success!"
-                    }
-        else:
-            return mostRecentPaymentHistory
-
+    try:
+        with db() as session:
+            mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
+            if (mostRecentPaymentHistory.get("success")):
+                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.p_id).first())
+                samePayment.confirmed = True
+                session.commit()
+                return {
+                        "success": True,
+                        "message": "updating payment history success!"
+                        }
+            else:
+                return mostRecentPaymentHistory
+    except Exception as e:
+        app.logger.error("There was an error updating  most recent  payment_history object: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
 
 # print(login("cdx9933@gmail.com", "1234"))
 # print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
