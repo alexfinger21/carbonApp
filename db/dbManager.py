@@ -830,7 +830,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
         if (last_payment_history):
             return {
                     "success": True,
-                    "lastPayment": last_payment_history
+                    "lastPayment": last_payment_history.p_id
                     }
 
         return {
