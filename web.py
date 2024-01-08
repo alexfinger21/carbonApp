@@ -294,6 +294,14 @@ def request_payment():
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
         return json.dumps(dict(success = False))
+    if(type(offset_percent) != int or offset_percent < 0 or offset_percent > 100): # check offset_percent is valid
+        app.logger.warning(type(offset_percent))
+        app.logger.warning(type(offset_percent) == int)
+        return json.dumps(dict(success = False))
+    if(type(recs) != int or recs < 0 or recs > 100): # check offset_percent is valid
+        app.logger.warning(type(recs))
+        app.logger.warning(type(recs) == int)
+        return json.dumps(dict(success = False))
     customerId = None
     if data.get("username") is None or data.get("username") == "":
         return {"success": False, "message": "Username cannot be empty"}
@@ -306,8 +314,6 @@ def request_payment():
         # app.logger.warning("Name: ", username)
         # app.logger.warning("Session: ", session)
         if db.dbManager.check_session(username, session).get("success"):
-            newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
-            app.logger.warning(newPayment)
             id = db.dbManager.retrieveCustomerId(username)
             if id != "" and id != None: # payed before
                 # check if customer id is valid
@@ -341,7 +347,7 @@ def request_payment():
             amount=cost,
             currency='usd',
             customer=customerId,
-            metadata=dict(hello="Hello World"),
+            metadata=dict(offset_percent=offset_percent, recs=recs, username=username),
             # optional (enabled default).
             automatic_payment_methods={
                 'enabled': True,
@@ -389,8 +395,30 @@ def stripe_webhook():
         app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
         app.logger.warning("Payment Intent: ")
         app.logger.warning(payment_intent)
-        app.logger.warning("Metadata from Payment Intent: ", payment_intent.get("metadata"))
-        #  Then define and call a method to handle the successful payment intent.
+
+        metadata = payment_intent["metadata"]
+        if metadata.get("username") is None or metadata.get("username") == "":
+            return {"success": False, "message": "Username cannot be empty"}
+        username = re.match("^[a-zA-Z0-9_]+$", metadata.get("username")).group()
+        cost = payment_intent["amount"]
+        offset_percent = metadata.get("offset_percent")
+        recs = metadata.get("recs")
+        if(type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
+            app.logger.warning(type(cost))
+            app.logger.warning(type(cost) == int)
+            return json.dumps(dict(success = False))
+        if(type(offset_percent) != int or offset_percent < 0 or offset_percent > 100): # check offset_percent is valid
+            app.logger.warning(type(offset_percent))
+            app.logger.warning(type(offset_percent) == int)
+            return json.dumps(dict(success = False))
+        if(type(recs) != int or recs < 0 or recs > 100): # check offset_percent is valid
+            app.logger.warning(type(recs))
+            app.logger.warning(type(recs) == int)
+            return json.dumps(dict(success = False))
+
+
+        newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
+        app.logger.warning(newPayment)
 
         handle_payment_intent_succeeded(payment_intent, amount=payment_intent['amount'])
     elif event['type'] == 'payment_method.attached':
