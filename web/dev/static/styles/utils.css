@@ -52,7 +52,6 @@ body {
 #header-title-container {
     display: flex;
     flex-direction: row;
-    flex: 2;
     justify-content: flex-start;
     align-items: center;
     flex-direction: row;
@@ -107,21 +106,26 @@ body {
 }
 
 #header-links-container {
+    width: auto;
     display: flex;
-    flex: 3;
+    height: auto;
+    white-space: nowrap;
     flex-direction: row;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-evenly;
+    align-items: normal;
     flex-direction: row;
-    padding-left: 5%;
+    margin: auto 0;
+    margin-right: 2%;
 }
 
 .header-button {
     all:unset;
-    font-size: var(--headerTextSize);
+    font-size: var(--headerLinkTextSize);
     width: 100%;
+    padding: 0 5%;
+    text-wrap: nowrap;
     color: #FFFFFF;
-    font-family: montserrat;
+    font-family: var(--headerLabelFontFamily);
     transition: all 0.5s;
 }
 

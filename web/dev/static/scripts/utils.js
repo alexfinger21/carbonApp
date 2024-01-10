@@ -1,4 +1,8 @@
-function createRipple(event) {
+export function main(fn) {
+  window.addEventListener("load", fn)
+}
+
+export function createRipple(event) {
   console.log("CLICK")
   const button = event.currentTarget
 
@@ -26,5 +30,3 @@ window.addEventListener("load", () => {
     button.addEventListener("click", createRipple)
   }
 })
-
-

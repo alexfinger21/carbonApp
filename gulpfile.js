@@ -36,7 +36,7 @@ function buildJS(cb) { //uglifies JS files
 }
 
 function watchFiles(cb) { //watches files for changes
-    gulp.watch("web/dev/static/styles/*.css", buildCSS)
+    gulp.watch(["web/dev/static/styles/*.css", "!web/dev/static/styles/greensky*"], gulp.series(cleanCSS, buildCSS))
     gulp.watch("web/dev/static/templates/*.html", buildHTML)
     gulp.watch("web/dev/static/static/scripts/*.js", buildJS)
     .on('end', cb)

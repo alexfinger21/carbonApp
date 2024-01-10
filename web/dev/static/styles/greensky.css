@@ -367,9 +367,10 @@ body {
     padding: 0;
     margin: 0;
 }
+
 #splash-body {
     overflow-y: scroll !important;
-    scroll-behavior:smooth;
+    scroll-behavior: smooth;
 }
 
 #splash-container {
@@ -382,11 +383,11 @@ body {
     width: 100vw;
     height: min(55vw, 40vh);
     background: url("/images/plane-icon.jpg"), #CCC;
-    background-blend-mode:multiply;
+    background-blend-mode: multiply;
     background-size: cover;
     background-position-x: 90%;
     background-position-y: 35%;
-    background-repeat:no-repeat;
+    background-repeat: no-repeat;
     background-position: center center;
     margin-top: 0;
 }
@@ -398,8 +399,9 @@ body {
     width: 100%;
     z-index: 100;
     flex-direction: row;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    align-items: normal;
     background-color: transparent;
     padding-top: 3px;
     padding-bottom: 3px;
@@ -407,19 +409,35 @@ body {
     margin: 0;
 }
 
+#splash-header.sticky {
+    position: fixed;
+    background-color: #73A566;
+    top: 0;
+    animation: slideDown .2s ease-out;
+}
 
-#splash-header[scrolledDown="true"] {
-    position: sticky;
+#splash-header:not(.sticky) #header-logo-container::after {
+    /*green backdrop for logo*/
+    content: "";
+    display: inline-block;
+    position: relative;
+    z-index: -1;
+    top: 0;
+    left: -82%;
+    height: calc(var(--topbarHeight) - 10px);
+    width: calc(var(--topbarHeight) - 10px);
+    border-radius: calc((var(--topbarHeight) - 10px) / 4);
     background-color: #73A566;
 }
 
-#splash-header:not([scrolledDown="true"]) img::after { /*green backdrop for logo*/
-    position:absolute;
-    top:0;
-    left:0;
-    width: 80%;
-    aspect-ratio: 1;
-    background-color: #73A566;
+@keyframes slideDown {
+    0% {
+        top: calc(var(--topbarHeight) * -1);
+    }
+
+    100% {
+        top: 0
+    }
 }
 
 #splash-title-container {
@@ -449,7 +467,7 @@ body {
     mask: radial-gradient(black 30%, black 5%, black 0%);
     -webkit-mask: radial-gradient(black 25%, transparent 55%);
     backdrop-filter: blur(2px);
-    background: rgba(20, 40, 20,0.2);
+    background: rgba(20, 40, 20, 0.2);
 }
 
 
@@ -517,7 +535,6 @@ body {
     float: left;
     padding: 5vh;
 }
-
 /* HEADER UTIL
 <!--HTML !-->
 {{utils.header()}} */
@@ -572,7 +589,6 @@ body {
 #header-title-container {
     display: flex;
     flex-direction: row;
-    flex: 2;
     justify-content: flex-start;
     align-items: center;
     flex-direction: row;
@@ -627,21 +643,26 @@ body {
 }
 
 #header-links-container {
+    width: auto;
     display: flex;
-    flex: 3;
+    height: auto;
+    white-space: nowrap;
     flex-direction: row;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-evenly;
+    align-items: normal;
     flex-direction: row;
-    padding-left: 5%;
+    margin: auto 0;
+    margin-right: 2%;
 }
 
 .header-button {
     all:unset;
-    font-size: var(--headerTextSize);
+    font-size: var(--headerLinkTextSize);
     width: 100%;
+    padding: 0 5%;
+    text-wrap: nowrap;
     color: #FFFFFF;
-    font-family: montserrat;
+    font-family: var(--headerLabelFontFamily);
     transition: all 0.5s;
 }
 
@@ -882,6 +903,7 @@ span.ripple {
     --titleTextSize: min(6vw, 3.5vh);
     --subtitleTextSize: min(4vw, 2.5vh);
     --headerTextSize: min(3vw, 2.2vh, 20px);
+    --headerLinkTextSize: min(2.7vw, 2.0vh, 16px);
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;

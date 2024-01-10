@@ -288,8 +288,8 @@ def request_payment():
     app.logger.warning("Requesting payment")
     data = request.get_json(force=True)
     cost = int(data.get("cost")) if data.get("cost") else None
-    offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else None
-    recs = int(data.get("recs")) if data.get("recs") else None
+    offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else 0
+    recs = int(data.get("recs")) if data.get("recs") else 0
     if(type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
