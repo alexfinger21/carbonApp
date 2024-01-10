@@ -2,7 +2,9 @@
     <div id={{headerId}}>
         <div id="header-title-container">
             <div id ="header-logo-container">
-                <img id="header-logo-image" alt="green skies logo" src="{{url_for('static', filename='images/logo.png')}}">
+                <div id="header-image-background">
+                    <img id="header-logo-image" alt="green skies logo" src="{{url_for('static', filename='images/logo.png')}}">
+                </div>
                 <a href="{{url_for('static', filename='/')}}" class="header-label">Green Skies</a>
             </div>
         </div>

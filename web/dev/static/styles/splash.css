@@ -53,19 +53,6 @@ body {
     animation: slideDown .2s ease-out;
 }
 
-#splash-header:not(.sticky) #header-logo-container::after {
-    /*green backdrop for logo*/
-    content: "";
-    display: inline-block;
-    position: relative;
-    z-index: -1;
-    top: 0;
-    left: -82%;
-    height: calc(var(--topbarHeight) - 10px);
-    width: calc(var(--topbarHeight) - 10px);
-    border-radius: calc((var(--topbarHeight) - 10px) / 4);
-    background-color: #73A566;
-}
 
 @keyframes slideDown {
     0% {

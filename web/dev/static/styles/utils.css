@@ -36,7 +36,6 @@ body {
 }
 
 #header-container {
-
   display: flex;
   position: sticky;
   top: 0px;
@@ -89,11 +88,24 @@ body {
   width: min(30vw, 16.5vh);
 }
 
+
+#header-image-background {
+  /*green backdrop for logo*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: calc(var(--topbarHeight) * 0.7);
+  aspect-ratio: 1.0335;
+  border-radius: calc((var(--topbarHeight) - 10px) / 4);
+  background-color: #73A566;
+  margin-right: 5px;
+}
+
 #header-logo-image {
   display: block;
-  height: calc(var(--topbarHeight) - 5px);
-  aspect-ratio: 1.0335;
-  background-size: contain;
+  width: 110%;
+  height: 110%;
 }
 
 .spacer {
