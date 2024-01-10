@@ -241,25 +241,28 @@ def remove_user(name=None, password=None) -> dict:
         dict: message
     """
     with db() as session:
-        try:
-            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name )).scalars())  # check if user matches email or username
-            res = False
+        #try:
+        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name )).scalars())  # check if user matches email or username
+        res = False
 
-            if len(userRes) < 1:
-                return {"success": False, "message": "Username/Email Does Not Exist"}
-            elif len(userRes) > 1:
-                return {"success": False, "message": "An Error Occured on the Server: More Than One Response for Username"}
+        if len(userRes) < 1:
+            return {"success": False, "message": "Username/Email Does Not Exist"}
+        elif len(userRes) > 1:
+            return {"success": False, "message": "An Error Occured on the Server: More Than One Response for Username"}
 
-            # check if password matches with salt, encode converts to utf-8
-            res = checkpw(password.encode(), userRes[0].u_password)
-            if(res):
-                session.delete(userRes[0])
-                session.commit()
-                return {"success": True}
-            return {"success": False, "message": "Password does not match"}
-        except Exception as e:
-            app.logger.error("There was an error with creating the user: " + str(e))
-            return {"success": False, "message": "An Error Occured on the Server"}
+        # check if password matches with salt, encode converts to utf-8
+        res = checkpw(password.encode(), userRes[0].u_password)
+        if(res):
+            previousPaymentHistories = list(session.execute(sqlalchemy.select(Payment_History).join(User).where(Payment_History.u_id == userRes[0].u_id)).scalars())
+            for p in previousPaymentHistories:
+                session.delete(p)
+            session.delete(userRes[0])
+            session.commit()
+            return {"success": True}
+        return {"success": False, "message": "Password does not match"}
+        #except Exception as e:
+        #    app.logger.error("There was an error with creating the user: " + str(e))
+        #    return {"success": False, "message": "An Error Occured on the Server"}
 
 
 
@@ -837,25 +840,21 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
                 "success": False,
                 "message": "No payment that wasn't confirmed found!"
                 }
-
 def confirmMostRecentPaymentHistory(user) -> dict:
     """ confirms most recent payment history
 
-    userObj (models.User | str): user to get data from
+    userObj (models.User): user to get data from
 
     returns:
         dict: message
     """
     with db() as session:
-        if type(user) is str:
-            user = list(session.execute(sqlalchemy.select(User).where(User.u_name == user)).scalars())[0]
-        print(user)
         mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
         app.logger.warning("most recent payment history received:")
         app.logger.warning(mostRecentPaymentHistory)
         if (mostRecentPaymentHistory.get("success")):
-            samePayment = list(session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment"))).scalars())
-            samePayment[0].confirmed = True
+            samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment")))
+            samePayment.confirmed = True
             session.commit()
             return {
                     "success": True,
