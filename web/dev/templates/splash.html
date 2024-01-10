@@ -1,5 +1,4 @@
-
-{% import 'utils.html' as utils  %}
+{% import 'utils.html' as utils %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +11,7 @@
     <!--FAVICON-->
     <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='images/favicon.ico')}}">
     {% block title %}{% endblock %}
-</head> 
+</head>
 
 <body id="splash-body">
     <script type="module" src="{{ url_for('static', filename='scripts/utils.js') }}"></script>
@@ -21,8 +20,8 @@
         {{utils.header("splash-header")}}
         <div id="splash-header-container">
             <div id="splash-title-container">
-                <p id="splash-container1-title">Non Profit for the Planet</p>
-                <p id="splash-container1-subtitle">In Development</p>
+                <p id="splash-container1-title">Green Skies</p>
+                <p id="splash-container1-subtitle">Offset Your Flights</p>
                 <div id="splash-button-container">
                     <!--{{utils.button(name="Get The App", width="min(25vw, 20vh)")}}
                     {{utils.button(name="Learn More", width="min(25vw, 20vh)")}} -->
@@ -41,12 +40,14 @@
                 </p>
                 <p>
                     Purchasing REC’s is not equivalent to buying electricity.
-                    REC's allow you to claim trhat the electricity you use came from a source with low to zero emissions.
+                    REC's allow you to claim trhat the electricity you use came from a source with low to zero
+                    emissions.
                 </p>
                 <p>
                     Green Atom REC’s are authentic and professionally generated and traded.
                     Acquisition cost are volatile in the spot market and future markets and are subject to change.
-                    The REC traders are professionals with demonstrated expertise and we publish the cost of REC's as we buy
+                    The REC traders are professionals with demonstrated expertise and we publish the cost of REC's as we
+                    buy
                     them.
                 </p>
                 </p>
@@ -54,35 +55,30 @@
             <div class="splash-divider"></div>
             <div id="splash-EPA-container">
                 <p class="header">Our Program</p>
-                <p>
-                    Every aircraft has an average hourly fuel burn during normal operations
-                    The Green Skies App's carbon calculator will determine the cost to completely offset the greenhouse gas emissions generated from the flight.
-                    The cost of the offset is estimated to be less the 2% of the cost of the mission.
-                <p>
-                    Passangers or corporate officers on planes partnered with us will be offered an opportunity to fund the offset
-                    either completely or partially through scanning a QR code which leads to our app.
-                    At the same time, individual flyers can offset any plane by entering their tail number in our app and selecting their flight.
-                    For unregistered flights, flyers can manually enter their flight information and our algorithm will approximate their carbon emissions. 
-                <p>
-                    The offset cost is collected by the nonprofit company through the app and is sent directly to fund an array of verifiable receptacles
-                    The funds will generate the climate restoration
+                <p>Carbon offsets are reductions in carbon dioxide (CO2) that compensate for emissions of CO2 that occur
+                    somewhere else.
+                    Carbon offsets are tools individuals and organizations can use as they make efforts to reduce their
+                    CO2 output and to counteract the emissions which they haven’t yet been able to eliminate themselves.
                 </p>
                 <p>
-                    Green Skies-Audited charter operators and flight departments will receive a monthly statement
-                    which will include performance and scope of the contributions.
-                    Individual flyers will recieve an email receipt on time of purchase.
-                    Lead passengers or a corporate office will have an account which will allow them to offset
-                    future private jet missions
+
+                    When you purchase carbon offsets, you are indirectly compensating others for the performing the
+                    service of removing your unavoidable carbon pollution from the atmosphere.
                 </p>
-    
+                <p>
+                    Through Green Skies, you’re paying for USA Green -E RECs to be retired to offset your specific
+                    private or commercial flight carbon dioxide emissions.
+                    REC “retirement” is the event when credits are permanently de-listed from the market registry on
+                    behalf of a buyer.
+                    This means they cannot be re-sold and the offset transaction is complete. </p>
+
                 </p>
-    
-                </p>
+
             </div>
         </div>
     </div>
-    
-    
+
+
 </body>
 
 </html>
