@@ -22,10 +22,9 @@ body {
     background: url("/images/plane-icon.jpg"), #CCC;
     background-blend-mode: multiply;
     background-size: cover;
-    background-position-x: 90%;
+    background-position-x: center;
     background-position-y: 35%;
     background-repeat: no-repeat;
-    background-position: center center;
     margin-top: 0;
 }
 
@@ -53,6 +52,11 @@ body {
     animation: slideDown .2s ease-out;
 }
 
+#splash-header.sticky.hide {
+    display: none;
+    animation: slideUp .2s ease-out;
+}
+
 
 @keyframes slideDown {
     0% {
@@ -61,6 +65,18 @@ body {
 
     100% {
         top: 0
+    }
+}
+
+
+@keyframes slideUp {
+    0% {
+        display: flex;
+        top: 0;
+    }
+
+    100% {
+        top: calc(var(--topbarHeight) * -1.2)
     }
 }
 

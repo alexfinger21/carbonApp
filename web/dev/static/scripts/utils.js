@@ -2,8 +2,43 @@ export function main(fn) {
   window.addEventListener("load", fn)
 }
 
+export async function getCoverImgSize(element) {
+  return new Promise((resolve, reject) => {
+    let imageSrc =
+        getComputedStyle(element).backgroundImage.replace(/url\((['"])?(.*?)\1\)/gi, '$2')
+        .split(',')[0];
+
+    let image = new Image();
+
+    console.log(imageSrc)
+
+    image.onload = () => {
+      const realWidth = element.clientWidth
+      const ratio = realWidth / image.width
+      console.log('got it')
+      return resolve({ width: realWidth, height: image.height * ratio })
+    }
+
+    image.src = imageSrc;
+
+  })
+}
+
+export function getContentDimensions(element) {
+  const cs = getComputedStyle(element);
+
+  return {
+    height: element.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+    width: element.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+  }
+}
+
+function setUnderline(element) {
+  const dim = getContentDimensions(element)
+  element.style.setProperty("--underlineWidth", dim.width + "px")
+}
+
 export function createRipple(event) {
-  console.log("CLICK")
   const button = event.currentTarget
 
   const circle = document.createElement("span")
@@ -24,9 +59,13 @@ export function createRipple(event) {
   button.appendChild(circle)
 }
 
-window.addEventListener("load", () => {
+main(() => {
   for (const button of document.getElementsByClassName("ripple-button")) {
-    console.log("ON G")
     button.addEventListener("click", createRipple)
   }
+
+  for (const button of document.getElementsByClassName("header-button")) {
+    setUnderline(button)
+  }
+  setUnderline(document.getElementById("header-logo-container"))
 })
