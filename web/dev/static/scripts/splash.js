@@ -6,7 +6,7 @@ let splashHeaderContainer = null
 
 let debounce = false
 
-window.addEventListener('scroll', async (event) => {
+window.addEventListener('scroll', (event) => {
     if (splashHeaderContainer == null) {
         return //not loaded yet
     }
