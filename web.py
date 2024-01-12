@@ -314,10 +314,10 @@ def request_payment():
         # verify user
         # app.logger.warning("Name: ", username)
         # app.logger.warning("Session: ", session)
-        
+
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
-            
+
             newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
             app.logger.warning(newPayment)
             if id != "" and id != None: # payed before

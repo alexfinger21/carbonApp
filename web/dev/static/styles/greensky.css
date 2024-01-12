@@ -679,7 +679,7 @@ body {
   align-items: normal;
   flex-direction: row;
   margin: auto 0;
-  margin-right: 3%;
+  margin-right: max(6vh, 5vw);
 }
 
 .header-button {
@@ -936,6 +936,7 @@ span.ripple {
     opacity: 0;
   }
 }
+
 :root {
     --headerLabelFontFamily: montserrat-semibold;
     --black: #1C1B1F;
@@ -943,7 +944,7 @@ span.ripple {
     --titleTextSize: min(6vw, 3.5vh);
     --subtitleTextSize: min(4vw, 2.5vh);
     --headerTextSize: min(3vw, 2.2vh, 20px);
-    --headerLinkTextSize: min(2.7vw, 2.0vh, 16px);
+    --headerLinkTextSize: max(1.1vw, 1.9vh, 12px);
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;
@@ -963,6 +964,7 @@ span.ripple {
         --topbarHeight: min(12vw, 10vh, 60px);
     }
 }
+
 #digits-list {
     width: 60%;
     margin: 15% auto;
