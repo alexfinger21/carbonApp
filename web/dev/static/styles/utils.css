@@ -126,7 +126,7 @@ body {
   align-items: normal;
   flex-direction: row;
   margin: auto 0;
-  margin-right: max(6vh, 5vw);
+  margin-right: max(6vh, 5%);
 }
 
 .header-button {
