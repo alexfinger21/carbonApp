@@ -352,7 +352,7 @@ body {
   transition: background 400ms;
   color: #fff;
   display: block;
-  width: 50%;
+  width: 20vw;
   background-color: #73A566;
   color: #fff;
   padding: 12px 20px;
@@ -370,6 +370,7 @@ body {
 }
 
 span.ripple {
+  display: block;
   position: absolute;
   border-radius: 50%;
   transform: scale(0);
