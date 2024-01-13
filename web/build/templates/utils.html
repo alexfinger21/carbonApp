@@ -19,6 +19,10 @@
     <button class="btn-56" style="width: {{width}};" role="button">{{name}}</button>
 {% endmacro %}
 
+{% macro rippleButton(name="Button", width="25vw") %}
+    <button class="ripple-button" style="width: {{'40vw'}};" role="button">{{name}}</button>
+{% endmacro %}
+
 {% macro sidebar() %}
     <aside class="sidebar">
         <div class="wrapper">
