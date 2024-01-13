@@ -87,7 +87,7 @@ body {
     width: 100vw;
     height: 20vh;
     border-width: 2px;
-    margin-top: 4vh;
+    margin-top: 10vh;
     /*mask: linear-gradient(to top, transparent, black 35%); */
 }
 
@@ -154,6 +154,7 @@ body {
     width: 100%;
     justify-content: center;
     gap: 4vw;
+    margin-top: 0;
 }
 
 #splash-button-container button {
