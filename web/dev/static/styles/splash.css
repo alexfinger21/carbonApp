@@ -110,20 +110,6 @@ body {
     background: rgba(20, 40, 20, 0.2);
 }
 
-#splash-footer-container {
-    position: sticky;
-    display: block;
-    bottom: 0;
-    width: 100%;
-    background: linear-gradient(0deg, white 40%, transparent 100%);
-}
-
-#splash-footer-container div {
-    width: 35vh;
-        
-}
-
-
 #splash-container1-title {
     display: inline-block;
     position: relative;
@@ -146,14 +132,15 @@ body {
     font-family: montserrat-semibold;
     color: #FFF;
     margin-top: 0;
+    margin-bottom: 0;
 }
 
 #splash-button-container {
     display: flex;
-    margin-top: 5vw;
+    margin-top: 0;
     width: 100%;
     justify-content: center;
-    gap: 4vw;
+    /*gap: 4vw; */
 }
 
 #splash-button-container button {
