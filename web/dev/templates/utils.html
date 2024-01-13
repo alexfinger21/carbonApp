@@ -19,8 +19,8 @@
     <button class="btn-56" style="width: {{width}};" role="button">{{name}}</button>
 {% endmacro %}
 
-{% macro rippleButton(name="Button", width="25vw") %}
-    <button class="ripple-button" style="width: {{width}};" role="button">{{name}}</button>
+{% macro rippleButton(name="Button", id="no-id", width="25vw") %}
+    <button id="{{id}}" class="ripple-button" style="width: {{width}};" role="button">{{name}}</button>
 {% endmacro %}
 
 {% macro sidebar() %}
