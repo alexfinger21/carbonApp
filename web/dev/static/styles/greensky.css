@@ -680,7 +680,7 @@ body {
   align-items: normal;
   flex-direction: row;
   margin: auto 0;
-  margin-right: max(6vh, 5%);
+  margin-right: max(4vh, 3%);
 }
 
 .header-button {
@@ -946,7 +946,7 @@ span.ripple {
     --titleTextSize: min(2vw, 5vh);
     --subtitleTextSize: min(4vw, 2.5vh);
     --headerTextSize: min(3vw, 2.2vh, 20px);
-    --headerLinkTextSize: max(1.1vw, 1.9vh, 12px);
+    --headerLinkTextSize: min(2.7vw, 2.0vh, 16px);
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;
