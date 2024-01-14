@@ -2,6 +2,12 @@ export function main(fn) {
   window.addEventListener("load", fn)
 }
 
+export function elementIsVisibleInViewPort(el, partial = false) {
+  const {top, left, right, bottom} = el.getBoundingClientRect()
+
+  return partial ? ((top > 0 && top < window.innerHeight) || (bottom > 0 && bottom < window.innerHeight) || (top >= 0 && top < window.innerHeight && bottom >= window.innerHeight)) : (top >= 0 && top < window.innerHeight && bottom < window.innerHeight)
+}
+
 export async function getCoverImgSize(element) {
   return new Promise((resolve, reject) => {
     let imageSrc =

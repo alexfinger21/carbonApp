@@ -41,9 +41,17 @@ function onScroll(headerContainer, header, initialHeight) {
     }
 }
 
+function onSectionShown(payload) {
+    console.log("scrolling text sections")
+    console.log(payload)
+}
+
 main(() => {
     const splashHeader = document.getElementById("splash-header")
     const splashHeaderContainer = document.getElementById("splash-header-container")
+    const textSections = document.getElementById("splash-split-container")
+    const textSectionOb  = new IntersectionObserver(onSectionShown)
+    textSectionOb.observe(textSections)
 
     let initialHeight = getBackgroundPositionY(splashHeaderContainer)
 

@@ -14,6 +14,7 @@
 </head>
 
 <body id="splash-body">
+    <script type="module" src="{{ url_for('static', filename='scripts/utils.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='scripts/splash.js') }}"></script>
     <div id="splash-container">
         {{utils.header("splash-header")}}
