@@ -1,40 +1,56 @@
 import { main, getCoverImgSize } from "./utils.js";
 
-main(() => {
-    let debounce = false
-    let oldScrollPos = 0
-    let bgY = 0
+const headerShowThreshold = window.innerHeight * 0.5 //pixels from top
 
-    const splashHeader = document.getElementById("splash-header")
-    const splashHeaderContainer = document.getElementById("splash-header-container")
-    //get initial height
-    bgY = getComputedStyle(splashHeaderContainer).backgroundPositionY
+/*
+gets the background-position-y property in percentage format
+*/
+function getBackgroundPositionY(element) { 
+    let bgY = getComputedStyle(element).backgroundPositionY
     if (typeof (bgY) == typeof ("") && bgY.indexOf("%") != -1) {
         bgY = bgY.substring(0, bgY.indexOf("%") + 1)
     }
+    return bgY
+}
 
+/*
+Offsets the background-position-y property of element (initialValue) by scrollY
+*/
+function setBgPosition(element, initialValue) {
+    //common issue: calc will not work if there are any spaces inside the paranthesis
+    element.style.setProperty("background-position-y", "calc(" + initialValue + "+" + window.scrollY / 2 + "px)")
+}
+
+function onScroll(headerContainer, header, initialHeight) {
+    setBgPosition(headerContainer, initialHeight)
+    const isActive = header.getAttribute("animationActive") //debounce for topbar hide animation
+    if (isActive != "true") {
+        if (window.scrollY  > headerShowThreshold) { //show sticky topbar
+            header.classList.add('sticky')
+        }
+        else {//hide sticky topbar
+            header.setAttribute("animationActive", true)
+            header.classList.add("hide");
+
+            setTimeout(() => {
+                header.classList.remove("hide");
+                header.classList.remove('sticky')
+                header.setAttribute("animationActive", false)
+            }, 200)
+        }
+    }
+}
+
+main(() => {
+    const splashHeader = document.getElementById("splash-header")
+    const splashHeaderContainer = document.getElementById("splash-header-container")
+
+    let initialHeight = getBackgroundPositionY(splashHeaderContainer)
 
     window.addEventListener('scroll', (event) => {
-        if (oldScrollPos = window.scrollY) {
-            return //not loaded yet or no change
-        }
-
-        oldScrollPos = window.scrollY
-
         requestAnimationFrame(() => {
-            splashHeaderContainer.style.setProperty("background-position-y", "calc(" + bgY + "   + " + window.scrollY / 2 + "px)")
-            if (!debounce && splashHeaderContainer.getBoundingClientRect().top <= -1 * splashHeaderContainer.clientHeight) {
-                splashHeader.classList.add('sticky')
-            } else if (!debounce) {
-                debounce = true
-                splashHeader.classList.add("hide");
-
-                setTimeout(() => {
-                    splashHeader.classList.remove("hide");
-                    splashHeader.classList.remove('sticky')
-                    debounce = false
-                }, 200)
-            }
+            onScroll(splashHeaderContainer, splashHeader, initialHeight)
         })
     });
+
 })
