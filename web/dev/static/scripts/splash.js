@@ -17,8 +17,8 @@ function getBackgroundPositionY(element) {
 Offsets the background-position-y property of element (initialValue) by scrollY
 */
 function setBgPosition(element, initialValue) {
-    //common issue: calc will not work if there are any spaces inside the paranthesis
-    element.style.setProperty("background-position-y", "calc(" + initialValue + "+" + window.scrollY / 2 + "px)")
+    //common issue: calc() must have exactly one space between operators within the parenthesis
+    document.getElementById("splash-header-container").style.setProperty("background-position-y", "calc(" + initialValue + " + " + window.scrollY / 2 + "px)")
 }
 
 function onScroll(headerContainer, header, initialHeight) {
@@ -49,9 +49,9 @@ function onSectionShown(payload) {
 main(() => {
     const splashHeader = document.getElementById("splash-header")
     const splashHeaderContainer = document.getElementById("splash-header-container")
-    const textSections = document.getElementById("splash-split-container")
-    const textSectionOb  = new IntersectionObserver(onSectionShown)
-    textSectionOb.observe(textSections)
+    //const textSections = document.getElementById("splash-split-container")
+    //const textSectionOb  = new IntersectionObserver(onSectionShown)
+    //textSectionOb.observe(textSections)
 
     let initialHeight = getBackgroundPositionY(splashHeaderContainer)
 
