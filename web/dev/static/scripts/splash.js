@@ -1,4 +1,4 @@
-import { main, getCoverImgSize } from "./utils.js";
+import { main, elementIsVisibleInViewPort } from "./utils.js";
 
 const headerShowThreshold = window.innerHeight * 0.5 //pixels from top
 
@@ -18,10 +18,13 @@ Offsets the background-position-y property of element (initialValue) by scrollY
 */
 function setBgPosition(element, initialValue) {
     //common issue: calc() must have exactly one space between operators within the parenthesis
-    document.getElementById("splash-header-container").style.setProperty("background-position-y", "calc(" + initialValue + " + " + window.scrollY / 2 + "px)")
+    element.style.setProperty("background-position-y", "calc(" + initialValue + " + " + window.scrollY / 2 + "px)")
 }
 
 function onScroll(headerContainer, header, initialHeight) {
+    if (elementIsVisibleInViewPort(headerContainer, true)) {
+        setBgPosition(headerContainer)
+    }
     setBgPosition(headerContainer, initialHeight)
     const isActive = header.getAttribute("animationActive") //debounce for topbar hide animation
     if (isActive != "true") {
@@ -49,9 +52,9 @@ function onSectionShown(payload) {
 main(() => {
     const splashHeader = document.getElementById("splash-header")
     const splashHeaderContainer = document.getElementById("splash-header-container")
-    //const textSections = document.getElementById("splash-split-container")
-    //const textSectionOb  = new IntersectionObserver(onSectionShown)
-    //textSectionOb.observe(textSections)
+    const textSections = document.getElementById("splash-split-container")
+    const textSectionOb  = new IntersectionObserver(onSectionShown)
+    textSectionOb.observe(textSections)
 
     let initialHeight = getBackgroundPositionY(splashHeaderContainer)
 
