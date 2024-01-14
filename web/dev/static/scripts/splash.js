@@ -1,9 +1,13 @@
+import { elementIsVisibleInViewPort } from "./utils.js"
+
 let bgY = 0
 let debounce = true
 
 window.addEventListener("load", (e) => {
     window.addEventListener("scroll", (we) => {
-        splashHeaderContainer.style.setProperty("background-position-y", "calc(" + bgY + "   + " + window.scrollY / 2 + "px)")
+        if (elementIsVisibleInViewPort(splashHeaderContainer, true)) {
+            splashHeaderContainer.style.setProperty("background-position-y", "calc(" + bgY + "   + " + window.scrollY / 2 + "px)")
+        }
     })
 
     function onScroll(payload) {
