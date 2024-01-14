@@ -10,7 +10,7 @@ window.addEventListener("load", (e) => {
         }
     })
 
-    function onScroll(payload) {
+    function onBgScroll(payload) {
         console.log(payload)
         if (!debounce) {
             splashHeader.classList.add('sticky')
@@ -26,12 +26,20 @@ window.addEventListener("load", (e) => {
         }
     }
 
+    function onTextScroll(payload) {
+        console.log("scrolling text sections")
+        console.log(payload)
+    }
+
     
     const splashHeader = document.getElementById("splash-header")
     const splashHeaderContainer = document.getElementById("splash-header-container")
+    const textSections = document.getElementById("splash-split-container")
     //const coverImgSize = await getCoverImgSize(splashHeaderContainer)
-    const intersectionOb = new IntersectionObserver(onScroll)
+    const intersectionOb = new IntersectionObserver(onBgScroll)
+    const textSectionOb  = new IntersectionObserver(onTextScroll)
     intersectionOb.observe(splashHeaderContainer)
+    textSectionOb.observe(textSections)
     
     //get initial height
     bgY = getComputedStyle(splashHeaderContainer).backgroundPositionY
