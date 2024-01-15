@@ -8,6 +8,7 @@ import requests
 import os
 import re
 import qrcode
+from utils.constants import EXPIRATION_DATE_DAYS
 from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
 from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp
@@ -35,7 +36,6 @@ apiUrl = "https://aeroapi.flightaware.com/aeroapi/"
 apiKey = os.getenv("API_KEY")
 
 passwordPolicy = PasswordPolicy.from_names(strength=0.2)
-
 #  IMPORT DONE
 
 app = flask.Flask(__name__,
