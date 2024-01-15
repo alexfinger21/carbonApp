@@ -16,7 +16,10 @@ body {
 }
 
 #splash-header-container {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     width: 100vw;
     height: 60vh;
     background: url("/images/plane-icon.jpg"), #CCC;
@@ -85,9 +88,8 @@ body {
     position: relative;
     z-index: 20;
     width: 100vw;
-    height: 20vh;
+    height: auto;
     border-width: 2px;
-    margin-top: 10vh;
     /*mask: linear-gradient(to top, transparent, black 35%); */
 }
 
@@ -99,15 +101,19 @@ body {
     z-index: 1;
     top: 0;
     left: 0;
-    z-index: 1;
     width: 60vw;
     height: 25vh;
     background-color: black;
     transform: translateX(20vw) translateY(-2.5vh);
     mask: radial-gradient(black 30%, black 5%, black 0%);
-    -webkit-mask: radial-gradient(black 25%, transparent 55%);
+    -webkit-mask: radial-gradient(black 25%, rgba(0,0,0,0.2) 55%, transparent 75%);
     backdrop-filter: blur(2px);
-    background: rgba(20, 40, 20, 0.2);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+#get-app-button {
+    z-index: 99;
+    margin-top: 0;
 }
 
 #splash-footer-container {
@@ -153,7 +159,7 @@ body {
     margin-top: 5vw;
     width: 100%;
     justify-content: center;
-    gap: 4vw;
+    /*gap: 4vw;*/
     margin-top: 0;
 }
 

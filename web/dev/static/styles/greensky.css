@@ -379,7 +379,10 @@ body {
 }
 
 #splash-header-container {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     width: 100vw;
     height: 60vh;
     background: url("/images/plane-icon.jpg"), #CCC;
@@ -448,9 +451,8 @@ body {
     position: relative;
     z-index: 20;
     width: 100vw;
-    height: 20vh;
+    height: auto;
     border-width: 2px;
-    margin-top: 10vh;
     /*mask: linear-gradient(to top, transparent, black 35%); */
 }
 
@@ -462,15 +464,19 @@ body {
     z-index: 1;
     top: 0;
     left: 0;
-    z-index: 1;
     width: 60vw;
     height: 25vh;
     background-color: black;
     transform: translateX(20vw) translateY(-2.5vh);
     mask: radial-gradient(black 30%, black 5%, black 0%);
-    -webkit-mask: radial-gradient(black 25%, transparent 55%);
+    -webkit-mask: radial-gradient(black 25%, rgba(0,0,0,0.2) 55%, transparent 75%);
     backdrop-filter: blur(2px);
-    background: rgba(20, 40, 20, 0.2);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+#get-app-button {
+    z-index: 99;
+    margin-top: 0;
 }
 
 #splash-footer-container {
@@ -516,7 +522,7 @@ body {
     margin-top: 5vw;
     width: 100%;
     justify-content: center;
-    gap: 4vw;
+    /*gap: 4vw;*/
     margin-top: 0;
 }
 
@@ -927,6 +933,7 @@ span.ripple {
   display: block;
   position: absolute;
   border-radius: 50%;
+  aspect-ratio: 1;
   transform: scale(0);
   animation: ripple 600ms linear;
   background-color: rgba(255, 255, 255, 0.7);
@@ -943,8 +950,8 @@ span.ripple {
     --headerLabelFontFamily: montserrat-semibold;
     --black: #1C1B1F;
     --lightGray: #E8E8E8;
-    --titleTextSize: min(2vw, 5vh);
-    --subtitleTextSize: min(4vw, 2.5vh);
+    --titleTextSize: 4vh;
+    --subtitleTextSize: 2.5vh;
     --headerTextSize: min(3vw, 2.2vh, 20px);
     --headerLinkTextSize: min(2.7vw, 2.0vh, 16px);
     --normalTextSize: min(3vw, 2vh);
@@ -954,7 +961,7 @@ span.ripple {
     --topbarHeight: min(7vw, 4.5vh, 60px);
 }
 
-@media only screen and (max-device-width: 600px) {
+@media only screen and (max-aspect-ratio: .85) {
 
     :root {
         --titleTextSize: min(5vw, 7vh);
