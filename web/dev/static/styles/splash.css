@@ -11,7 +11,7 @@ body {
 }
 
 #splash-container {
-    height: 400vh;
+    height: auto;
     width: 100vw;
 }
 
