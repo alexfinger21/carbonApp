@@ -1,51 +1,68 @@
-import { elementIsVisibleInViewPort } from "./utils.js"
+import { main, elementIsVisibleInViewPort } from "./utils.js";
 
-let bgY = 0
-let debounce = true
+const headerShowThreshold = window.innerHeight * 0.5 //pixels from top
 
-window.addEventListener("load", (e) => {
-    window.addEventListener("scroll", (we) => {
-        if (elementIsVisibleInViewPort(splashHeaderContainer, true)) {
-            splashHeaderContainer.style.setProperty("background-position-y", "calc(" + bgY + "   + " + window.scrollY / 2 + "px)")
-        }
-    })
-
-    function onBgScroll(payload) {
-        console.log(payload)
-        if (!debounce) {
-            splashHeader.classList.add('sticky')
-            debounce = true
-        } else {
-            splashHeader.classList.add("hide");
-            
-            setTimeout(() => {
-                splashHeader.classList.remove("hide");
-                splashHeader.classList.remove('sticky')
-                debounce = false
-            }, 200)
-        }
-    }
-
-    function onTextScroll(payload) {
-        console.log("scrolling text sections")
-        console.log(payload)
-    }
-
-    
-    const splashHeader = document.getElementById("splash-header")
-    const splashHeaderContainer = document.getElementById("splash-header-container")
-    const textSections = document.getElementById("splash-split-container")
-    //const coverImgSize = await getCoverImgSize(splashHeaderContainer)
-    const intersectionOb = new IntersectionObserver(onBgScroll)
-    const textSectionOb  = new IntersectionObserver(onTextScroll)
-    intersectionOb.observe(splashHeaderContainer)
-    textSectionOb.observe(textSections)
-    
-    //get initial height
-    bgY = getComputedStyle(splashHeaderContainer).backgroundPositionY
+/*
+gets the background-position-y property in percentage format
+*/
+function getBackgroundPositionY(element) { 
+    let bgY = getComputedStyle(element).backgroundPositionY
     if (typeof (bgY) == typeof ("") && bgY.indexOf("%") != -1) {
         bgY = bgY.substring(0, bgY.indexOf("%") + 1)
     }
+    return bgY
+}
+
+/*
+Offsets the background-position-y property of element (initialValue) by scrollY
+*/
+function setBgPosition(element, initialValue) {
+    //common issue: calc() must have exactly one space between operators within the parenthesis
+    element.style.setProperty("background-position-y", "calc(" + initialValue + " + " + window.scrollY / 2 + "px)")
+}
+
+function onScroll(headerContainer, header, initialHeight) {
+    if (elementIsVisibleInViewPort(headerContainer, true)) {
+        setBgPosition(headerContainer)
+    }
+    setBgPosition(headerContainer, initialHeight)
+    const isActive = header.getAttribute("animationActive") //debounce for topbar hide animation
+    if (isActive != "true") {
+        if (window.scrollY  > headerShowThreshold) { //show sticky topbar
+            header.classList.add('sticky')
+        }
+        else {//hide sticky topbar
+            header.setAttribute("animationActive", true)
+            header.classList.add("hide");
+
+            setTimeout(() => {
+                header.classList.remove("hide");
+                header.classList.remove('sticky')
+                header.setAttribute("animationActive", false)
+            }, 200)
+        }
+    }
+}
+
+function onSectionShown(payload) {
+    console.log("scrolling text sections")
+    console.log(payload)
+}
+
+main(() => {
+    const splashHeader = document.getElementById("splash-header")
+    const splashHeaderContainer = document.getElementById("splash-header-container")
+    const textSections = document.getElementById("splash-split-container")
+    const textSectionOb  = new IntersectionObserver(onSectionShown)
+    textSectionOb.observe(textSections)
+
+    let initialHeight = getBackgroundPositionY(splashHeaderContainer)
+
+    window.addEventListener('scroll', (event) => {
+        requestAnimationFrame(() => {
+            onScroll(splashHeaderContainer, splashHeader, initialHeight)
+        })
+    });
 
     let getAppButton = document.getElementById("get-app-button")
     getAppButton.addEventListener("click", () => {
@@ -59,4 +76,5 @@ window.addEventListener("load", (e) => {
             window.location.href = 'https://apps.apple.com/us/app/green-skies/id6473331817?platform=iphone'
         }
     })
+
 })
