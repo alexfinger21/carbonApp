@@ -20,12 +20,12 @@ app.config["PERMANENT_SESSION_LIFETIME"] = datetime.timedelta(hours=4)
 app.config["SESSION_FILE_THRESHOLD"] = 100
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
-app.config["MAIL_SERVER"]= os.getenv("MAIL_SERVER")
+app.config["MAIL_SERVER"] = os.getenv("MAIL_SERVER")
 app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")
 app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
 app.config["MAIL_USE_SSL"] = True
 app.config["MAIL_PORT"] = int(os.getenv("MAIL_PORT"))
-app.config["SERVER_NAME"] = DOMAIN_NAME
+#app.config["SERVER_NAME"] = DOMAIN_NAME
 
 """
 app.config.update(dict(
