@@ -547,7 +547,7 @@ def lookup():
         # print("***************************************************")
         # print("***************************************************")
         # print("***************************************************")
-        # print(jtxt, flush=True)
+        print(jtxt, flush=True)
 
         #  print(j)
 
@@ -611,7 +611,7 @@ def lookup():
                         "message": "Flight Info Is Not Complete",
                         }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
-                return {"success": True,  "flights": [d]}
+                return {"success": True,  "flights": [d], "aircraft": info.get("aircraft")}
 
             data.append(d)
 
