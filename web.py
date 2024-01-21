@@ -570,7 +570,7 @@ def lookup():
                         }
             else:
                 return {
-                        "success": False,
+                        "success": True,
                         "assistiveData": True,
                         "costPerHour": default_price,
                         "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
@@ -613,7 +613,7 @@ def lookup():
                 app.logger.error(flight)
 
                 return {
-                        "success": False,
+                        "success": True,
                         "assistiveData": True,
                         "costPerHour": default_price,
                         "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
