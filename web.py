@@ -289,7 +289,7 @@ def request_payment():
     cost = int(data.get("cost")) if data.get("cost") else None
     offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else 0
     recs = int(data.get("recs")) if data.get("recs") else 0
-    if (type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
+    if (type(cost) != int or cost < 0 or cost > 200000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
         return json.dumps(dict(success = False))
@@ -297,7 +297,7 @@ def request_payment():
         app.logger.warning(type(offset_percent))
         app.logger.warning(type(offset_percent) == int)
         return json.dumps(dict(success = False))
-    if (type(recs) != int or recs < 0 or recs > 100): # check offset_percent is valid
+    if (type(recs) != int or recs < 0 or recs > 200): # check offset_percent is valid
         app.logger.warning(type(recs))
         app.logger.warning(type(recs) == int)
         return json.dumps(dict(success = False))
