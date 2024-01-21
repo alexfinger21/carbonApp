@@ -8,7 +8,7 @@ import requests
 import os
 import re
 import qrcode
-from utils.constants import EXPIRATION_DATE_DAYS
+from utils.constants import EXPIRATION_DATE_DAYS, DEFAULT_PRICES, DEFAULT_GALLONS
 from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
 from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp
@@ -290,15 +290,15 @@ def request_payment():
     cost = int(data.get("cost")) if data.get("cost") else None
     offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else 0
     recs = int(data.get("recs")) if data.get("recs") else 0
-    if(type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
+    if (type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
         return json.dumps(dict(success = False))
-    if(type(offset_percent) != int or offset_percent < 0 or offset_percent > 100): # check offset_percent is valid
+    if (type(offset_percent) != int or offset_percent < 0 or offset_percent > 100): # check offset_percent is valid
         app.logger.warning(type(offset_percent))
         app.logger.warning(type(offset_percent) == int)
         return json.dumps(dict(success = False))
-    if(type(recs) != int or recs < 0 or recs > 100): # check offset_percent is valid
+    if (type(recs) != int or recs < 0 or recs > 100): # check offset_percent is valid
         app.logger.warning(type(recs))
         app.logger.warning(type(recs) == int)
         return json.dumps(dict(success = False))
@@ -307,7 +307,7 @@ def request_payment():
         return {"success": False, "message": "Username cannot be empty"}
     
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username")).group()
-    if(username == "Guest"): # make a random customer object
+    if (username == "Guest"): # make a random customer object
         customerId = stripe.Customer.create()
     else: # attempt to retrieve customer, or create a new one
         session = data.get("session")
@@ -517,7 +517,10 @@ def validate():
 @app.route("/api/find", methods=["POST"])
 @api_login_required
 def lookup():
-    ident_json = request.get_json(force=True)["ident"]
+    jsonData = request.get_json(force=True)
+    ident_json = jsonData.get("ident")
+    flight_type = jsonData.get("flightType") if jsonData.get("flightType") else "private"
+    default_price = DEFAULT_PRICES.get("private") if flight_type == "private" else DEFAULT_PRICES.get("commercial")
 
     if (not ident_json):
         return {
@@ -555,19 +558,22 @@ def lookup():
 
         if (flightcount < 1): # lookup in database aircraft table
             dbTailData = db.dbManager.getCostByTail(ident)
-            if (dbTailData.get("success") == True):
+            if (dbTailData.get("success") is True):
                 data = dbTailData.get("data")
                 return {
                         "success": True,
                         "assistiveData": True, # means data is not complete
                         "registration": ident,
                         "aircraftType": data.get("Aircraft"),
-                        "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else 5,
+                        "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else default_price,
                         "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
                         }
             else:
                 return {
                         "success": False,
+                        "assistiveData": True,
+                        "costPerHour": default_price,
+                        "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
                         "message": dbTailData["message"],
                         }
 
@@ -577,7 +583,7 @@ def lookup():
         for flight in j["flights"]:
             d = {}
             try:
-                if not info["success"] == True:
+                if not info["success"] is True:
                     raise Exception(info["message"])
 
                 d = {
@@ -608,6 +614,9 @@ def lookup():
 
                 return {
                         "success": False,
+                        "assistiveData": True,
+                        "costPerHour": default_price,
+                        "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
                         "message": "Flight Info Is Not Complete",
                         }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
