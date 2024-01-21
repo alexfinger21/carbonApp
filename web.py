@@ -83,7 +83,6 @@ def calculateRecs(filed_ete, GallonsPerHour):
             )
 
 def calculateRecsPerHour(GallonsPerHour):
-
     gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
     return float(gph) / 44.37
 
@@ -606,6 +605,7 @@ def lookup():
                         "cost": calculateCost(flight["filed_ete"], info["CostPerHour"]),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
+                        "aircraftType": info.get("aircraft"),
                         }
             except Exception as e:
                 app.logger.error("Exception getting flight details: " + str(e))
@@ -616,11 +616,12 @@ def lookup():
                         "success": True,
                         "assistiveData": True,
                         "costPerHour": default_price,
+                        "aircraftType": info.get("aircraft"),
                         "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
                         "message": "Flight Info Is Not Complete",
                         }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
-                return {"success": True,  "flights": [d], "aircraft": info.get("aircraft")}
+                return {"success": True,  "flights": [d]}
 
             data.append(d)
 
