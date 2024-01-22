@@ -347,16 +347,31 @@ def request_payment():
             customer=customerId,
             stripe_version='2023-08-16',
             )
-    paymentIntent = stripe.PaymentIntent.create(
-            amount=cost,
-            currency='usd',
-            customer=customerId,
-            metadata=dict(offset_percent=offset_percent, recs=recs, username=username),
-            # optional (enabled default).
-            automatic_payment_methods={
-                'enabled': True,
-                },
-            )
+    
+    paymentIntent = None
+    if(username == "Guest"):
+        paymentIntent = stripe.PaymentIntent.create(
+                amount=cost,
+                currency='usd',
+                customer=customerId,
+                metadata=dict(offset_percent=offset_percent, recs=recs, username=username),
+                # optional (enabled default).
+                automatic_payment_methods={
+                    'enabled': False,
+                    },
+                payment_method_types=["card"]
+                ),
+    else:
+        paymentIntent = stripe.PaymentIntent.create(
+                amount=cost,
+                currency='usd',
+                customer=customerId,
+                metadata=dict(offset_percent=offset_percent, recs=recs, username=username),
+                # optional (enabled default).
+                automatic_payment_methods={
+                    'enabled': True,
+                    },
+                )
 
     response = dict(
             success = True,
