@@ -83,7 +83,6 @@ def calculateRecs(filed_ete, GallonsPerHour):
             )
 
 def calculateRecsPerHour(GallonsPerHour):
-
     gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
     return float(gph) / 44.37
 
@@ -290,7 +289,7 @@ def request_payment():
     cost = int(data.get("cost")) if data.get("cost") else None
     offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else 0
     recs = int(data.get("recs")) if data.get("recs") else 0
-    if (type(cost) != int or cost < 0 or cost > 50000): # check cost is valid
+    if (type(cost) != int or cost < 0 or cost > 200000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
         return json.dumps(dict(success = False))
@@ -298,7 +297,7 @@ def request_payment():
         app.logger.warning(type(offset_percent))
         app.logger.warning(type(offset_percent) == int)
         return json.dumps(dict(success = False))
-    if (type(recs) != int or recs < 0 or recs > 100): # check offset_percent is valid
+    if (type(recs) != int or recs < 0 or recs > 200): # check offset_percent is valid
         app.logger.warning(type(recs))
         app.logger.warning(type(recs) == int)
         return json.dumps(dict(success = False))
@@ -606,7 +605,8 @@ def lookup():
                         "cost": calculateCost(flight["filed_ete"], info["CostPerHour"]),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
-                    }
+                        "aircraftType": info.get("aircraft"),
+                  }
             except Exception as e:
                 app.logger.error("Exception getting flight details: " + str(e))
                 app.logger.error("flight info: ")
@@ -616,11 +616,12 @@ def lookup():
                         "success": True,
                         "assistiveData": True,
                         "costPerHour": default_price,
+                        "aircraftType": info.get("aircraft"),
                         "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
                         "message": "Flight Info Is Not Complete",
                         }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
-                return {"success": True,  "flights": [d], "aircraft": info.get("aircraft")}
+                return {"success": True,  "flights": [d]}
 
             data.append(d)
 
