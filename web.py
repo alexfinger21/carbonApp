@@ -602,7 +602,7 @@ def lookup():
                         "distance": flight["route_distance"],
                         "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                         "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
-                        "cost": 20 * calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
+                        "cost": COST_PER_REC * int(calculateRecs(flight["filed_ete"], info["GallonsPerHour"])),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
                         "aircraftType": info.get("aircraft"),
