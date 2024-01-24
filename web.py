@@ -8,7 +8,7 @@ import requests
 import os
 import re
 import qrcode
-from utils.constants import EXPIRATION_DATE_DAYS, DEFAULT_PRICES, DEFAULT_GALLONS
+from utils.constants import EXPIRATION_DATE_DAYS, DEFAULT_PRICES, DEFAULT_GALLONS, COST_PER_REC
 from utils.helpers import api_login_required
 from utils.mail import createMail, sendMail
 from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp
@@ -556,16 +556,16 @@ def lookup():
 
         flightcount = len(j["flights"])
 
-        if (flightcount < 1): # lookup in database aircraft table
+        if (flightcount < 1):  # lookup in database aircraft table
             dbTailData = db.dbManager.getCostByTail(ident)
             if (dbTailData.get("success") is True):
                 data = dbTailData.get("data")
                 return {
                         "success": True,
-                        "assistiveData": True, # means data is not complete
+                        "assistiveData": True,  # means data is not complete
                         "registration": ident,
                         "aircraftType": data.get("Aircraft"),
-                        "costPerHour": data.get("CostPerHour") if float(data.get("CostPerHour")) > 0 else default_price,
+                        "costPerHour": COST_PER_REC * calculateRecsPerHour(data.get("GallonsPerHour")),
                         "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
                         }
             else:
@@ -606,7 +606,7 @@ def lookup():
                         "cost": calculateCost(flight["filed_ete"], info["CostPerHour"]),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
-                        }
+                    }
             except Exception as e:
                 app.logger.error("Exception getting flight details: " + str(e))
                 app.logger.error("flight info: ")
