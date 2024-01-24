@@ -564,7 +564,7 @@ def lookup():
                         "assistiveData": True,  # means data is not complete
                         "registration": ident,
                         "aircraftType": data.get("Aircraft"),
-                        "costPerHour": COST_PER_REC * float(calculateRecsPerHour(data.get("GallonsPerHour"))),
+                        "costPerHour": round(COST_PER_REC * float(calculateRecsPerHour(data.get("GallonsPerHour"))), 2),
                         "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
                         }
             else:
@@ -602,7 +602,7 @@ def lookup():
                         "distance": flight["route_distance"],
                         "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                         "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
-                        "cost": COST_PER_REC * float(calculateRecs(flight["filed_ete"], info["GallonsPerHour"])),
+                        "cost": round(COST_PER_REC * float(calculateRecs(flight["filed_ete"], info["GallonsPerHour"])), 2),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
                         "aircraftType": info.get("aircraft"),
