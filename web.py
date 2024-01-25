@@ -395,7 +395,7 @@ def stripe_webhook():
 
     #  Handle the event
     if event and event['type'] == 'payment_intent.succeeded':
-        payment_intent = event['data']['object']  #  contains a stripe.PaymentIntent
+        payment_intent = event['data']['object']  # contains a stripe.PaymentIntent
         app.logger.warning('Payment for {} succeeded'.format(payment_intent['amount']))
         app.logger.warning("Payment Intent: ")
         app.logger.warning(payment_intent)
