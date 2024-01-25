@@ -83,6 +83,7 @@ def calculateRecs(filed_ete, GallonsPerHour):
             )
 
 def calculateRecsPerHour(GallonsPerHour):
+    print("GPH:", GallonsPerHour)
     gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
     return float(gph) / 44.37
 
@@ -92,6 +93,11 @@ def calculateCost(filed_ete, CostPerHour):
     return '${:.2f}'.format(
             float(filed_ete) / 3600 * float(cost)
             )
+
+def formatCost(cost):
+    return '${:.2f}'.format(
+        float(cost)
+    )
 
 def findAircraftCode(flights):
 
@@ -559,13 +565,15 @@ def lookup():
             dbTailData = db.dbManager.getCostByTail(ident)
             if (dbTailData.get("success") is True):
                 data = dbTailData.get("data")
+                gph = data.get("GallonsPerHour")
+                
                 return {
                         "success": True,
                         "assistiveData": True,  # means data is not complete
                         "registration": ident,
                         "aircraftType": data.get("Aircraft"),
-                        "costPerHour": round(COST_PER_REC * float(calculateRecsPerHour(data.get("GallonsPerHour"))), 2),
-                        "recsPerHour": calculateRecsPerHour(data.get("GallonsPerHour")),
+                        "costPerHour": COST_PER_REC * float(calculateRecsPerHour(gph)) if gph else default_price,
+                        "recsPerHour": calculateRecsPerHour(gph),
                         }
             else:
                 return {
@@ -602,7 +610,7 @@ def lookup():
                         "distance": flight["route_distance"],
                         "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                         "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
-                        "cost": round(COST_PER_REC * float(calculateRecs(flight["filed_ete"], info["GallonsPerHour"])), 2),
+                        "cost": formatCost(COST_PER_REC * float(calculateRecs(flight["filed_ete"], info["GallonsPerHour"]))),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
                         "aircraftType": info.get("aircraft"),
