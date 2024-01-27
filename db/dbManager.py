@@ -767,7 +767,7 @@ def getCostByTail(tail_number) -> dict:
                     aircraftTableMap = [x.Aircraft for x in aircraftTable]
                     
                     match = aircraftTable[aircraftTableMap.index(difflib.get_close_matches(regexRes, aircraftTableMap, 1, 0)[0])]
-
+                    res = dict(GallonsPerHour=float(match.GallonsPerHour), CostPerHour=float(match.CostPerHour), Code=match.Code, Aircraft=match.Aircraft)
                     app.logger.warning("match: ")
                     app.logger.warning(match)
                                 
@@ -777,7 +777,7 @@ def getCostByTail(tail_number) -> dict:
                     
                     return {
                         "success": True, 
-                        "data": match
+                        "data": res
                     }
                 return {
                     "success": False,
