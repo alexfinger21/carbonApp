@@ -580,7 +580,7 @@ def lookup():
                         "success": True,
                         "assistiveData": True,
                         "costPerHour": (COST_PER_REC * float(calculateRecsPerHour(0, flight_type=flight_type))) if not flight_type == "commercial" else default_price,
-                        "recsPerHour": default_price / COST_PER_REC if flight_type == "commercial" else  float(calculateRecsPerHour(0, flight_type=flight_type)),
+                        "recsPerHour": default_price / COST_PER_REC if flight_type == "commercial" else  calculateRecsPerHour(0, flight_type=flight_type),
                         "message": dbTailData["message"],
                         }
 
