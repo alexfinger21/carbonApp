@@ -742,8 +742,8 @@ def getCostByTail(tail_number) -> dict:
         try:
             costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
 
-            if (len(costRes) == 1): #disabled for now
-                info = dict(GallonsPerHour=float(costRes[0].GallonsPerHour), CostPerHour=float(costRes[0].CostPerHour), Code=costRes[0].Code, Aircraft=costRes[0].Aircraft)       
+            if (len(costRes) == 1): 
+                info = dict(GallonsPerHour=float(costRes[0].aircraft.GallonsPerHour), CostPerHour=float(costRes[0].aircraft.CostPerHour), Code=costRes[0].aircraft.Code, Aircraft=costRes[0].aircraft.Aircraft)       
 
                 return {
                     "success": True,
