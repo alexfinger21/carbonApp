@@ -572,15 +572,15 @@ def lookup():
                         "assistiveData": True,  # means data is not complete
                         "registration": ident,
                         "aircraftType": data.get("Aircraft"),
-                        "costPerHour": formatCost(COST_PER_REC * float(calculateRecsPerHour(gph, flight_type=flight_type))) if gph else default_price,
+                        "costPerHour": (COST_PER_REC * float(calculateRecsPerHour(gph, flight_type=flight_type))) if gph else default_price,
                         "recsPerHour": calculateRecsPerHour(gph, flight_type=flight_type),
                         }
             else:
                 return {
                         "success": True,
                         "assistiveData": True,
-                        "costPerHour": default_price if flight_type == "commercial" else formatCost(COST_PER_REC * float(calculateRecsPerHour(0, flight_type=flight_type))),
-                        "recsPerHour": formatCost(default_price / COST_PER_REC),
+                        "costPerHour": (COST_PER_REC * float(calculateRecsPerHour(0, flight_type=flight_type))) if not flight_type == "commercial" else default_price,
+                        "recsPerHour": default_price / COST_PER_REC if flight_type == "commercial" else  float(calculateRecsPerHour(0, flight_type=flight_type)),
                         "message": dbTailData["message"],
                         }
 
@@ -625,7 +625,7 @@ def lookup():
                         "assistiveData": True,
                         "costPerHour": default_price,
                         "aircraftType": info.get("aircraft"),
-                        "recsPerHour": calculateRecsPerHour(0, flight_type=flight_type) if flight_type == "private" else formatCost(default_price / COST_PER_REC),
+                        "recsPerHour": calculateRecsPerHour(0, flight_type=flight_type) if flight_type == "private" else (default_price / COST_PER_REC),
                         "message": "Flight Info Is Not Complete",
                         }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
