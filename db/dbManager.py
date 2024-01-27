@@ -88,9 +88,6 @@ def generate_email_token(user, resendCode=False) -> dict:
         session has to be commited after executing this function
         Double check for email_verify_token
     """
-    print("RECEIVED: ")
-    print(resendCode)
-    
     if (type(user) is str):
         with db() as session:
             user = list(session.execute(sqlalchemy.select(User).where((User.u_email == user) | (User.u_name == user))).scalars())
@@ -120,7 +117,6 @@ def generate_email_token(user, resendCode=False) -> dict:
                     "message": "There is already a valid existing code!"
                 }
     
-    app.logger.warning("keep going!")
     code = str(int(random.random() * 1_000_000))
 
     code = "000000"[0:6-len(code)] + code  # random code
@@ -154,7 +150,6 @@ def verify_email_token(code, name, isOperator=False) -> dict:
                 Admin_User).where(Admin_User.u_name == name)).scalars())
 
             if len(userRes) < 1:
-                print("nope!!")
                 return {"success": False, "message": "Token is invalid!"}
 
             withinTimeLimit = (userRes[0].u_confirmed_on + timedelta(
@@ -174,7 +169,6 @@ def verify_email_token(code, name, isOperator=False) -> dict:
                 else:
                     generate_email_token(userRes[0])
                     session.commit()
-                    print("timed out")
                     return {"success": False, "timeout": True, "message": "Token timed out; check email for new token"}
             else:
                 return {"success": False, "message": "Token is invalid!"}
@@ -750,8 +744,8 @@ def getCostByTail(tail_number) -> dict:
                     "data": info,
                 }
             else:
-                print("tail: ", tail_number)
-                print(f"https://www.flightaware.com/resources/registration/{tail_number}")
+                app.logger.warning("tail: ", tail_number)
+                app.logger.warning(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 #debugging:
                 #f = open("output.txt", "a")
@@ -759,8 +753,8 @@ def getCostByTail(tail_number) -> dict:
                 #f.write(str(requestRes.content))
                 #f.close()
                 regexRes = re.search(f"(?<=({tail_number.upper()} \()).{{,50}}(?=( owned))", str(requestRes.content))
-                print("REGEX RES: ")
-                print(regexRes)
+                app.logger.warning("REGEX RES: ")
+                app.logger.warning(regexRes)
                 if (regexRes):
                     regexRes = regexRes.group()
                     aircraftTable = list(session.execute(sqlalchemy.select(Aircraft)).scalars())
