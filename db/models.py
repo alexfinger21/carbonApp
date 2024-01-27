@@ -34,7 +34,7 @@ class Aircraft(Base):
     Aircraft = Column(Text(100))
     CostPerHour = Column(DECIMAL(precision=10, scale=2))
     GallonsPerHour = Column(DECIMAL(precision=10, scale=2))
-    tails = relationship("Tails", backref="aircraft") 
+    tails = relationship("Tails", back_populates="aircraft") 
 
     def __repr__(self):
         return f"<Aircraft (Code='{self.Code}', Aircraft='{self.Aircraft}', CostPerHour='{self.CostPerHour}', GallonsPerHour='{self.GallonsPerHour}')>"
