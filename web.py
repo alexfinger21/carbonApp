@@ -75,16 +75,16 @@ def GPHPlaneType(planeType):
         case _:
             return 10
 
-def calculateRecs(filed_ete, GallonsPerHour):
+def calculateRecs(filed_ete, GallonsPerHour, flight_type="private"):
 
-    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else DEFAULT_GALLONS[flight_type] # placeholder value
     return '{:.2f}'.format(
             float(filed_ete) / 3600 * float(gph) / 44.37
             )
 
-def calculateRecsPerHour(GallonsPerHour):
+def calculateRecsPerHour(GallonsPerHour, flight_type="private"):
     print("GPH:", GallonsPerHour)
-    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else 5 # placeholder value
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else DEFAULT_GALLONS[flight_type] # placeholder value
     return float(gph) / 44.37
 
 def calculateCost(filed_ete, CostPerHour):
@@ -572,15 +572,15 @@ def lookup():
                         "assistiveData": True,  # means data is not complete
                         "registration": ident,
                         "aircraftType": data.get("Aircraft"),
-                        "costPerHour": COST_PER_REC * float(calculateRecsPerHour(gph)) if gph else default_price,
-                        "recsPerHour": calculateRecsPerHour(gph),
+                        "costPerHour": formatCost(COST_PER_REC * float(calculateRecsPerHour(gph, flight_type=flight_type))) if gph else default_price,
+                        "recsPerHour": calculateRecsPerHour(gph, flight_type=flight_type),
                         }
             else:
                 return {
                         "success": True,
                         "assistiveData": True,
-                        "costPerHour": default_price,
-                        "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
+                        "costPerHour": default_price if flight_type == "commercial" else formatCost(COST_PER_REC * float(calculateRecsPerHour(0, flight_type=flight_type))),
+                        "recsPerHour": formatCost(default_price / COST_PER_REC),
                         "message": dbTailData["message"],
                         }
 
@@ -625,7 +625,7 @@ def lookup():
                         "assistiveData": True,
                         "costPerHour": default_price,
                         "aircraftType": info.get("aircraft"),
-                        "recsPerHour": calculateRecsPerHour(DEFAULT_GALLONS.get(flight_type)),
+                        "recsPerHour": calculateRecsPerHour(0, flight_type=flight_type) if flight_type == "private" else formatCost(default_price / COST_PER_REC),
                         "message": "Flight Info Is Not Complete",
                         }
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
