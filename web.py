@@ -152,6 +152,15 @@ def demoQr():
             qrs.append(filename)
     return render_template("qr-codes.html", files=qrs)
 
+@app.route("/brandon", methods=["GET"])
+def brandon():
+    qrs = []
+    url = "./web/build/static/codes/brandon/"
+    for filename in os.listdir(url):
+        if filename.endswith(".png"):
+            qrs.append(filename)
+    return render_template("qr-codes.html", files=qrs)
+
 @app.route("/app-portal", methods=["GET"])
 def app_portal():
     return render_template("app-portal.html")
@@ -587,11 +596,15 @@ def lookup():
         data = []
         aircraftCode = findAircraftCode(j["flights"])
         info = db.dbManager.getAircraftInfo(aircraftCode)
+        counter = 0
         for flight in j["flights"]:
             d = {}
+            counter +=1
             try:
                 if not info["success"] is True:
                     raise Exception(info["message"])
+                
+                print(counter, "ICAO: ", flight["ident_icao"])
 
                 d = {
                         "registration": flight["registration"],
@@ -613,6 +626,7 @@ def lookup():
                         "cost": formatCost(COST_PER_REC * float(calculateRecs(flight["filed_ete"], info["GallonsPerHour"]))),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
+                        "fa_flight_id": flight["fa_flight_id"],
                         "aircraftType": info.get("aircraft"),
                   }
             except Exception as e:
