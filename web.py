@@ -149,16 +149,17 @@ def demoQr():
     url = "./web/build/static/qr2/"
     for filename in os.listdir(url):
         if filename.endswith(".png"):
-            qrs.append(filename)
+            qrs.append("codes/"+filename)
     return render_template("qr-codes.html", files=qrs)
 
 @app.route("/brandon", methods=["GET"])
 def brandon():
     qrs = []
-    url = "./web/build/static/codes/brandon/"
+    url = "./web/build/static/codes/brandon"
     for filename in os.listdir(url):
         if filename.endswith(".png"):
-            qrs.append(filename)
+            qrs.append((filename.split(".")[0], "brandon/" + filename))
+
     return render_template("qr-codes.html", files=qrs)
 
 @app.route("/app-portal", methods=["GET"])
@@ -596,15 +597,11 @@ def lookup():
         data = []
         aircraftCode = findAircraftCode(j["flights"])
         info = db.dbManager.getAircraftInfo(aircraftCode)
-        counter = 0
         for flight in j["flights"]:
             d = {}
-            counter +=1
             try:
                 if not info["success"] is True:
                     raise Exception(info["message"])
-                
-                print(counter, "ICAO: ", flight["ident_icao"])
 
                 d = {
                         "registration": flight["registration"],

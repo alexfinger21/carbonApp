@@ -52,6 +52,44 @@
   animation: fadeIn .2s;
 }
 
+#qr-pop {
+  display: flex;
+  visibility: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top:0;
+  left:0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+#qr-pop.visible {
+  visibility: visible !important;
+}
+
+#qr-pop.visible img {
+  visibility: visible !important;
+  transform: translateY(0px) !important;
+  transition: all .2s ease-out;
+}
+
+#qr-pop img {
+  visibility: hidden;
+  position: relative;
+  width: 50vw;
+  height: 50vw;
+  transform: translateY(-2vh);
+}
+
+#qr-pop p {
+  width: 50vw;
+  font-size: var(--headerTextSize);
+  color: white;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

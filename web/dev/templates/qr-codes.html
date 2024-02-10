@@ -9,16 +9,19 @@
 {% endblock %}
 
 {% block content %}
+<script type="module" src="{{ url_for('static', filename='scripts/qr-codes.js') }}"></script>
 <p class="header"></p>
-
+<div id="qr-pop">
+    <img>
+    <p></p>
+</div>
 <div class="grid">
-    <script src="{{ url_for('static', filename='lightbox/lightbox/dist/js/lightbox-plus-jquery.js') }}"></script>
 
-    {% for filename in files %}
+    {% for file in files %}
     <div class="border">
-        <a class="item" href="{{url_for('static', filename='qr2/'+filename)}}" data-lightbox="image-1" data-title="{{filename}}">
-            <img class="qr-img" src="{{url_for('static', filename='qr2/'+filename)}}"
-                alt="{{'QR Code ' + filename}}">
+        <a class="qr-code" href="{{url_for('static', filename='codes/'+file[1])}}" title="{{file[0]}}">
+            <img class="qr-img" src="{{url_for('static', filename='codes/'+file[1])}}"
+                alt="{{'QR Code ' + file[0]}}">
         </a>
     </div>
         

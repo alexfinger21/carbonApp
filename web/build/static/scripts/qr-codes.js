@@ -1,0 +1,1 @@
+window.addEventListener("load",()=>{var e=document.getElementsByClassName("qr-code");document.getElementById("qr-pop");Array.from(e).forEach(e=>{e.addEventListener("click",e=>{e.preventDefault()})})});
