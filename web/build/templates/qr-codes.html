@@ -12,14 +12,16 @@
 <script type="module" src="{{ url_for('static', filename='scripts/qr-codes.js') }}"></script>
 <p class="header"></p>
 <div id="qr-pop">
+    <img>
+    <p></p>
 </div>
 <div class="grid">
 
-    {% for filename in files %}
+    {% for file in files %}
     <div class="border">
-        <a class="qr-code" href="{{url_for('static', filename='codes/'+filename)}}" data-lightbox="image-1" data-title="{{filename}}">
-            <img class="qr-img" src="{{url_for('static', filename='codes/'+filename)}}"
-                alt="{{'QR Code ' + filename}}">
+        <a class="qr-code" href="{{url_for('static', filename='codes/'+file[1])}}" title="{{file[0]}}">
+            <img class="qr-img" src="{{url_for('static', filename='codes/'+file[1])}}"
+                alt="{{'QR Code ' + file[0]}}">
         </a>
     </div>
         
