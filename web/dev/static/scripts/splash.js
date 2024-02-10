@@ -59,9 +59,11 @@ main(() => {
 
     console.log("loaded")
 
-    goBackButton.addEventListener("click", () => {
-        window.location.href = "https://skies.green"
-    })
+    if(goBackButton) {
+        goBackButton.addEventListener("click", () => {
+            window.location.href = "https://skies.green"
+        })
+    }
 
     if (textSections) {
         textSectionOb.observe(textSections)
