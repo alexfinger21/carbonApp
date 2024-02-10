@@ -1,4 +1,4 @@
-import { main, elementIsVisibleInViewPort } from "./utils.js";
+import { main, elementIsVisibleInViewPort } from "./utils.js"
 
 const headerShowThreshold = window.innerHeight * 0.5 //pixels from top
 
@@ -53,8 +53,19 @@ main(() => {
     const splashHeader = document.getElementById("splash-header")
     const splashHeaderContainer = document.getElementById("splash-header-container")
     const textSections = document.getElementById("splash-split-container")
-    const textSectionOb  = new IntersectionObserver(onSectionShown)
-    textSectionOb.observe(textSections)
+    const textSectionOb = new IntersectionObserver(onSectionShown)
+    const goBackButton = document.getElementById("go-back-button") 
+    const getAppButton = document.getElementById("get-app-button")
+
+    console.log("loaded")
+
+    goBackButton.addEventListener("click", () => {
+        window.location.href = "https://skies.green"
+    })
+
+    if (textSections) {
+        textSectionOb.observe(textSections)
+    }
 
     let initialHeight = getBackgroundPositionY(splashHeaderContainer)
 
@@ -62,19 +73,21 @@ main(() => {
         requestAnimationFrame(() => {
             onScroll(splashHeaderContainer, splashHeader, initialHeight)
         })
-    });
-
-    let getAppButton = document.getElementById("get-app-button")
-    getAppButton.addEventListener("click", () => {
-        if (navigator.userAgent.toLowerCase().indexOf("iphone") > -1) {
-            window.location.href = 'https://apps.apple.com/us/app/green-skies/id6473331817?platform=iphone'
-        }
-        else if (navigator.userAgent.toLowerCase().indexOf("android") > -1) {
-            alert("You need an iphone to use Green Skies!")
-        }
-        else if (!navigator.userAgent.match(/(iPhone|iPod|iPad|Android|BlackBerry|IEMobile)/)) { //on pc
-            window.location.href = 'https://apps.apple.com/us/app/green-skies/id6473331817?platform=iphone'
-        }
     })
+
+
+    if (getAppButton) {
+        getAppButton.addEventListener("click", () => {
+            if (navigator.userAgent.toLowerCase().indexOf("iphone") > -1) {
+                window.location.href = 'https://apps.apple.com/us/app/green-skies/id6473331817?platform=iphone'
+            }
+            else if (navigator.userAgent.toLowerCase().indexOf("android") > -1) {
+                alert("You need an iphone to use Green Skies!")
+            }
+            else if (!navigator.userAgent.match(/(iPhone|iPod|iPad|Android|BlackBerry|IEMobile)/)) { //on pc
+                window.location.href = 'https://apps.apple.com/us/app/green-skies/id6473331817?platform=iphone'
+            }
+        })
+    }
 
 })

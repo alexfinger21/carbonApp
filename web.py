@@ -126,7 +126,7 @@ def default():
 @app.errorhandler(404)
 def not_found(e):
     app.logger.warning(e)
-    return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[3:]), 404
+    return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[str(e).index(':') + 1:]) , 404
 
 @app.route("/", methods=["GET", "POST"])
 #  @login_required

@@ -512,7 +512,7 @@ body {
     background: rgba(0, 0, 0, 0.35);
 }
 
-#get-app-button {
+#get-app-button, #go-back-button {
     z-index: 99;
     margin-top: 0;
 }
@@ -596,6 +596,7 @@ body {
     float: left;
     padding: 5vh;
 }
+
 /* HEADER UTIL
 <!--HTML !-->
 {{utils.header()}} */
