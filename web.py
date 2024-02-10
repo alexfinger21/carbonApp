@@ -146,10 +146,14 @@ def policy():
 @app.route("/codes", methods=["GET"])
 def demoQr():
     qrs = []
-    url = "./web/build/static/qr2/"
+    url = "./web/build/static/codes/qr"
     for filename in os.listdir(url):
         if filename.endswith(".png"):
-            qrs.append("codes/"+filename)
+            qrs.append((filename.split(".")[0], "qr/" + filename))
+
+    print("\n\nh:")
+    print(qrs)
+
     return render_template("qr-codes.html", files=qrs)
 
 @app.route("/brandon", methods=["GET"])
