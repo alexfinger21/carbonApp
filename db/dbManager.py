@@ -792,23 +792,27 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
             dict: message
 
     """
-    with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
 
-        if (len(userRes) != 1):
-            return {
-                "success": False,
-                "message": "User not found or more than one user returned."
-            }
-
-        new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs)
-        session.add(new_payment_history)
-        session.commit()
-
-        return {
-                "success": True,
-                "message": "Created new payment history object successfully!"
+            if (len(userRes) != 1):
+                return {
+                    "success": False,
+                    "message": "User not found or more than one user returned."
                 }
+
+            new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs)
+            session.add(new_payment_history)
+            session.commit()
+
+            return {
+                    "success": True,
+                    "message": "Created new payment history object successfully!"
+                    }
+    except Exception as e:
+        app.logger.error("There was an error creating new payment: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
 
 def retrieveMostRecentPaymentHistory(user) -> dict:
     """ retrieves most recent payment history
@@ -818,21 +822,25 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
     returns:
         dict: message
     """
-    with db() as session:
-        last_payment_history = list(session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).scalars())[0]
-        app.logger.warning("last payment history is:")
-        app.logger.warning(last_payment_history)
+    try:
+        with db() as session:
+            last_payment_history = list(session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).scalars())[0]
+            app.logger.warning("last payment history is:")
+            app.logger.warning(last_payment_history)
 
-        if (last_payment_history):
+            if (last_payment_history):
+                return {
+                        "success": True,
+                        "lastPayment": last_payment_history.p_id
+                        }
+
             return {
-                    "success": True,
-                    "lastPayment": last_payment_history.p_id
+                    "success": False,
+                    "message": "No payment that wasn't confirmed found!"
                     }
-
-        return {
-                "success": False,
-                "message": "No payment that wasn't confirmed found!"
-                }
+    except Exception as e:
+        app.logger.error("There was an error retrieveing most recent payment history: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
 def confirmMostRecentPaymentHistory(user) -> dict:
     """ confirms most recent payment history
 
@@ -841,21 +849,68 @@ def confirmMostRecentPaymentHistory(user) -> dict:
     returns:
         dict: message
     """
-    with db() as session:
-        mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
-        app.logger.warning("most recent payment history received:")
-        app.logger.warning(mostRecentPaymentHistory)
-        if (mostRecentPaymentHistory.get("success")):
-            samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment")))
-            samePayment.confirmed = True
-            session.commit()
+    try:
+        with db() as session:
+            mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
+            app.logger.warning("most recent payment history received:")
+            app.logger.warning(mostRecentPaymentHistory)
+            if (mostRecentPaymentHistory.get("success")):
+                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment")))
+                samePayment.confirmed = True
+                session.commit()
+                return {
+                        "success": True,
+                        "message": "updating payment history success!"
+                        }
+            else:
+                return mostRecentPaymentHistory
+    except Exception as e:
+        app.logger.error("There was an error confirming most recent payment history: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
+
+def getTotalPayout(name) -> dict:
+    """ gets total money_spent, recs, offset_percent
+        
+    name (str): name of user
+
+    returns:
+        dict: message, data of user
+    """
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
+
+            if (len(userRes) != 1):
+                return {
+                    "success": False,
+                    "message": "user not found or too many users with the same name (bug)"
+                    }
+
+            userRes = userRes[0]
+
+            paymentHistories = userRes.payment_histories
+            
+            data = {
+                    "recs": 0,
+                    "money_spent": 0,
+                    "offset_percent": 0
+                    }
+
+            for pH in paymentHistories:
+                data["recs"] += pH.recs
+                data["money_spent"] += pH.money_spent
+                data["offset_percent"] += pH.offset_percent
+
             return {
                     "success": True,
-                    "message": "updating payment history success!"
+                    "message": "payment totals calculated successfully",
+                    **data
                     }
-        else:
-            return mostRecentPaymentHistory
+    except Exception as e:
+        app.logger.error("There was an error calculating payment totals: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
 
+        
 
 # print(login("cdx9933@gmail.com", "1234"))
 # print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
