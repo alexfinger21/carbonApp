@@ -79,13 +79,13 @@
 #qr-pop img {
   visibility: hidden;
   position: relative;
-  width: 50vw;
-  height: 50vw;
+  width: min(50vw, 50vh);
+  height: min(50vw, 50vh);
   transform: translateY(-2vh);
 }
 
 #qr-pop p {
-  width: 50vw;
+  width: min(50vw, 50vh);
   font-size: var(--headerTextSize);
   color: white;
 }
