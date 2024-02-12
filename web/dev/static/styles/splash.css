@@ -1,8 +1,6 @@
-body {
-    background-color: #FFF;
-    overflow: hidden;
-    padding: 0;
-    margin: 0;
+#splash-container {
+    height: auto;
+    width: 100vw;
 }
 
 #splash-body {
@@ -10,54 +8,187 @@ body {
     scroll-behavior: smooth;
 }
 
-#splash-container {
-    height: auto;
-    width: 100vw;
-}
+.page-container#splash-container {
+    /*styles inside here won't interfere with other pages*/
 
-#splash-header-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100vw;
-    height: 60vh;
-    background: url("/images/plane-icon.jpg"), #CCC;
-    background-blend-mode: multiply;
-    background-size: cover;
-    background-position-x: center;
-    background-position-y: center;
-    background-repeat: no-repeat;
-    margin-top: 0;
-}
+    #splash-body {
+        overflow-y: scroll !important;
+        scroll-behavior: smooth;
+    }
 
-#splash-header {
-    display: flex;
-    position: absolute;
-    top: 0px;
-    width: 100%;
-    z-index: 100;
-    flex-direction: row;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    align-items: normal;
-    background-color: transparent;
-    padding-top: 3px;
-    padding-bottom: 3px;
-    height: var(--topbarHeight);
-    margin: 0;
-}
+    #splash-header-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 60vh;
+        background: url("/images/plane-icon.jpg"), #CCC;
+        background-blend-mode: multiply;
+        background-size: cover;
+        background-position-x: center;
+        background-position-y: center;
+        background-repeat: no-repeat;
+        margin-top: 0;
+    }
 
-#splash-header.sticky {
-    position: fixed;
-    background-color: #73A566;
-    top: 0;
-    animation: slideDown .2s ease-out;
-}
+    #splash-header {
+        display: flex;
+        position: absolute;
+        top: 0px;
+        width: 100%;
+        z-index: 100;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        align-items: normal;
+        background-color: transparent;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        height: var(--topbarHeight);
+        margin: 0;
+    }
 
-#splash-header.sticky.hide {
-    display: none;
-    animation: slideUp .2s ease-out;
+    #splash-header.sticky {
+        position: fixed;
+        background-color: #73A566;
+        top: 0;
+        animation: slideDown .2s ease-out;
+    }
+
+    #splash-header.sticky.hide {
+        display: none;
+        animation: slideUp .2s ease-out;
+    }
+
+    #splash-title-container {
+        display: inline-block;
+        position: relative;
+        z-index: 20;
+        width: 100vw;
+        height: auto;
+        border-width: 2px;
+        /*mask: linear-gradient(to top, transparent, black 35%); */
+    }
+
+    #splash-title-container::after {
+        content: "";
+        display: inline-block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        width: 60vw;
+        height: 25vh;
+        background-color: black;
+        transform: translateX(20vw) translateY(-2.5vh);
+        mask: radial-gradient(black 30%, black 5%, black 0%);
+        -webkit-mask: radial-gradient(black 25%, rgba(0, 0, 0, 0.2) 55%, transparent 75%);
+        backdrop-filter: blur(2px);
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    #get-app-button,
+    #go-back-button {
+        z-index: 99;
+        margin-top: 0;
+    }
+
+    #splash-footer-container {
+        position: sticky;
+        display: block;
+        bottom: 0;
+        width: 100%;
+        background: linear-gradient(0deg, white 40%, transparent 100%);
+    }
+
+    #splash-footer-container div {
+        width: 35vh;
+
+    }
+
+
+    #splash-container1-title {
+        display: inline-block;
+        position: relative;
+        z-index: 99;
+        width: 100%;
+        text-align: center;
+        font-size: var(--titleTextSize);
+        font-family: montserrat-bold;
+        color: #FFF;
+        margin-bottom: 0;
+    }
+
+    #splash-container1-subtitle {
+        display: inline-block;
+        position: relative;
+        z-index: 99;
+        width: 100%;
+        text-align: center;
+        font-size: var(--subtitleTextSize);
+        font-family: montserrat-semibold;
+        color: #FFF;
+        margin-top: 0;
+    }
+
+    #splash-button-container {
+        display: flex;
+        margin-top: 5vw;
+        width: 100%;
+        justify-content: center;
+        /*gap: 4vw;*/
+        margin-top: 0;
+    }
+
+    #splash-button-container button {
+        z-index: 20;
+    }
+
+    #splash-split-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        height: 50vh;
+    }
+
+    .splash-EPA-container {
+        flex: 1;
+        background-color: transparent;
+        padding-right: 2vw;
+        padding-left: 2vw;
+        width: 44%;
+    }
+
+    .splash-EPA-container .text {
+        text-align: justify;
+    }
+
+    .splash-divider {
+        display: flex;
+        width: 5px;
+        border: none;
+        border-left: 2px dashed var(--lightGray);
+        margin-top: 2.5vh;
+    }
+
+
+    #EPA-image {
+        width: 30%;
+        height: auto;
+        float: left;
+        padding: 5vh;
+    }
+
+    @media only screen and (max-aspect-ratio: .85) {
+        #EPA-image {
+            width: 42vw;
+            float: none;
+            padding: 2vw;
+        }
+    }
+
 }
 
 
@@ -81,117 +212,4 @@ body {
     100% {
         top: calc(var(--topbarHeight) * -1.2)
     }
-}
-
-#splash-title-container {
-    display: inline-block;
-    position: relative;
-    z-index: 20;
-    width: 100vw;
-    height: auto;
-    border-width: 2px;
-    /*mask: linear-gradient(to top, transparent, black 35%); */
-}
-
-#splash-title-container::after {
-    content: "";
-    display: inline-block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    width: 60vw;
-    height: 25vh;
-    background-color: black;
-    transform: translateX(20vw) translateY(-2.5vh);
-    mask: radial-gradient(black 30%, black 5%, black 0%);
-    -webkit-mask: radial-gradient(black 25%, rgba(0,0,0,0.2) 55%, transparent 75%);
-    backdrop-filter: blur(2px);
-    background: rgba(0, 0, 0, 0.35);
-}
-
-#get-app-button, #go-back-button {
-    z-index: 99;
-    margin-top: 0;
-}
-
-#splash-footer-container {
-    position: sticky;
-    display: block;
-    bottom: 0;
-    width: 100%;
-    background: linear-gradient(0deg, white 40%, transparent 100%);
-}
-
-#splash-footer-container div {
-    width: 35vh;
-        
-}
-
-
-#splash-container1-title {
-    display: inline-block;
-    position: relative;
-    z-index: 99;
-    width: 100%;
-    text-align: center;
-    font-size: var(--titleTextSize);
-    font-family: montserrat-bold;
-    color: #FFF;
-    margin-bottom: 0;
-}
-
-#splash-container1-subtitle {
-    display: inline-block;
-    position: relative;
-    z-index: 99;
-    width: 100%;
-    text-align: center;
-    font-size: var(--subtitleTextSize);
-    font-family: montserrat-semibold;
-    color: #FFF;
-    margin-top: 0;
-}
-
-#splash-button-container {
-    display: flex;
-    margin-top: 5vw;
-    width: 100%;
-    justify-content: center;
-    /*gap: 4vw;*/
-    margin-top: 0;
-}
-
-#splash-button-container button {
-    z-index: 20;
-}
-
-#splash-split-container {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    height: 50vh;
-}
-
-#splash-EPA-container {
-    flex: 1;
-    background-color: transparent;
-    padding-right: 2vw;
-    padding-left: 2vw;
-}
-
-.splash-divider {
-    display: flex;
-    width: 5px;
-    border: none;
-    border-left: 2px dashed var(--lightGray);
-    margin-top: 2.5vh;
-}
-
-#EPA-image {
-    width: 30%;
-    height: auto;
-    float: left;
-    padding: 5vh;
 }

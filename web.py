@@ -164,7 +164,7 @@ def brandon():
         if filename.endswith(".png"):
             qrs.append((filename.split(".")[0], "brandon/" + filename))
 
-    return render_template("qr-codes.html", files=qrs)
+    return render_template("qr-codes.html", files=qrs, title="QR Codes: Brandon")
 
 @app.route("/app-portal", methods=["GET"])
 def app_portal():

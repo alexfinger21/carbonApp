@@ -50,6 +50,7 @@ function onSectionShown(payload) {
 }
 
 main(() => {
+    console.log("HII")
     const splashHeader = document.getElementById("splash-header")
     const splashHeaderContainer = document.getElementById("splash-header-container")
     const textSections = document.getElementById("splash-split-container")

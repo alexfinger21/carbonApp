@@ -1,11 +1,12 @@
 :root {
     --headerLabelFontFamily: montserrat-semibold;
+    --fontFamily: montserrat;
     --black: #1C1B1F;
     --lightGray: #E8E8E8;
     --titleTextSize: 4vh;
     --subtitleTextSize: 2.5vh;
     --headerTextSize: min(3vw, 2.2vh, 20px);
-    --headerLinkTextSize: min(2.7vw, 2.0vh, 16px);
+    --headerLinkTextSize: min(3.5vw, 1.7vh, 20px);
     --normalTextSize: min(3vw, 2vh);
     --smallTextSize: min(2.5vw, 1.5vh);
     --buttonRadius: 8px;

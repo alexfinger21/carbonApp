@@ -1,7 +1,5 @@
 {% extends "layout.html" %}
 {% block stylesheet %}
-<link rel="stylesheet" href="{{url_for('static', filename='styles/greensky.css')}}">
-
 {% endblock %}
 
 {% block title %}
@@ -10,22 +8,29 @@
 
 {% block content %}
 <script type="module" src="{{ url_for('static', filename='scripts/qr-codes.js') }}"></script>
-<p class="header"></p>
-<div id="qr-pop">
-    <img>
-    <p></p>
-</div>
-<div class="grid">
-
-    {% for file in files %}
-    <div class="border">
-        <a class="qr-code" href="{{url_for('static', filename='codes/'+file[1])}}" title="{{file[0]}}">
-            <img class="qr-img" src="{{url_for('static', filename='codes/'+file[1])}}"
-                alt="{{'QR Code ' + file[0]}}">
-        </a>
+<div class="page-container" id="qr-codes">
+    <p id="header">{{title if title else "Qr Codes"}}</p>
+    <p id="subtitle">Click a QR code to enlarge it</p>
+    <div id="qr-pop">
+        <img>
+        <p></p>
     </div>
-        
-    {% endfor %}
+    <div class="grid">
+        {% for file in files %}
+        <div class="container">
+            <div class="border">
+                <a class="qr-code" href="{{url_for('static', filename='codes/'+file[1])}}" title="{{file[0]}}">
+                    <img class="qr-img" src="{{url_for('static', filename='codes/'+file[1])}}"
+                        alt="{{'QR Code ' + file[0]}}">
+                </a>
+            </div>
+            <p class="tag">{{file[0]}}</p>
+        </div>
 
+            
+        {% endfor %}
+    
+    </div>
 </div>
+
 {% endblock %}
