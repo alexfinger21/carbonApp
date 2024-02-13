@@ -465,9 +465,9 @@ def operator_login():
         if (not response["success"] and response.get("email") != None and not response.get("verify")):
 
             returnResponse = make_response(render_template("verify-email.html", userEmail=response["email"], timeLeft=response["timeLeft"]))
-            returnResponse.set_cookie(key="user", 
-                                      value=response["username"] + "/" + response["email"], 
-                                      max_age=datetime.datetime.now() + datetime.timedelta(days=EXPIRATION_DATE_DAYS), 
+            returnResponse.set_cookie(key="user",
+                                      value=response["username"] + "/" + response["email"],
+                                      max_age=datetime.datetime.now() + datetime.timedelta(days=EXPIRATION_DATE_DAYS),
                                       expires=datetime.datetime.now() + datetime.timedelta(days=EXPIRATION_DATE_DAYS),
                                       secure=True,
                                       httponly=True
