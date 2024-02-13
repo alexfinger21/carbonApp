@@ -910,7 +910,25 @@ def getTotalPayout(name) -> dict:
         app.logger.error("There was an error calculating payment totals: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-        
+def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
+    """ lazy-loads the rows for the leaderboard
+
+    rowS(int): start row
+    rowE(int): end row
+    filter(str): filter to use
+
+    returns:
+        dict: message of leaderboard load
+
+    """
+
+    try:
+       pass 
+    except Exception as e:
+        app.logger.error("There was an error lazy loading the leaderboard: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
+
+
 
 # print(login("cdx9933@gmail.com", "1234"))
 # print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))

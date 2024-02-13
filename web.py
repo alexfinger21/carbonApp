@@ -143,6 +143,12 @@ def getApp(tail=None):
 def policy():
     return render_template("policy.html")
 
+@app.route("/test-leaderboard", methods=["GET"])
+def testLB():
+    user = request.args.get("user")
+
+    return db.dbManager.getTotalPayout(user)
+
 @app.route("/codes", methods=["GET"])
 def demoQr():
     qrs = []
