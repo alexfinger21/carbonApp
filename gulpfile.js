@@ -7,9 +7,8 @@ const del = import('del');
 async function cleanCSS(cb) {
     //del (["web/build/static/styles/*.css"])
     const {deleteAsync} = await del
-    const deleted = await deleteAsync(["web/build/static/styles/*.css"])
-    const deleted2 = await deleteAsync(["web/dev/static/styles/greensky.css"])
-    console.log("deleted: " + deleted.join("\n") + ", " + deleted2.join("\n"))
+    const deleted = await deleteAsync(["web/build/**"])
+    console.log("deleted: " + deleted.join("\n"))
     cb()
 }
 
