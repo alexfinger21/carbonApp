@@ -633,7 +633,7 @@ def getAircraftPricing(valStart, valEnd) -> dict:
         }
         
     with db() as session:
-        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};")) #for loop
+        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};"))  # for loop
         
         """
         for row in res:
@@ -924,14 +924,34 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
 
     try:
         with db() as session:
-            res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(rowS)}, {int(rowE-rowS)};")) #for loop
+            matchType = None
+            
+            match filter:
+                case "offset":
+                    matchType = "S1"
+                case "recs":
+                    matchType = "S2"
+                case _:
+                    matchType = "S3"
+
+            res = list(session.execute(text(f"SELECT u.u_id, u.u_name, SUM(ph.offset_percent) AS S1, SUM(ph.recs) AS S2, SUM(ph.money_spent) AS S3 \
+                    FROM user u INNER JOIN payment_history ph ON u.u_id=ph.u_id \
+                    GROUP BY u.u_id ORDER BY {matchType} DESC LIMIT {rowS}, {rowE - rowS};")).scalars())  # for loop
+
+            returnVals = []
+
+            for x in res:
+                returnVals.append(dict(u_id=x.u_id, u_name=x.u_name, offset_percent=x.S1, recs=x.S2, money_spent=x.S3))
+            
+            return {
+                        "success": True,
+                        "vals": returnVals
+                    }
     except Exception as e:
         app.logger.error("There was an error lazy loading the leaderboard: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-
-
 # print(login("cdx9933@gmail.com", "1234"))
 # print(add_user(name="alex_r", mail="cdx9933@gmail.com", password="123", isOperator=True))
 # print(logout("alex", "f4389ebf-0c5c-44ec-a682-30d5d5b5574d"))
-# print(getCostByTail("N194WM"))
+# print(getCostByTail"N194WM"))
