@@ -649,6 +649,7 @@ def lookup():
                         "recsPerHour": calculateRecsPerHour(0, flight_type=flight_type) if flight_type == "private" else (default_price / COST_PER_REC),
                         "message": "Flight Info Is Not Complete",
                         }
+                
             if (flight["ident_icao"] and flight["ident_icao"].capitalize() == ident) or (flight["ident_iata"] and flight["ident_iata"].capitalize() == ident):
                 return {"success": True,  "flights": [d]}
 

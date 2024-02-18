@@ -633,7 +633,7 @@ def getAircraftPricing(valStart, valEnd) -> dict:
         }
         
     with db() as session:
-        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};")) #normal for loop
+        res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(valStart)}, {int(valEnd-valStart)};")) #for loop
         
         """
         for row in res:
@@ -923,7 +923,8 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
     """
 
     try:
-       pass 
+        with db() as session:
+            res = session.execute(text(f"SELECT * FROM aircraft ORDER BY a_id ASC LIMIT {int(rowS)}, {int(rowE-rowS)};")) #for loop
     except Exception as e:
         app.logger.error("There was an error lazy loading the leaderboard: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
