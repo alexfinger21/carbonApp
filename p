@@ -1,1 +1,1 @@
-python3 web.py
+python web.py
