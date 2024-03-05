@@ -846,7 +846,7 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
                     }
 
     except Exception as e:
-        app.logger.error("There was an error creating new payment: " + str(e))
+        app.logger.error("There was an error lazy-loading the leaderboard: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
 def retrieveMostRecentPaymentHistory(user) -> dict:
@@ -960,7 +960,7 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
     try:
         with db() as session:
             matchType = None
-            
+
             match filter:
                 case "offset":
                     matchType = "S1"
@@ -977,7 +977,7 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
 
             for x in res:
                 returnVals.append(dict(u_id=x.u_id, u_name=x.u_name, offset_percent=x.S1, recs=x.S2, money_spent=x.S3))
-            
+
             return {
                         "success": True,
                         "vals": returnVals
