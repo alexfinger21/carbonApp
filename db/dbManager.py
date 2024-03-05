@@ -780,7 +780,7 @@ def getCostByTail(tail_number) -> dict:
         except Exception as e:
             app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
             return {"success": False, "message": "An Error Occured on the Server"}
-        
+
 def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -> dict:
     """creates new payment history row, creates own session
         Args:
@@ -810,6 +810,41 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
                     "success": True,
                     "message": "Created new payment history object successfully!"
                     }
+    except Exception as e:
+        app.logger.error("There was an error creating new payment: " + str(e))
+        return {"success": False, "message": "An Error Occured on the Server"}
+
+def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
+    """ lazy loads payment history
+    Args:
+        username (str): name of user
+        rowS (int): row start
+        rowE (int): row end
+    Returns:
+        dict: message
+
+    """
+
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
+
+            if (len(userRes) != 1):
+                return {
+                    "success": False,
+                    "message": "User not found or more than one user returned."
+                    }
+            userRes = userRes[0]
+
+            paymentHistories = list(session.execute(text(f"SELECT ph.p_id, ph.u_id, ph.money_spent, ph.offset_percent, ph.offset_percent, ph.recs \
+                FROM payment_history ph \
+                WHERE ph.u_id = {userRes.u_id} ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).scalars())
+
+            return {
+                    "success": True,
+                    "paymentHistories": paymentHistories
+                    }
+
     except Exception as e:
         app.logger.error("There was an error creating new payment: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
