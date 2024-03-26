@@ -87,6 +87,19 @@ def calculateRecsPerHour(GallonsPerHour, flight_type="private"):
     gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else DEFAULT_GALLONS[flight_type] # placeholder value
     return float(gph) / 44.37
 
+def calculateCarbon(filed_ete, GallonsPerHour, flight_type="private"):
+
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else DEFAULT_GALLONS[flight_type] # placeholder value
+    return '{:.2f}'.format(
+            float(filed_ete) / 3600 * float(gph) * 21.5
+            )
+
+def calculateCarbonPerHour(GallonsPerHour, flight_type="private"):
+    print("GPH:", GallonsPerHour)
+    gph = float(GallonsPerHour) if float(GallonsPerHour) > 0 else DEFAULT_GALLONS[flight_type] # placeholder value
+    return float(gph) * 21.5
+
+
 def calculateCost(filed_ete, CostPerHour):
 
     cost = float(CostPerHour) if float(CostPerHour) > 0 else 5 # to prevent payment errors
@@ -594,6 +607,7 @@ def lookup():
                         "aircraftType": data.get("Aircraft"),
                         "costPerHour": (COST_PER_REC * float(calculateRecsPerHour(gph, flight_type=flight_type))) if gph else default_price,
                         "recsPerHour": calculateRecsPerHour(gph, flight_type=flight_type),
+                        "carbonPerHour": calculateCarbonPerHour(gph, flight_type=flight_type),
                         }
             else:
                 return {
@@ -601,6 +615,7 @@ def lookup():
                         "assistiveData": True,
                         "costPerHour": (COST_PER_REC * float(calculateRecsPerHour(0, flight_type=flight_type))) if not flight_type == "commercial" else default_price,
                         "recsPerHour": default_price / COST_PER_REC if flight_type == "commercial" else  calculateRecsPerHour(0, flight_type=flight_type),
+                        "carbonPerHour": default_price / COST_PER_REC if flight_type == "commercial" else  calculateCarbonPerHour(0, flight_type=flight_type),
                         "message": dbTailData["message"],
                         }
 
@@ -630,6 +645,7 @@ def lookup():
                         "distance": flight["route_distance"],
                         "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                         "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
+                        "carbon": calculateCarbon(flight["filed_ete"], info["GallonsPerHour"]),
                         "cost": formatCost(COST_PER_REC * float(calculateRecs(flight["filed_ete"], info["GallonsPerHour"]))),
                         "icao": flight["ident_icao"],
                         "iata": flight["ident_iata"],
