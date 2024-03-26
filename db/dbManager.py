@@ -298,6 +298,32 @@ def check_session(name, user_session, isOperator=False) -> dict:
             return {"success": False, "message": "An Error Occured on the Server"}
 
 
+def retrieveUserByName(name) -> dict:
+    """self-explanatory
+
+    Args:
+        name (str): name of user
+
+    Returns:
+        dict: user object
+    """
+
+    try:
+        with db() as session:
+            users = list(session.execute(sqlalchemy.select(User).where(User.u_name == name)).scalars())
+
+            if (len(users) != 1):
+                return {"success": False, "message": "User not found!"}
+
+
+            return {"success": True, "user": users[0]}
+
+    except Exception as e:
+        app.logger.error("There was an error with retrieving user by name: " +
+              str(e))
+        return {"sucess": False, "message": "An Error Occured on the Server"}
+
+
 def check_user(name, password, session, isOperator=False) -> dict:
     """checks if the password is correct, needs a supplied session
 
@@ -744,7 +770,7 @@ def getCostByTail(tail_number) -> dict:
                     "data": info,
                 }
             else:
-                app.logger.warning("tail: ", tail_number)
+                app.logger.warning("tail: " + str(tail_number))
                 app.logger.warning(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 requestRes = requests.get(f"https://www.flightaware.com/resources/registration/{tail_number}")
                 #debugging:
