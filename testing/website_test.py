@@ -28,7 +28,9 @@ class testWebsite(unittest.TestCase):
             print(fake_page.status_code)
             self.assertEqual(fake_page.status_code, 404)
             print("404 page test success")
-            
+           
+            print("Website Test SUCCESS")
+
         testThread = Thread(target=testPages)
         testThread.start()
         

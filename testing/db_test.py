@@ -34,6 +34,9 @@ class dbTest(unittest.TestCase):
             checkTailsRes = getCostByTail("N194WM") #only shows up on flightaware site, tests tails table
             self.assertTrue(checkTailsRes.get("success"))
             print("tails table works")
+            
+
+            print("DB Test SUCCESS")
 
         app = createApp()
 
