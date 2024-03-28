@@ -12,7 +12,7 @@ class testMail(unittest.TestCase):
             template = "payment-success",
             content = f"Thank you for contributing {5} REC to neutralize the plane's carbon footprint!"
         )
-        print("\n CHECK greenskiesemailverify EMAIL \n")
+        print("\n CHECK greenskyemailverify EMAIL \n")
         app.run()      
         
 if __name__ == '__main__':

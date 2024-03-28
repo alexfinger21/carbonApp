@@ -630,7 +630,7 @@ def lookup():
 
                 d = {
                         "registration": flight["registration"],
-                        "origin": flight["origin"]["name"] if flight["origin"] != None else "?",
+                        "origin": flight["origin"]["code"] if flight["origin"] != None else "?",
                         "departure":
                         flight["actual_off"] if flight["actual_off"] != None
                         else flight["estimated_off"] if flight["estimated_off"] != None
@@ -641,7 +641,7 @@ def lookup():
                         else flight["estimated_on"] if flight["estimated_on"] != None
                         else flight["scheduled_on"] if flight["scheduled_on"] != None
                         else "Unavailable",
-                        "destination": flight["destination"]["name"] if flight["destination"] != None else "?",
+                        "destination": flight["destination"]["code"] if flight["destination"] != None else "?",
                         "distance": flight["route_distance"],
                         "duration": str(datetime.timedelta(seconds=int(flight["filed_ete"]))),
                         "recs": calculateRecs(flight["filed_ete"], info["GallonsPerHour"]),
