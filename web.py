@@ -205,8 +205,8 @@ def getGallonsJSON(): # test this code
 
 @app.route("/api/get-defaults", methods=["GET"])
 @api_login_required
-def getDefaults(): # test this code
-    default_price = DEFAULT_PRICES.get("private"),
+def getDefaults():
+    default_price = DEFAULT_PRICES.get("private")
     return {
         "costPerHour": COST_PER_REC * default_price,
         "recsPerHour": default_price / COST_PER_REC,
@@ -568,8 +568,7 @@ def lookup():
     jsonData = request.get_json(force=True)
     ident_json = jsonData.get("ident")
     flight_type = jsonData.get("flightType") if jsonData.get("flightType") else "private"
-    default_price = DEFAULT_PRICES.get("private") if flight_type == "private" else DEFAULT_PRICES.get("commercial")
-
+ 
     if (not ident_json):
         return {
                 "success": False,
