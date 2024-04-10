@@ -205,7 +205,7 @@ def getGallonsJSON(): # test this code
 
 @app.route("/api/get-defaults", methods=["GET"])
 @api_login_required
-def getGallonsJSON(): # test this code
+def getDefaults(): # test this code
     default_price = DEFAULT_PRICES.get("private"),
     return {
         "costPerHour": COST_PER_REC * default_price,
