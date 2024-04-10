@@ -203,6 +203,16 @@ def logout():
 def getGallonsJSON(): # test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
+@app.route("/api/get-defaults", methods=["GET"])
+@api_login_required
+def getGallonsJSON(): # test this code
+    default_price = DEFAULT_PRICES.get("private"),
+    return {
+        "costPerHour": COST_PER_REC * default_price,
+        "recsPerHour": default_price / COST_PER_REC,
+        "carbonPerHour": default_price / calculateCarbonPerHour(0, "private"),
+    }
+
 @app.route("/api/check-password", methods=["POST"])
 def checkPasswordStrength(): # test this code
     data = request.get_json(force=True)
