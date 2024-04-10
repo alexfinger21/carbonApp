@@ -207,11 +207,13 @@ def getGallonsJSON(): # test this code
 @api_login_required
 def getDefaults():
     default_price = DEFAULT_PRICES.get("private")
+    rph = float(calculateRecsPerHour(0, "private"))
     return {
-        "costPerHour": COST_PER_REC * default_price,
-        "recsPerHour": default_price / COST_PER_REC,
-        "carbonPerHour": default_price / calculateCarbonPerHour(0, "private"),
+        "costPerHour": COST_PER_REC * rph,
+        "recsPerHour": rph,
+        "carbonPerHour": calculateCarbonPerHour(0, "private"),
     }
+
 
 @app.route("/api/check-password", methods=["POST"])
 def checkPasswordStrength(): # test this code
@@ -568,7 +570,8 @@ def lookup():
     jsonData = request.get_json(force=True)
     ident_json = jsonData.get("ident")
     flight_type = jsonData.get("flightType") if jsonData.get("flightType") else "private"
- 
+    default_price = DEFAULT_PRICES.get("private") if flight_type == "private" else DEFAULT_PRICES.get("commercial")
+
     if (not ident_json):
         return {
                 "success": False,
