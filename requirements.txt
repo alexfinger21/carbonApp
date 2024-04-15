@@ -1,6 +1,6 @@
 BareNecessities==0.2.8
 blinker==1.7.0
-cachelib==0.10.2
+cachelib==0.13.0
 certifi==2023.11.17
 cffi==1.16.0
 charset-normalizer==3.3.2
