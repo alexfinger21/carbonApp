@@ -40,10 +40,24 @@ load_dotenv()
 app = None
 
 def getApp(globalApp):
+    """sets global app
+        Args:
+            app (flask.Flask): global application
+        Returns:
+            None
+    """
+    
     global app
     app = globalApp
 
 def generateRandomToken(size=15):
+    """generates random token using size
+        Args:
+            size (int): size of token
+        Returns:
+            None
+    """
+
     return secrets.token_urlsafe(size)[:size]  # to truncate
 
 
