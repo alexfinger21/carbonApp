@@ -726,19 +726,38 @@ def retrieveCustomerId(name) -> int:
     Args:
         name (str): username of customer
     Returns:
-    int: customer id
+        int: customer id
     """
-    with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(
-            User).where(User.u_name == name)).scalars())
-        return userRes[0].u_customer_id
+    
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_name == name)).scalars())
+            return userRes[0].u_customer_id
+    except Exception as e:
+        app.logger.error("There was an error retrieving customer id from User table: " + str(e))
+        return -1
+
 
 def addCustomerId(name, id):
-    with db() as session:
-        userRes = list(session.execute(sqlalchemy.select(
-            User).where(User.u_name == name)).scalars())
-        userRes[0].u_customer_id = id
-        session.commit()
+    """adds customer id to User db object, creates own session
+    Args:
+        name (str): username of user
+    Returns:
+        dict: message
+    """
+
+    try:
+        with db() as session:
+            userRes = list(session.execute(sqlalchemy.select(
+                User).where(User.u_name == name)).scalars())
+            userRes[0].u_customer_id = id
+            session.commit()
+            return {"success": True}
+    except Exception as e:
+        app.logger.error("There was an error adding customer id to User" + str(e))
+        return {"success": False, "message": "An error occured on the server!"}
+
 
 def retrieveUserByCustomerId(id) -> (User | None):
     """gets user by customer id, creates own session
