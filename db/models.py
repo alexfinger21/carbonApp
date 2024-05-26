@@ -79,3 +79,11 @@ class Payment_History(Base):
 
     def __repr__(self):
         return f"<Payment_History (p_id={self.p_id}, u_id={self.u_id}, offset_percent={self.offset_percent}, money_spent={self.money_spent}, recs={self.recs}, confirmed={self.confirmed})>"
+
+class Banned_Ips(Base):
+    __tablename__ = "banned_ips"
+    ip = Column(Integer, primary_key=True, autoincrement=False)
+    timeout = Column(DateTime(timezone=True))
+
+    def __repr__(self):
+        return f"<Banned_Ips (ip={self.ip}, timeout={self.timeout}>"
