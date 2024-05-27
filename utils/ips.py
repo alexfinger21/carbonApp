@@ -31,7 +31,6 @@ def block_ips(f):
                 shortenRequestList(current_ips.get(ip))
                 print(len(current_ips[ip]))
                 if (len(current_ips[ip]) >= LIMIT_REQUEST_PER_SEC - 1):
-                    print("HERE oOK")
                     return json.dumps(dbManager.setIP(ip) | {"banned": True})
                 else:
                     current_ips[ip].append(time.time())
