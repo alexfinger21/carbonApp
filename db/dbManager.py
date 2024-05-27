@@ -802,7 +802,6 @@ def checkIP(ip) -> dict:
                     "message": "ip not found or ip repeat"
                 }
 
-            print(ipRes[0].timeout, flush=True)
             timeoutCalc = ipRes[0].timeout > datetime.utcnow()
 
             return {

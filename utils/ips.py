@@ -21,15 +21,11 @@ def block_ips(f):
 
         ipCheckRes = dbManager.checkIP(ip)
 
-        print(f"ip: {ip}", flush=True)
-        print(current_ips, flush=True)
-
         if (ipCheckRes["banned"] == True):
             return json.dumps(ipCheckRes)
         else:
             if (current_ips.get(ip)):
                 shortenRequestList(current_ips.get(ip))
-                print(len(current_ips[ip]))
                 if (len(current_ips[ip]) >= LIMIT_REQUEST_PER_SEC - 1):
                     return json.dumps(dbManager.setIP(ip) | {"banned": True})
                 else:
