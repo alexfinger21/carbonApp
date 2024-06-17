@@ -1,5 +1,5 @@
 BareNecessities==0.2.8
-blinker==1.7.0
+blinker==1.8.2
 cachelib==0.13.0
 certifi==2024.6.2
 cffi==1.16.0
