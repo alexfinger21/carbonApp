@@ -10,6 +10,7 @@ import re
 import qrcode
 from utils.constants import EXPIRATION_DATE_DAYS, DEFAULT_PRICES, DEFAULT_GALLONS, COST_PER_REC
 from utils.helpers import api_login_required
+from utils.ips import block_ips
 from utils.mail import createMail, sendMail
 from utils.payment import handle_payment_intent_succeeded, getApp as paymentGetApp
 
@@ -142,27 +143,32 @@ def not_found(e):
     return render_template("notfound.html", error_code=str(e)[:3], message=str(e)[str(e).index(':') + 1:]) , 404
 
 @app.route("/", methods=["GET", "POST"])
+@block_ips
 #  @login_required
 def default():
     #  new splash
     return render_template("splash.html")
 
 @app.route("/tails/<tail>", methods=["GET", "POST"])
+@block_ips
 def getApp(tail=None):
     return redirect("/")
 
 @app.route("/policy", methods=["GET", "POST"]) # privacy policy page
+@block_ips
 #  @login_required
 def policy():
     return render_template("policy.html")
 
 @app.route("/test-leaderboard", methods=["GET"])
+@block_ips
 def testLB():
     user = request.args.get("user")
 
     return db.dbManager.getTotalPayout(user)
 
 @app.route("/codes", methods=["GET"])
+@block_ips
 def demoQr():
     qrs = []
     url = "./web/build/static/codes/qr"
@@ -176,6 +182,7 @@ def demoQr():
     return render_template("qr-codes.html", files=qrs)
 
 @app.route("/brandon", methods=["GET"])
+@block_ips
 def brandon():
     qrs = []
     url = "./web/build/static/codes/brandon"
@@ -186,10 +193,12 @@ def brandon():
     return render_template("qr-codes.html", files=qrs, title="QR Codes: Brandon")
 
 @app.route("/app-portal", methods=["GET"])
+@block_ips
 def app_portal():
     return render_template("app-portal.html")
 
 @app.route("/api/logout", methods=["POST"])
+@block_ips
 @api_login_required
 def logout():
     data = request.get_json(force=True)
@@ -199,11 +208,13 @@ def logout():
     return json.dumps(logout_res)
 
 @app.route("/api/get-gallons-JSON", methods=["GET"])
+@block_ips
 @api_login_required
 def getGallonsJSON(): # test this code
     return json.dumps(db.dbManager.getGallonsPerHourJSON())
 
 @app.route("/api/get-defaults", methods=["GET"])
+@block_ips
 @api_login_required
 def getDefaults():
     default_price = DEFAULT_PRICES.get("private")
@@ -216,6 +227,7 @@ def getDefaults():
 
 
 @app.route("/api/check-password", methods=["POST"])
+@block_ips
 def checkPasswordStrength(): # test this code
     data = request.get_json(force=True)
     if not data.get("password"):
@@ -225,6 +237,7 @@ def checkPasswordStrength(): # test this code
     return json.dumps({"success": False, "message": "Password is too weak"})
 
 @app.route("/api/calculate-RECs", methods=["GET"])
+@block_ips
 def calculate_recs():
     flightTime = request.args.get("time") if request.args.get("time") else None
     flightDistance = request.args.get("dist") if request.args.get("dist") else None
@@ -241,6 +254,7 @@ def calculate_recs():
         })
 
 @app.route("/contact", methods=["GET", "POST"])
+@block_ips
 def contact_page():
     if request.method == "GET":
         return render_template("contact.html")
@@ -253,6 +267,7 @@ def contact_page():
         return render_template("contactSent.html", email=email)
 
 @app.route("/api/remote-login", methods=["POST"])
+@block_ips
 def remote_login():
     data = request.get_json(force=True)
     if data is None:
@@ -274,8 +289,9 @@ def remote_login():
 # ACCOUNT CONFIRMATION AFTER MAKING A NEW ACCOUNT
 
 @app.route("/api/confirm-account", methods=["POST"])
+@block_ips
 def api_confirm_account():
-    data = request.get_json(force=True)
+    data = request.get_son(force=True)
     if data.get("code") is None or data.get("username") is None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) is None:
         return {"success": False, "username": "Username or code cannot be empty"}
 
@@ -283,6 +299,7 @@ def api_confirm_account():
     return json.dumps(db.dbManager.verify_email_token(re.match("^[0-9]{6}$", data.get("code")).group(), re.match("^[a-zA-Z0-9@.]+$", data.get("username")).group()))
 
 @app.route("/api/new-account", methods=["POST"])
+@block_ips
 def newAccount():
     data = request.get_json(force=True)
     if data is None:
@@ -311,6 +328,7 @@ def newAccount():
 
 
 @app.route("/api/delete-account", methods=["POST"]) 
+@block_ips
 @api_login_required
 def delete_account():
     data = request.get_json(force=True)
@@ -330,10 +348,12 @@ def delete_account():
 
 
 @app.route("/api/publishable-key", methods=["POST"])
+@block_ips
 def fetch_public_key():
     return json.dumps(os.getenv("STRIPE_PUBLISHABLE_KEY"))
 
 @app.route("/api/request-payment", methods=["POST"])
+@block_ips
 def request_payment():
     app.logger.warning("Requesting payment")
     data = request.get_json(force=True)
@@ -423,6 +443,7 @@ def request_payment():
     return json.dumps(response)
 
 @app.route("/api/stripe-webhook", methods=["POST"])
+@block_ips
 def stripe_webhook():
     app.logger.warning("WEBHOOK ACTIVATED!")
     event = None
@@ -463,6 +484,7 @@ def stripe_webhook():
 
 
 @app.route("/api/reset-password", methods=["POST"])
+@block_ips
 def reset_password():
     data = request.get_json(force=True)
 
@@ -477,6 +499,7 @@ def reset_password():
     return json.dumps(db.dbManager.generate_reset_password(email.group()))
 
 @app.route("/operator-login", methods=["GET", "POST"])
+@block_ips
 def operator_login():
     if request.method == "POST":
         username = re.match("^[a-zA-Z0-9@_.]+$", request.form.get("username"))
@@ -505,6 +528,7 @@ def operator_login():
         return render_template("operator-login.html")
 
 @app.route("/api/resend-verify-email", methods=["POST"])
+@block_ips
 def resend_verify_email():
     data = request.get_json(force=True)
 
@@ -518,6 +542,7 @@ def resend_verify_email():
     return db.dbManager.generate_email_token(email.group(), resendCode=resendCode)
 
 @app.route("/verify-email", methods=["POST"])
+@block_ips
 def web_verify_email():
     user = request.cookies.get("user")
     data = request.get_json(force=True)
@@ -533,6 +558,7 @@ def web_verify_email():
     return res
 
 @app.route("/api/validate-reset-password", methods=["POST"])
+@block_ips
 def validate_reset_password():
     data = request.get_json(force=True)
     new_password = re.match("^[a-zA-Z0-9!@# $%_]+$", data["password"])
@@ -547,6 +573,7 @@ def validate_reset_password():
     return json.dumps(db.dbManager.reset_password(new_password.group(), data["token"]))
 
 @app.route("/reset-password", methods=["GET"])
+@block_ips
 def confirm_reset_password():
     token = request.args.get("token") if request.args.get("token") else "null"
     username = request.args.get("username") if request.args.get("username") else "null"
@@ -557,6 +584,7 @@ def confirm_reset_password():
     return render_template("reset-password.html", token=token, username=username)
 
 @app.route("/api/validate", methods=["POST"])
+@block_ips
 @api_login_required
 def validate():
     return json.dumps({
@@ -565,6 +593,7 @@ def validate():
 
 
 @app.route("/api/find", methods=["POST"])
+@block_ips
 @api_login_required
 def lookup():
     jsonData = request.get_json(force=True)

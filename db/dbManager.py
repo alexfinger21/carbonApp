@@ -18,7 +18,7 @@ import traceback
 from db.models import Payment_History #debugging
 
 from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
-EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME, MAX_LOGINS
+EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME, MAX_LOGINS, IP_EXPIRATION_SEC \
 
 import secrets
 import random
@@ -29,9 +29,9 @@ from utils.mail import sendMail
 
 # for testing purposes
 if __name__ == "__main__":
-    from models import Base, User, Aircraft, Admin_User, Tails
+    from models import Base, User, Aircraft, Admin_User, Tails, Banned_Ips
 else:
-    from .models import Base, User, Aircraft, Admin_User, Tails
+    from .models import Base, User, Aircraft, Admin_User, Tails, Banned_Ips
 
 load_dotenv()
 
@@ -784,15 +784,71 @@ def retrieveUserByCustomerId(id) -> (User | None):
         userRes = list(session.execute(sqlalchemy.select(User).where(User.u_customer_id == id)).scalars())
         return userRes[0] if userRes != None and len(userRes) >= 1 else None
 
+def checkIP(ip) -> dict:
+    """checks user ip to see if its banned or not
+    Args:
+        ip (int): ip of user
+    Returns
+        dict: message
+    """
+    try:
+        with db() as session:
+            ipRes = list(session.execute(sqlalchemy.select(Banned_Ips).where(Banned_Ips.ip == ip)).scalars())
+
+            if (len(ipRes) != 1):
+                return {
+                    "success": False,
+                    "banned": False,
+                    "message": "ip not found or ip repeat"
+                }
+
+            timeoutCalc = ipRes[0].timeout > datetime.utcnow()
+
+            return {
+                "success": True,
+                "banned": timeoutCalc
+            }
+    except Exception as e:
+         app.logger.error("There was an error checking the ip: " + str(e))
+         return {"success": False, "message": "An Error Occured on the Server"}
+
+def setIP(ip) -> dict:
+    """sets banned ip
+    Args:
+        ip (int): ip of user
+    returns
+        dict: message
+    """
+
+    try:
+        with db() as session:
+            ipRes = list(session.execute(sqlalchemy.select(Banned_Ips).where(Banned_Ips.ip == ip)).scalars())
+            timeoutTime = datetime.utcnow() + timedelta(seconds=IP_EXPIRATION_SEC)
+
+            if (len(ipRes) == 1):
+                ipRes[0].timeout = timeoutTime
+            else:
+                new_ip = Banned_Ips(ip=ip, timeout=timeoutTime)
+                session.add(new_ip)
+
+            session.commit()
+
+            return {"success": True, "message": "ip successfully created"}
+
+    except Exception as e:
+         app.logger.error("There was an error setting the ip: " + str(e))
+         return {"success": False, "message": "An Error Occured on the Server"}
+
+
 def getCostByTail(tail_number) -> dict:
-    """Gets aircraft cost based on tail number, creates own session
+    """gets aircraft cost based on tail number, creates own session
     Args:
         tail_number (str): tail number of the aircraft
     Returns:
         dict: message
     """
-    with db() as session:
-        try:
+    try:
+        with db() as session:
             costRes = list(session.execute(sqlalchemy.select(Tails).where(Tails.tail_num == tail_number)).scalars())
 
             if (len(costRes) == 1): 
@@ -836,9 +892,9 @@ def getCostByTail(tail_number) -> dict:
                     "success": False,
                     "message": "Could not find tail"
                 }
-        except Exception as e:
-            app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
-            return {"success": False, "message": "An Error Occured on the Server"}
+    except Exception as e:
+         app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
+         return {"success": False, "message": "An Error Occured on the Server"}
 
 def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -> dict:
     """creates new payment history row, creates own session
