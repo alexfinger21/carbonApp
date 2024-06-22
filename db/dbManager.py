@@ -951,7 +951,7 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
                     }
             userRes = userRes[0]
 
-            paymentHistories = list(session.execute(text(f"SELECT ph.p_id, ph.u_id, ph.money_spent, ph.offset_percent, ph.offset_percent, ph.recs \
+            paymentHistories = list(session.execute(text(f"SELECT ph.p_id, ph.u_id, ph.money_spent, ph.offset_percent, ph.recs \
                 FROM payment_history ph \
                 WHERE ph.u_id = {userRes.u_id} ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).scalars())
 
