@@ -167,6 +167,15 @@ def testLB():
 
     return db.dbManager.getTotalPayout(user)
 
+@app.route("/api/leaderboard")
+@block_ips
+def fetchLeaderboard():
+    bottom = request.args.get("bottom")
+    top = request.args.get("top")
+    lbType = request.args.get("type")
+
+    return db.dbManager.leaderboardLazyLoading(bottom, top, lbType.lower())
+    
 @app.route("/codes", methods=["GET"])
 @block_ips
 def demoQr():

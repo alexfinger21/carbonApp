@@ -1079,7 +1079,7 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
             match filter:
                 case "offset":
                     matchType = "S1"
-                case "recs":
+                case "rec":
                     matchType = "S2"
                 case _:
                     matchType = "S3"
