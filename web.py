@@ -170,9 +170,9 @@ def testLB():
 @app.route("/api/leaderboard")
 @block_ips
 def fetchLeaderboard():
-    bottom = request.args.get("bottom")
-    top = request.args.get("top")
-    lbType = request.args.get("type")
+    bottom = int(request.args.get("bottom"))
+    top = int(request.args.get("top"))
+    lbType = request.args.get("statType")
 
     return db.dbManager.leaderboardLazyLoading(bottom, top, lbType.lower())
     

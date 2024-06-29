@@ -1086,12 +1086,13 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
 
             res = list(session.execute(text(f"SELECT u.u_id, u.u_name, SUM(ph.offset_percent) AS S1, SUM(ph.recs) AS S2, SUM(ph.money_spent) AS S3 \
                     FROM user u INNER JOIN payment_history ph ON u.u_id=ph.u_id \
-                    GROUP BY u.u_id ORDER BY {matchType} DESC LIMIT {rowS}, {rowE - rowS};")).scalars())  # for loop
+                    GROUP BY u.u_id ORDER BY {matchType} DESC LIMIT {rowS}, {rowE - rowS};")).all())  # for loop
+
 
             returnVals = []
 
             for x in res:
-                returnVals.append(dict(u_id=x.u_id, u_name=x.u_name, offset_percent=x.S1, recs=x.S2, money_spent=x.S3))
+                returnVals.append(dict(u_id=x.u_id, u_name=x.u_name, offset_percent=int(x.S1), recs=float(x.S2), money_spent=float(x.S3)))
 
             return {
                         "success": True,
