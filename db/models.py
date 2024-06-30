@@ -72,13 +72,14 @@ class Payment_History(Base):
     p_id = Column(Integer, primary_key=True, autoincrement=True)
     u_id = Column(Integer, ForeignKey("user.u_id"), nullable=False) #no ondelete="CASCADE" b/c we want the payments to stay even if the account is deleted by the user
     offset_percent = Column(Integer, nullable=False)
-    money_spent = Column(DECIMAL(precision=10, scale=2), nullable=False)
-    recs = Column(DECIMAL(precision=5, scale=2), nullable=False)
+    money_spent = Column(DECIMAL(precision=15, scale=2), nullable=False)
+    recs = Column(DECIMAL(precision=7, scale=2), nullable=False)
+    carbon = Column(DECIMAL(precision=15, scale=2), nullable=False)
     confirmed = Column(Boolean, default=False)
     user = relationship("User", back_populates="payment_histories")
 
     def __repr__(self):
-        return f"<Payment_History (p_id={self.p_id}, u_id={self.u_id}, offset_percent={self.offset_percent}, money_spent={self.money_spent}, recs={self.recs}, confirmed={self.confirmed})>"
+        return f"<Payment_History (p_id={self.p_id}, u_id={self.u_id}, offset_percent={self.offset_percent}, money_spent={self.money_spent}, recs={self.recs}, carbon={self.carbon}, confirmed={self.confirmed})>"
 
 class Banned_Ips(Base):
     __tablename__ = "banned_ips"

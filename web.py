@@ -369,6 +369,7 @@ def request_payment():
     cost = int(data.get("cost")) if data.get("cost") else None
     offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else 0
     recs = int(data.get("recs")) if data.get("recs") else 0
+    carbon = float(data.get("carbon")) if data.get("carbon") else 0
     if (type(cost) != int or cost < 0 or cost > 200000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
@@ -377,9 +378,13 @@ def request_payment():
         app.logger.warning(type(offset_percent))
         app.logger.warning(type(offset_percent) == int)
         return json.dumps(dict(success = False))
-    if (type(recs) != int or recs < 0 or recs > 200): # check offset_percent is valid
+    if (type(recs) != int or recs < 0 or recs > 200): # check recs is valid
         app.logger.warning(type(recs))
         app.logger.warning(type(recs) == int)
+        return json.dumps(dict(success = False))
+    if (type(carbon) != float or carbon < 0 or carbon > 10_000_000): # check carbon is valid
+        app.logger.warning(type(carbon))
+        app.logger.warning(type(carbon) == float)
         return json.dumps(dict(success = False))
     customerId = None
     if data.get("username") is None or data.get("username") == "":
@@ -397,7 +402,7 @@ def request_payment():
         if db.dbManager.check_session(username, session).get("success"):
             id = db.dbManager.retrieveCustomerId(username)
 
-            newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs)
+            newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs, carbon=carbon)
             app.logger.warning(newPayment)
             if id != "" and id != None: # payed before
                 # check if customer id is valid

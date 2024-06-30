@@ -896,7 +896,7 @@ def getCostByTail(tail_number) -> dict:
          app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
          return {"success": False, "message": "An Error Occured on the Server"}
 
-def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -> dict:
+def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0, carbon=0) -> dict:
     """creates new payment history row, creates own session
         Args:
             username (str): name of user
@@ -917,7 +917,7 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0) -
                     "message": "User not found or more than one user returned."
                 }
 
-            new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs)
+            new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs, carbon=carbon)
             session.add(new_payment_history)
             session.commit()
 
@@ -974,9 +974,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
     """
     try:
         with db() as session:
-            last_payment_history = list(session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False ))).scalars())[0]
-            app.logger.warning("last payment history is:")
-            app.logger.warning(last_payment_history)
+            last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False )).order_by(Payment_History.p_id.desc())).first()[0]
 
             if (last_payment_history):
                 return {
@@ -991,6 +989,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
     except Exception as e:
         app.logger.error("There was an error retrieveing most recent payment history: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
+
 def confirmMostRecentPaymentHistory(user) -> dict:
     """ confirms most recent payment history
 
@@ -1005,9 +1004,10 @@ def confirmMostRecentPaymentHistory(user) -> dict:
             app.logger.warning("most recent payment history received:")
             app.logger.warning(mostRecentPaymentHistory)
             if (mostRecentPaymentHistory.get("success")):
-                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment")))
+                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment"))).first()[0]
                 samePayment.confirmed = True
                 session.commit()
+
                 return {
                         "success": True,
                         "message": "updating payment history success!"
@@ -1043,13 +1043,15 @@ def getTotalPayout(name) -> dict:
             data = {
                     "recs": 0,
                     "money_spent": 0,
-                    "offset_percent": 0
+                    "offset_percent": 0,
+                    "carbon": 0
                     }
 
             for pH in paymentHistories:
                 data["recs"] += pH.recs
                 data["money_spent"] += pH.money_spent
                 data["offset_percent"] += pH.offset_percent
+                data["carbon"] += pH.carbon
 
             return {
                     "success": True,
@@ -1080,19 +1082,21 @@ def leaderboardLazyLoading(rowS, rowE, filter) -> dict:
                 case "offset":
                     matchType = "S1"
                 case "rec":
-                    matchType = "S2"
-                case _:
+                    matchtype = "s2"
+                case "money":
                     matchType = "S3"
+                case _:
+                    matchType = "S4"
 
-            res = list(session.execute(text(f"SELECT u.u_id, u.u_name, SUM(ph.offset_percent) AS S1, SUM(ph.recs) AS S2, SUM(ph.money_spent) AS S3 \
-                    FROM user u INNER JOIN payment_history ph ON u.u_id=ph.u_id \
+            res = list(session.execute(text(f"SELECT u.u_id, u.u_name, SUM(ph.offset_percent) AS S1, SUM(ph.recs) AS S2, SUM(ph.money_spent) AS S3, \
+                    SUM(ph.carbon) AS S4 FROM user u INNER JOIN payment_history ph ON u.u_id=ph.u_id \
                     GROUP BY u.u_id ORDER BY {matchType} DESC LIMIT {rowS}, {rowE - rowS};")).all())  # for loop
 
 
             returnVals = []
 
             for x in res:
-                returnVals.append(dict(u_id=x.u_id, u_name=x.u_name, offset_percent=int(x.S1), recs=float(x.S2), money_spent=float(x.S3)))
+                returnVals.append(dict(u_id=x.u_id, u_name=x.u_name, offset_percent=int(x.S1), recs=float(x.S2), money_spent=float(x.S3), carbon=float(x.S4)))
 
             return {
                         "success": True,
