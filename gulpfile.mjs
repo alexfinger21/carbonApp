@@ -1,12 +1,12 @@
-const gulp = require("gulp")
-const concat = require("gulp-concat")
-const uglify = require("gulp-uglify")
+import gulp from "gulp"
+import concat from "gulp-concat"
+import uglify from "gulp-uglify"
+import imagemin from "gulp-imagemin"
 
-const del = import('del');
+import {deleteAsync} from "del"
 
 async function cleanCSS(cb) {
     //del (["web/build/static/styles/*.css"])
-    const {deleteAsync} = await del
     const deleted = await deleteAsync(["web/build/**"])
     console.log("deleted: " + deleted.join("\n"))
     cb()
@@ -21,7 +21,9 @@ function buildCSS(cb) { //concatenates all the CSS into one file
 }
 
 function buildHTML(cb) {
-    gulp.src(['web/dev/**', '!web/dev/static/styles/**/*.css'])
+    console.log("\n BULDING HTML \n")
+    
+    gulp.src(['web/dev/**', '!web/dev/static/styles/**/*.css'], {encoding: false})
     .pipe(gulp.dest('web/build'))
     .on('end', cb) // Wait for the stream to end before invoking the callback
 }
@@ -34,15 +36,22 @@ function buildJS(cb) { //uglifies JS files
     .on('end', cb)
 }
 
+function buildImages(cb) {
+    gulp.src("web/dev/static/images/**", {encoding: false})
+    .pipe(imagemin())
+    .pipe(gulp.dest("web/build/static/images"))
+    .on('end', cb)
+}
+
+
 function watchFiles(cb) { //watches files for changes
-    gulp.watch(["web/dev/static/styles/*.css", "!web/dev/static/styles/greensky*"], gulp.series(cleanCSS, buildCSS))
+    gulp.watch(["web/dev/static/styles/*.css", "!web/dev/static/styles/greensky*"], gulp.series(cleanCSS, buildCSS, buildImages))
     gulp.watch("web/dev/static/templates/*.html", buildHTML)
     gulp.watch("web/dev/static/static/scripts/*.js", buildJS)
     .on('end', cb)
 }
-exports.default = watchFiles
 
-exports.buildAll = gulp.series(cleanCSS, buildCSS, buildHTML, buildJS)
-exports.buildCSS = buildCSS
-exports.buildHTML = buildHTML
-exports.buildJS = buildJS
+const buildAll = gulp.series(cleanCSS, buildCSS, buildHTML, buildJS, buildImages)
+
+export default watchFiles
+export {buildAll, buildCSS, buildHTML, buildJS, buildImages}
