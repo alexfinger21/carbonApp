@@ -18,7 +18,7 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
     if (payment_intent.metadata.username != "Guest"):
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
     else:
-        user = db.dbManager.retrieveUserByName("!guest")
+        user = db.dbManager.retrieveUserByName("!guest").get("user")
 
     if user == None:
         app.logger.warning("Payment Succeeded: User Unidentified (user not found)")
