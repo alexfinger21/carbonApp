@@ -398,7 +398,7 @@ def request_payment():
     # app.logger.warning("Session: ", session)
 
     if db.dbManager.check_session(username, session).get("success"):
-        id = db.dbManager.retrieveCustomerId(username)
+        id = db.dbManager.retrieveCustomerId(username) if username != "Guest" else None
 
         newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs, carbon=carbon)
         app.logger.warning(newPayment)
