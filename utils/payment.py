@@ -9,18 +9,22 @@ def getApp(globalApp):
     app = globalApp
 
 def handle_payment_intent_succeeded(payment_intent, amount=0):
-    app.logger.warning("Got here 0")
     if payment_intent.get("customer") == None:
         app.logger.warning("Payment Succeeded: User Unidentified (no customer ID)")
         return {"success": False, "message": "User Unidentified"}
 
-    user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
+    user = None
+
+    if (payment_intent.username != "Guest"):
+        user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
+    else:
+        user = db.dbManager.retrieveUserByName("!guest")
 
     if user == None:
         app.logger.warning("Payment Succeeded: User Unidentified (user not found)")
         return {"success": False, "message": "User Unidentified"}
 
-    db.dbManager.confirmMostRecentPaymentHistory(user)
+    db.dbManager.confirmMostEarlyPaymentHistory(user)
 
     sendMail(
         email = user.u_email,

@@ -391,40 +391,39 @@ def request_payment():
         return {"success": False, "message": "Username cannot be empty"}
     
     username = re.match("^[a-zA-Z0-9_]+$", data.get("username")).group()
-    if (username == "Guest"): # make a random customer object
-        customerId = stripe.Customer.create()
-    else: # attempt to retrieve customer, or create a new one
-        session = data.get("session")
-        # verify user
-        # app.logger.warning("Name: ", username)
-        # app.logger.warning("Session: ", session)
 
-        if db.dbManager.check_session(username, session).get("success"):
-            id = db.dbManager.retrieveCustomerId(username)
+    session = data.get("session")
+    # verify user
+    # app.logger.warning("Name: ", username)
+    # app.logger.warning("Session: ", session)
 
-            newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs, carbon=carbon)
-            app.logger.warning(newPayment)
-            if id != "" and id != None: # payed before
-                # check if customer id is valid
-                try:
-                    retrievedCustomer = stripe.Customer.retrieve(id) # if this line doesn't error, id is valid
-                    customerId = id
-                except stripe.error.InvalidRequestError: # invalid id
-                    app.logger.warning("id is invalid")
-                    customerId = stripe.Customer.create()["id"]
-                    db.dbManager.addCustomerId(username, customerId)
-                except Exception as e: # Some other error?
-                    app.logger.warning("Unidentified Payment Error: ", e)
-                    return json.dumps(dict(success = False))
+    if db.dbManager.check_session(username, session).get("success"):
+        id = db.dbManager.retrieveCustomerId(username)
 
-            else: # new customer
-                app.logger.warning("new customer")
+        newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs, carbon=carbon)
+        app.logger.warning(newPayment)
+        if id != "" and id != None and username != "Guest": # payed before
+            # check if customer id is valid
+            try:
+                retrievedCustomer = stripe.Customer.retrieve(id) # if this line doesn't error, id is valid
+                customerId = id
+            except stripe.error.InvalidRequestError: # invalid id
+                app.logger.warning("id is invalid")
                 customerId = stripe.Customer.create()["id"]
                 db.dbManager.addCustomerId(username, customerId)
-        else:
-            # invalid session
-            app.logger.warning("invalid customer")
-            return json.dumps(dict(success = False))
+            except Exception as e: # Some other error?
+                app.logger.warning("Unidentified Payment Error: ", e)
+                return json.dumps(dict(success = False))
+
+        else: # new customer
+            app.logger.warning("new customer")
+            customerId = stripe.Customer.create()["id"]
+            if (username != "Guest"):
+                db.dbManager.addCustomerId(username, customerId)
+    else:
+        # invalid session
+        app.logger.warning("invalid customer")
+        return json.dumps(dict(success = False))
 
 
 
@@ -679,6 +678,10 @@ def lookup():
         info = db.dbManager.getAircraftInfo(aircraftCode)
         for flight in j["flights"]:
             d = {}
+
+            if (not flight.get("filed_ete")):
+                continue
+
             try:
                 if not info["success"] is True:
                     raise Exception(info["message"])

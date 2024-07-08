@@ -16,10 +16,11 @@ class testPayment(unittest.TestCase):
             
         }))
 
-        newPayment = db.dbManager.createNewPaymentHistory("Alex", offset_percent=0, money_spent=0, recs=0, carbon=0)
+        newPayment = db.dbManager.createNewPaymentHistory("Guest", offset_percent=0, money_spent=0, recs=0, carbon=0)
 
-        user = db.dbManager.retrieveUserByName("Alex") 
-        confirmRecent = db.dbManager.confirmMostRecentPaymentHistory(user.get("user")) 
+        user = db.dbManager.retrieveUserByName("!guest") 
+        confirmEarly = db.dbManager.confirmMostEarlyPaymentHistory(user.get("user")) 
+
         print("\n Test Payment SUCCESS \n")
         app.run()      
         

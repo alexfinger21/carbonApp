@@ -285,7 +285,7 @@ def check_session(name, user_session, isOperator=False) -> dict:
     Returns:
         dict: message
     """
-
+            
     if name == "Guest" and user_session == "guest":  # guests only
         return {"success": True, "username": name, "email": "Not available"}
     with db() as session:
@@ -769,7 +769,7 @@ def addCustomerId(name, id):
             session.commit()
             return {"success": True}
     except Exception as e:
-        app.logger.error("There was an error adding customer id to User" + str(e))
+        app.logger.error("There was an error adding customer id to User: " + str(e))
         return {"success": False, "message": "An error occured on the server!"}
 
 
@@ -909,7 +909,11 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0, c
     """
     try:
         with db() as session:
+            username = "!guest" if username == "Guest" else username
+
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
+
+            print(userRes)
 
             if (len(userRes) != 1):
                 return {
@@ -964,7 +968,7 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
         app.logger.error("There was an error lazy-loading the leaderboard: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-def retrieveMostRecentPaymentHistory(user) -> dict:
+def retrieveMostEarlyPaymentHistory(user) -> dict:
     """ retrieves most recent payment history
 
     userObj (models.User): user to get data from
@@ -974,7 +978,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
     """
     try:
         with db() as session:
-            last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False )).order_by(Payment_History.p_id.desc())).first()[0]
+            last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False )).order_by(Payment_History.p_id.asc())).first()[0]
 
             if (last_payment_history):
                 return {
@@ -990,7 +994,7 @@ def retrieveMostRecentPaymentHistory(user) -> dict:
         app.logger.error("There was an error retrieveing most recent payment history: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-def confirmMostRecentPaymentHistory(user) -> dict:
+def confirmMostEarlyPaymentHistory(user) -> dict:
     """ confirms most recent payment history
 
     userObj (models.User): user to get data from
@@ -1000,11 +1004,11 @@ def confirmMostRecentPaymentHistory(user) -> dict:
     """
     try:
         with db() as session:
-            mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
+            mostEarlyPaymentHistory = retrieveMostEarlyPaymentHistory(user)
             app.logger.warning("most recent payment history received:")
-            app.logger.warning(mostRecentPaymentHistory)
-            if (mostRecentPaymentHistory.get("success")):
-                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment"))).first()[0]
+            app.logger.warning(mostEarlyPaymentHistory)
+            if (mostEarlyPaymentHistory.get("success")):
+                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostEarlyPaymentHistory.get("lastPayment"))).first()[0]
                 samePayment.confirmed = True
                 session.commit()
 
@@ -1013,7 +1017,7 @@ def confirmMostRecentPaymentHistory(user) -> dict:
                         "message": "updating payment history success!"
                         }
             else:
-                return mostRecentPaymentHistory
+                return mostEarlyPaymentHistory
     except Exception as e:
         app.logger.error("There was an error confirming most recent payment history: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
