@@ -26,6 +26,7 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
 
     db.dbManager.confirmMostEarlyPaymentHistory(user)
 
+    app.logger.warning(user)
     sendMail(
         email = user["u_email"],
         template = "payment-success",
