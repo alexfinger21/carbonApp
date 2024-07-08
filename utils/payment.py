@@ -15,7 +15,7 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
 
     user = None
 
-    if (payment_intent.username != "Guest"):
+    if (payment_intent.metadata.username != "Guest"):
         user = db.dbManager.retrieveUserByCustomerId(payment_intent.customer)
     else:
         user = db.dbManager.retrieveUserByName("!guest")
