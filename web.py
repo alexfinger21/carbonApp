@@ -300,7 +300,7 @@ def remote_login():
 @app.route("/api/confirm-account", methods=["POST"])
 @block_ips
 def api_confirm_account():
-    data = request.get_son(force=True)
+    data = request.get_json(force=True)
     if data.get("code") is None or data.get("username") is None or re.match("^[a-zA-Z0-9@.]+$", data.get("username")) is None:
         return {"success": False, "username": "Username or code cannot be empty"}
 
@@ -378,7 +378,7 @@ def request_payment():
         app.logger.warning(type(offset_percent))
         app.logger.warning(type(offset_percent) == int)
         return json.dumps(dict(success = False))
-    if (type(recs) != int or recs < 0 or recs > 200): # check recs is valid
+    if (type(recs) != int or recs < 0 or recs > 2000): # check recs is valid
         app.logger.warning(type(recs))
         app.logger.warning(type(recs) == int)
         return json.dumps(dict(success = False))
