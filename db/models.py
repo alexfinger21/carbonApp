@@ -1,4 +1,4 @@
-from sqlalchemy import Column, ForeignKey, Sequence, Integer, String, DateTime, DECIMAL, Text, Boolean, VARCHAR
+from sqlalchemy import Column, ForeignKey, Sequence, Integer, String, DateTime, DECIMAL, Text, Boolean, VARCHAR, Time
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 
@@ -69,7 +69,7 @@ class Tails(Base):
 
 class Payment_History(Base):
     __tablename__ = "payment_history"
-    p_id = Column(Integer, ForeignKey("flight_history.p_id"), primary_key=True, autoincrement=True)
+    p_id = Column(Integer, primary_key=True, autoincrement=True)
     u_id = Column(Integer, ForeignKey("user.u_id"), nullable=False) #no ondelete="CASCADE" b/c we want the payments to stay even if the account is deleted by the user
     offset_percent = Column(Integer, nullable=False)
     money_spent = Column(DECIMAL(precision=15, scale=2), nullable=False)
@@ -90,7 +90,7 @@ class Flight_History(Base):
     departure = Column(DateTime(timezone=True), default=datetime.utcnow)
     destination = Column(String(255))
     distance = Column(Integer)
-    duration = Column(Integer)
+    duration = Column(Time)
     fa_flight_id = Column(String(255))
     flight_number = Column(String(255))
     iata = Column(String(10))

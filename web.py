@@ -370,6 +370,9 @@ def request_payment():
     offset_percent = int(data.get("offset_percent")) if data.get("offset_percent") else 0
     recs = int(data.get("recs")) if data.get("recs") else 0
     carbon = float(data.get("carbon")) if data.get("carbon") else 0
+    flightData = data.get("flightData")
+    app.logger.warning(flightData)
+
     if (type(cost) != int or cost < 0 or cost > 200000): # check cost is valid
         app.logger.warning(type(cost))
         app.logger.warning(type(cost) == int)
@@ -400,7 +403,7 @@ def request_payment():
     if db.dbManager.check_session(username, session).get("success"):
         id = db.dbManager.retrieveCustomerId(username) if username != "Guest" else None
 
-        newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs, carbon=carbon)
+        newPayment = db.dbManager.createNewPaymentHistory(username, offset_percent=offset_percent, money_spent=cost, recs=recs, carbon=carbon, flightData=flightData)
         app.logger.warning(newPayment)
         if id != "" and id != None and username != "Guest": # payed before
             # check if customer id is valid

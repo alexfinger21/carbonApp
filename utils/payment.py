@@ -24,7 +24,7 @@ def handle_payment_intent_succeeded(payment_intent, amount=0):
         app.logger.warning("Payment Succeeded: User Unidentified (user not found)")
         return {"success": False, "message": "User Unidentified"}
 
-    db.dbManager.confirmMostEarlyPaymentHistory(user)
+    db.dbManager.confirmMostRecentPaymentHistory(user)
 
     if (user.u_email != '-'):
 

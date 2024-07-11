@@ -2,6 +2,7 @@
 import json
 import re
 import time
+from decimal import Decimal
 import sqlalchemy
 from sqlalchemy.orm import sessionmaker, scoped_session
 from bcrypt import gensalt, hashpw, checkpw
@@ -15,7 +16,7 @@ from datetime import datetime, timedelta
 from sqlalchemy.sql import text
 
 import traceback
-from db.models import Payment_History #debugging
+from db.models import Payment_History, Flight_History #debugging
 
 from utils.constants import EMAIL_EXPIRATION_MINUTES, BANNED_EMAILS, \
 EXPIRATION_DATE_DAYS, BANNED_NAMES, DOMAIN_NAME, MAX_LOGINS, IP_EXPIRATION_SEC \
@@ -896,7 +897,7 @@ def getCostByTail(tail_number) -> dict:
          app.logger.error("There was an error retrieving tail number from Tails table: " + str(e))
          return {"success": False, "message": "An Error Occured on the Server"}
 
-def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0, carbon=0) -> dict:
+def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0, carbon=0, flightData={}) -> dict:
     """creates new payment history row, creates own session
         Args:
             username (str): name of user
@@ -913,8 +914,6 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0, c
 
             userRes = list(session.execute(sqlalchemy.select(User).where(User.u_name == username)).scalars())
 
-            print(userRes)
-
             if (len(userRes) != 1):
                 return {
                     "success": False,
@@ -923,6 +922,17 @@ def createNewPaymentHistory(username, offset_percent=0, money_spent=0, recs=0, c
 
             new_payment_history = Payment_History(user=userRes[0], offset_percent=offset_percent, money_spent=money_spent/100, recs=recs, carbon=carbon)
             session.add(new_payment_history)
+
+            del flightData["carbon"]
+            del flightData["recs"]
+            del flightData["cost"]
+
+            flightData["arrival"] = datetime.strptime(flightData["arrival"], "%Y-%m-%dT%H:%M:%SZ") 
+            flightData["departure"] = datetime.strptime(flightData["departure"], "%Y-%m-%dT%H:%M:%SZ") 
+
+            new_flight_history = Flight_History(payment_history=new_payment_history, **flightData)
+            session.add(new_flight_history)
+
             session.commit()
 
             return {
@@ -956,9 +966,19 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
 
             userRes = userRes[0]
 
-            paymentHistories = list(session.execute(text(f"SELECT ph.p_id, ph.u_id, ph.money_spent, ph.offset_percent, ph.recs \
-                FROM payment_history ph \
-                WHERE ph.u_id = {userRes.u_id} ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).scalars())
+            paymentHistories = list(session.execute(text(f"SELECT * \
+                FROM payment_history ph INNER JOIN flight_history fh ON fh.p_id = ph.p_id\
+                WHERE ph.u_id = {userRes.u_id} ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).all())
+
+            app.logger.warning("PAYMENT HISTORIES")
+            app.logger.warning(paymentHistories)
+
+            for i, x in enumerate(paymentHistories):
+                paymentHistories[i] = [float(z) if isinstance(z, Decimal) else datetime.strftime(z, "%Y-%m-%dT%H:%M:%SZ") if isinstance(z, datetime) else z for z in x]
+
+                for j, td in enumerate(paymentHistories[i]):
+                    if (isinstance(td, timedelta)):
+                        paymentHistories[i][j] = f"{int((td.total_seconds() // 3600) % 12)}:{int((td.total_seconds() % 3600) // 60):02} {'AM' if td.total_seconds() // 3600 < 12 else 'PM'}"
 
             app.logger.warning("PAYMENT HISTORIES")
             app.logger.warning(paymentHistories)
@@ -972,7 +992,7 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
         app.logger.error("There was an error lazy-loading the leaderboard: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-def retrieveMostEarlyPaymentHistory(user) -> dict:
+def retrieveMostRecentPaymentHistory(user) -> dict:
     """ retrieves most recent payment history
 
     userObj (models.User): user to get data from
@@ -982,7 +1002,7 @@ def retrieveMostEarlyPaymentHistory(user) -> dict:
     """
     try:
         with db() as session:
-            last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False )).order_by(Payment_History.p_id.asc())).first()[0]
+            last_payment_history = session.execute(sqlalchemy.select(Payment_History).join(User).where( (User.u_id == user.u_id) & (Payment_History.confirmed == False )).order_by(Payment_History.p_id.desc())).first()[0]
 
             if (last_payment_history):
                 return {
@@ -998,7 +1018,7 @@ def retrieveMostEarlyPaymentHistory(user) -> dict:
         app.logger.error("There was an error retrieveing most recent payment history: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
 
-def confirmMostEarlyPaymentHistory(user) -> dict:
+def confirmMostRecentPaymentHistory(user) -> dict:
     """ confirms most recent payment history
 
     userObj (models.User): user to get data from
@@ -1008,11 +1028,11 @@ def confirmMostEarlyPaymentHistory(user) -> dict:
     """
     try:
         with db() as session:
-            mostEarlyPaymentHistory = retrieveMostEarlyPaymentHistory(user)
+            mostRecentPaymentHistory = retrieveMostRecentPaymentHistory(user)
             app.logger.warning("most recent payment history received:")
-            app.logger.warning(mostEarlyPaymentHistory)
-            if (mostEarlyPaymentHistory.get("success")):
-                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostEarlyPaymentHistory.get("lastPayment"))).first()[0]
+            app.logger.warning(mostRecentPaymentHistory)
+            if (mostRecentPaymentHistory.get("success")):
+                samePayment = session.execute(sqlalchemy.select(Payment_History).where(Payment_History.p_id == mostRecentPaymentHistory.get("lastPayment"))).first()[0]
                 samePayment.confirmed = True
                 session.commit()
 
@@ -1021,7 +1041,7 @@ def confirmMostEarlyPaymentHistory(user) -> dict:
                         "message": "updating payment history success!"
                         }
             else:
-                return mostEarlyPaymentHistory
+                return mostRecentPaymentHistory
     except Exception as e:
         app.logger.error("There was an error confirming most recent payment history: " + str(e))
         return {"success": False, "message": "An Error Occured on the Server"}
