@@ -968,7 +968,7 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
 
             paymentHistories = list(session.execute(text(f"SELECT * \
                 FROM payment_history ph INNER JOIN flight_history fh ON fh.p_id = ph.p_id\
-                WHERE ph.u_id = {userRes.u_id} ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).all())
+                WHERE ph.u_id = {userRes.u_id} AND ph.confirmed = 1 ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).all())
 
             app.logger.warning("PAYMENT HISTORIES")
             app.logger.warning(paymentHistories)
