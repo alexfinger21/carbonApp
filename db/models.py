@@ -69,7 +69,7 @@ class Tails(Base):
 
 class Payment_History(Base):
     __tablename__ = "payment_history"
-    p_id = Column(Integer, primary_key=True, autoincrement=True)
+    p_id = Column(Integer, ForeignKey("flight_history.p_id"), primary_key=True, autoincrement=True)
     u_id = Column(Integer, ForeignKey("user.u_id"), nullable=False) #no ondelete="CASCADE" b/c we want the payments to stay even if the account is deleted by the user
     offset_percent = Column(Integer, nullable=False)
     money_spent = Column(DECIMAL(precision=15, scale=2), nullable=False)
@@ -77,9 +77,34 @@ class Payment_History(Base):
     carbon = Column(DECIMAL(precision=15, scale=2), nullable=False)
     confirmed = Column(Boolean, default=False)
     user = relationship("User", back_populates="payment_histories")
+    flight_history = relationship("Flight_History", back_populates="payment_history")
 
     def __repr__(self):
         return f"<Payment_History (p_id={self.p_id}, u_id={self.u_id}, offset_percent={self.offset_percent}, money_spent={self.money_spent}, recs={self.recs}, carbon={self.carbon}, confirmed={self.confirmed})>"
+
+class Flight_History(Base):
+    __tablename__ = "flight_history"
+    p_id = Column(Integer, ForeignKey("payment_history.p_id"), primary_key=True)
+    aircraftType = Column(String(255))
+    arrival = Column(DateTime(timezone=True), default=datetime.utcnow)
+    departure = Column(DateTime(timezone=True), default=datetime.utcnow)
+    destination = Column(String(255))
+    distance = Column(Integer)
+    duration = Column(Integer)
+    fa_flight_id = Column(String(255))
+    flight_number = Column(String(255))
+    iata = Column(String(10))
+    icao = Column(String(10))
+    origin = Column(String(255))
+    registration = Column(String(255))
+    stops = Column(String(255))
+    payment_history = relationship("Payment_History", back_populates="flight_history")
+
+    def __repr__(self):
+        return (f"<Flight_History (p_id={self.p_id}, aircraftType={self.aircraftType}, arrival={self.arrival}, "
+                f"departure={self.departure}, destination={self.destination}, distance={self.distance}, "
+                f"duration={self.duration}, fa_flight_id={self.fa_flight_id}, flight_number={self.flight_number}, "
+                f"iata={self.iata}, icao={self.icao}, origin={self.origin}, registration={self.registration}, stops={self.stops})>")
 
 class Banned_Ips(Base):
     __tablename__ = "banned_ips"

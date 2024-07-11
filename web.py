@@ -602,8 +602,18 @@ def confirm_reset_password():
 def validate():
     return json.dumps({
         "success": True,
-        })
+    })
 
+@app.route("/api/get-payments", methods=["POST"])
+@block_ips
+@api_login_required
+def getPayments():
+    jsonData = request.get_json(force=True)
+    top = jsonData.get("top")
+    bottom = jsonData.get("bottom")
+    username = jsonData.get("username")
+
+    return json.dumps(db.dbManager.lazyLoadPaymentHistory(username, top, bottom))
 
 @app.route("/api/find", methods=["POST"])
 @block_ips

@@ -952,17 +952,21 @@ def lazyLoadPaymentHistory(username, rowS, rowE) -> dict:
                 return {
                     "success": False,
                     "message": "User not found or more than one user returned."
-                    }
+                }
+
             userRes = userRes[0]
 
             paymentHistories = list(session.execute(text(f"SELECT ph.p_id, ph.u_id, ph.money_spent, ph.offset_percent, ph.recs \
                 FROM payment_history ph \
                 WHERE ph.u_id = {userRes.u_id} ORDER BY ph.p_id DESC LIMIT {rowS}, {rowE};")).scalars())
 
+            app.logger.warning("PAYMENT HISTORIES")
+            app.logger.warning(paymentHistories)
+
             return {
                     "success": True,
                     "paymentHistories": paymentHistories
-                    }
+                }
 
     except Exception as e:
         app.logger.error("There was an error lazy-loading the leaderboard: " + str(e))
