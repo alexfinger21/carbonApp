@@ -264,6 +264,11 @@ def remove_user(name=None, password=None) -> dict:
         if(res):
             previousPaymentHistories = list(session.execute(sqlalchemy.select(Payment_History).join(User).where(Payment_History.u_id == userRes[0].u_id)).scalars())
             for p in previousPaymentHistories:
+                flight_history = session.execute(sqlalchemy.select(Flight_History).where(Flight_History.p_id == p.p_id)).first()
+                app.logger.warning(flight_history)
+                if (flight_history):
+                    session.delete(flight_history[0])
+
                 session.delete(p)
             session.delete(userRes[0])
             session.commit()
