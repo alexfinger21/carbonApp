@@ -224,10 +224,10 @@ def getGallonsJSON(): # test this code
 
 @app.route("/api/get-defaults", methods=["GET"])
 @block_ips
-@api_login_required
 def getDefaults():
     default_price = DEFAULT_PRICES.get("private")
     rph = float(calculateRecsPerHour(0, "private"))
+
     return {
         "costPerHour": COST_PER_REC * rph,
         "recsPerHour": rph,

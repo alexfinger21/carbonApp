@@ -291,7 +291,7 @@ def check_session(name, user_session, isOperator=False) -> dict:
     Returns:
         dict: message
     """
-            
+
     if name == "Guest" and user_session == "guest":  # guests only
         return {"success": True, "username": name, "email": "Not available"}
     with db() as session:
