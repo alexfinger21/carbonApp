@@ -8,7 +8,7 @@ class testMail(unittest.TestCase):
         app = createApp()
         
         sendMail(
-            email = "greenskyemailverify@gmail.com",
+            email = "thedarthdot@gmail.com",
             template = "payment-success",
             content = f"Thank you for contributing {5} REC to neutralize the plane's carbon footprint!"
         )
