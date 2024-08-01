@@ -260,7 +260,7 @@ def remove_user(name=None, password=None) -> dict:
             return {"success": False, "message": "An Error Occured on the Server: More Than One Response for Username"}
 
         # check if password matches with salt, encode converts to utf-8
-        res = checkpw(password.encode(), userRes[0].u_password)
+        res = checkpw(password.encode(), userRes[0].u_password.encode())
         if(res):
             previousPaymentHistories = list(session.execute(sqlalchemy.select(Payment_History).join(User).where(Payment_History.u_id == userRes[0].u_id)).scalars())
             for p in previousPaymentHistories:
@@ -369,7 +369,7 @@ def check_user(name, password, session, isOperator=False) -> dict:
             return {"success": False, "usernameError": "An Error Occured on the Server: More Than One Response for Username"}
 
         # check if password matches with salt, encode converts to utf-8
-        res = checkpw(password.encode(), userRes[0].u_password)
+        res = checkpw(password.encode(), userRes[0].u_password.encode())
 
         if (res):
             if userRes[0].u_confirmed == False:  # if user is not verified, send new email
