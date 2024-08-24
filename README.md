@@ -129,7 +129,7 @@ sudo ln -s /etc/nginx/sites-available/<app_name> /etc/nginx/sites-enabled
 
 * We use gulp to automate tasks like minifying.
 
-* To install gulp, simply `type npm i`
+* To install gulp, simply type `npm i`
 * The gulp commands are:
 
 *   `gulp buildAll` - builds everything
