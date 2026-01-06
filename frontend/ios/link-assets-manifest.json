@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/SweetSansProBold.otf",
+      "sha1": "5701776f8ee1d5a8d2c109c21e937b363a2b46c4"
+    },
+    {
+      "path": "assets/fonts/SweetSansProLight.otf",
+      "sha1": "477cfcfcf53370cb245a4f28a9f218f23f49ea70"
+    },
+    {
+      "path": "assets/fonts/SweetSansProMedium.otf",
+      "sha1": "9a5ed76013bfb150a06cb294d8d9526c9eb98160"
+    },
+    {
+      "path": "assets/fonts/SweetSansProRegular.otf",
+      "sha1": "b88055d35d0b1560e7666519624ee278cd34302b"
+    }
+  ]
+}

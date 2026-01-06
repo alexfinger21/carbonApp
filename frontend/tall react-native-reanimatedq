@@ -1,0 +1,1799 @@
+[33mcommit 36bf1611ec39c022792706c2ac9e20cba4bbec90[m[33m ([m[1;36mHEAD -> [m[1;32mgreenskies[m[33m, [m[1;31morigin/greenskies[m[33m)[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Mar 27 20:10:48 2024 -0400
+
+    another day another merge conflit, pfft light work
+
+[33mcommit 41d06df7304ad444008574f157e4414760693eb6[m
+Merge: 8855ac5 988b82c
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Mar 27 20:08:21 2024 -0400
+
+    resolve merge
+
+[33mcommit 8855ac585d72a79bd1bfe517558ffb152a93b244[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Mar 27 20:06:22 2024 -0400
+
+    fresh change
+
+[33mcommit 988b82c7525bb5f9510e35903a4fe22fca5a0610[m
+Merge: b19ba5e ee0460c
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Mar 27 19:43:36 2024 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+    fiff
+
+[33mcommit b19ba5efe588230dfbcdb63c5599257aa762c5d8[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Mar 27 19:43:32 2024 -0400
+
+    custom payment percentage box
+
+[33mcommit ee0460c0b920a012afc41d2884aac19b7bb1f938[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Mar 27 17:55:21 2024 -0400
+
+    ok
+
+[33mcommit 5f9eeb2a2e249c822f740bf8bd033617fa87d460[m
+Merge: 08fa05e 0c232be
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Mar 27 17:50:18 2024 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+    
+    round trip checkbox
+
+[33mcommit 08fa05e560da416a576cc6ffe461e02a653b7b37[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Mar 27 17:50:09 2024 -0400
+
+    round trip left aligned
+
+[33mcommit 0c232be9841612f62347c55a02c53313470cff3b[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Mar 26 20:00:45 2024 -0400
+
+    leaderboard cache complete (untested)
+
+[33mcommit 7bb98fe1aec6f086bbc9cf144d92b94e1480c7b4[m
+Merge: 27dfc0c cc4414f
+Author: alexfinger21 <cdx9933@gmai1.com>
+Date:   Tue Mar 26 19:28:59 2024 -0400
+
+    Merge remote-tracking branch 'refs/remotes/origin/greenskies' into greenskies
+
+[33mcommit 27dfc0cea07d00817bc3361535b41860402ec635[m
+Author: alexfinger21 <cdx9933@gmai1.com>
+Date:   Tue Mar 26 19:28:47 2024 -0400
+
+    cache updates (IN PROGRESS)
+
+[33mcommit cc4414fc45958ca2cdabde09aa88f1c216efbf66[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Mar 26 19:20:51 2024 -0400
+
+    added spacing between slash on homepage
+
+[33mcommit f847ae6d0d99f3fa3a81c9ab514b6f7ac252bb79[m[33m ([m[1;33mtag: v1.6.1[m[33m)[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Mar 26 18:20:43 2024 -0400
+
+    Target item 19: persist tail number, origin airport code, and destination airport code.  Do not decode plane types or airport names.
+
+[33mcommit 816289d08b0a85851cacb1ea76572582583118a0[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Mar 26 17:17:44 2024 -0400
+
+    Target item 30: round trip checkbox
+
+[33mcommit 541ed5c1eae47bcd74849c015c1c90ca3cd4435b[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Mar 26 17:02:09 2024 -0400
+
+    target item 41: remove placeholder text
+
+[33mcommit 732a00b8b6b9137434131a1e803cc3a9c73cae12[m
+Merge: fff90eb 3a07223
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Mar 26 17:01:02 2024 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+    
+    target item 3
+
+[33mcommit fff90ebcaae1042fb8e667cac4ae782133f583a6[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Mar 26 16:51:53 2024 -0400
+
+    item 3: hide commercial flights option
+
+[33mcommit 3a07223d13e9385f5c80696cf94d78c7498cd3d8[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Mar 26 11:53:22 2024 -0400
+
+    another tag test
+
+[33mcommit 472e03e393897cf58296df5eccb969e709398e5c[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Mar 26 11:51:48 2024 -0400
+
+    test tag
+
+[33mcommit 20e8df27d5fe5a8d4ee034883d93624a1404cb68[m[33m ([m[1;33mtag: v1.6[m[33m)[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Mar 26 01:54:44 2024 -0400
+
+    more ios changes
+
+[33mcommit e4baff72272fa156037090cd25d436b9cec1a440[m
+Merge: 8c6ec29 35fe618
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 23:33:54 2024 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+    
+    IOS podfile changes
+
+[33mcommit 8c6ec29e7d98cc919192f8748fb401d11b8b8ae6[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 23:33:40 2024 -0400
+
+    working IOS version
+
+[33mcommit 35fe618f7521d4711a222d79edba53c77122acee[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 22:54:16 2024 -0400
+
+    new consoleLog function
+
+[33mcommit 0f6256212a810330d354a3c70e965892ba0802ba[m
+Merge: 88c5868 7be6ae3
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 25 21:55:59 2024 -0400
+
+    Merge pull request #5 from igor024/main
+    
+    Merge pull request #4 from igor024/greenskies
+
+[33mcommit 88c5868e52161fdba290c0f2f6f6dcf43d3ff339[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Mar 25 21:55:36 2024 -0400
+
+    tag test
+
+[33mcommit df41ca2037e14a28cb54edae7ea44f2d7208e056[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Mar 25 21:48:54 2024 -0400
+
+    export for leaderboard Cache
+
+[33mcommit 25b3a03ee18e5f2a6a926fa55090d401f1f8e773[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Mar 25 21:46:08 2024 -0400
+
+    leaderboard cache project
+
+[33mcommit 7be6ae32e9c9c3b467cdf871f2c5f07fe9b88db0[m
+Merge: a42de43 d76c13a
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 25 16:08:53 2024 -0400
+
+    Merge pull request #4 from igor024/greenskies
+    
+    Greenskies
+
+[33mcommit d76c13a0999f7f0da62a26c0c6936e1aa3aff403[m
+Merge: efabcf7 a42de43
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 25 16:08:47 2024 -0400
+
+    Merge branch 'main' into greenskies
+
+[33mcommit efabcf7659e33c50e5b0b3e39f0903688b09c63e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 16:07:49 2024 -0400
+
+    c
+
+[33mcommit b26dd56d7da869712a5829a3cc9da7f754a5778a[m
+Merge: c4ebc47 b83ed86
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 16:01:51 2024 -0400
+
+    Merge branch 'dependency_fix' into greenskies
+
+[33mcommit b83ed86de29febed54dc7861df44bcce77ad0bfd[m[33m ([m[1;32mdependency_fix[m[33m)[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 16:01:00 2024 -0400
+
+    font fix, styles fix
+
+[33mcommit 2be8fad5823eeef6bb47cdf110c4bf30e842f9e3[m[33m ([m[1;31morigin/dependency_fix[m[33m)[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Mar 25 15:11:32 2024 -0400
+
+    percent fix for flight details + package version
+
+[33mcommit 9f2290482613dff8b8203a5aaec5b9d8c14bdfcc[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Mar 25 15:07:09 2024 -0400
+
+    dependency so awesome
+
+[33mcommit c4ebc473642c41bb5e9d29abd99f4c620c6d5aee[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 25 14:47:16 2024 -0400
+
+    Rename checkbox.jsx to Checkbox.jsx
+
+[33mcommit f87e524f11dda28d0a2858fc723145ccf14081e2[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 25 14:45:50 2024 -0400
+
+    Rename bigButton.jsx to BigButton.jsx
+
+[33mcommit a42de438688ba78ee5731cd4d83ab1c829bcf822[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 11 16:11:15 2024 -0400
+
+    Rename formTextArea.jsx to FormTextArea.jsx
+
+[33mcommit 973c7c44581a36dd8562d7655b408967a1676344[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Mon Mar 11 16:09:48 2024 -0400
+
+    Rename checkbox.jsx to Checkbox.jsx
+
+[33mcommit e2c1f198d7ea3519516f292321d02296493b4190[m
+Author: alexfinger21 <cdx9933@gmai1.com>
+Date:   Mon Mar 11 14:26:35 2024 -0400
+
+    removed useless depdendency
+
+[33mcommit 6a2baf495acde494180b6e77aea1929d5d02be3c[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Mar 10 23:25:01 2024 -0400
+
+    axiosapi
+
+[33mcommit 6ab721c43a0c48e6acef3c0798936f9ccefb4960[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Mar 10 23:18:23 2024 -0400
+
+    disable cache, new welcome screen text, display total carbon pounds
+
+[33mcommit 34eaf273d2dfa1e0ba1e885cd7f0e16d7c50dc75[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Sun Mar 10 19:39:12 2024 -0400
+
+    Delete package-lock.json
+
+[33mcommit de2e9e1b7ddd355119a4a4598c429a94dcef02ac[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Sun Mar 10 19:08:47 2024 -0400
+
+    Update package-lock.json
+
+[33mcommit 27ba83da4af4c3e25bb75e30630a6fbb784469b2[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Sun Mar 10 19:07:40 2024 -0400
+
+    Delete yarn.lock
+
+[33mcommit 0559994ebcd357d11bd32afed435b1743f286e65[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Mar 10 18:17:29 2024 -0400
+
+    remove pacth package for node module we no longer use
+
+[33mcommit e74cf822aafe3696440b1dc7b7c2b5c793b21054[m
+Merge: 3ed1eac 6fbc73a
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Sun Mar 10 16:49:09 2024 -0400
+
+    Merge pull request #3 from igor024/main
+    
+    main to greenskies branch
+
+[33mcommit 6fbc73a7f81c93dfe2fea8471534b87094bd5c1b[m
+Merge: 53dc76f 3ed1eac
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Sun Mar 10 16:49:01 2024 -0400
+
+    Merge branch 'greenskies' into main
+
+[33mcommit 53dc76fed4f43f0493a5c9cbb2d93c058e0d3752[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Mar 10 16:27:51 2024 -0400
+
+    WIP on cache
+
+[33mcommit 3ed1eacdcee5d9971e3f575ca6cc82613ac5c2b2[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Mar 6 18:56:46 2024 -0500
+
+    ios chnages
+
+[33mcommit f21baa361c3df478c3f014242dd3e1061e1820c7[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Mon Mar 4 00:00:21 2024 -0500
+
+    app item 4
+
+[33mcommit e80b16398b714dc8952c79b550a2ffb9ba36efc7[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Mar 3 23:15:58 2024 -0500
+
+    New app items
+
+[33mcommit 88560594c79a8368f31ea91a9c7fb0809c6f08dc[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Tue Feb 27 20:09:16 2024 -0500
+
+    Update README.md
+
+[33mcommit 2919aeb7010257f2362d05047b8a847d975888e0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Feb 23 22:33:30 2024 -0500
+
+    old changes
+
+[33mcommit 5992edfeaeb221eafca0ad0a486a6f20be73ba80[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Feb 12 23:38:24 2024 -0500
+
+    Patent pending text
+
+[33mcommit 90c9341e49aaa57bebdd7b3d6b625b9b9ca46bef[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Feb 9 18:56:49 2024 -0500
+
+    cache bug fix
+
+[33mcommit df9467d36b9cdf992698a30fbd6968412ec88fa6[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Feb 9 18:32:39 2024 -0500
+
+    cache change
+
+[33mcommit f03846658ca03609cf61cfa5f1fb82a07ea583eb[m
+Merge: 60a60f2 eac84ef
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Feb 9 18:31:31 2024 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 60a60f2d0a028a2c56d64bd7e6ceb0fe569ad780[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Feb 9 18:31:22 2024 -0500
+
+    changes
+
+[33mcommit eac84ef2954760826f5062a385b0c96c6f640f49[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Feb 4 00:09:12 2024 -0500
+
+    tmp fix for forgot password overlap with back button
+
+[33mcommit ef2e575abe11b4977d5b77c2c0a85474be187d9f[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Feb 4 00:06:38 2024 -0500
+
+    UI fixes for IOS + fixed spamming pay causes app to crash
+
+[33mcommit 760f3fee1fa070fae7f263b27ad0d3d03724ac21[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sat Feb 3 23:03:53 2024 -0500
+
+    fix overlap with error text, fix welcome screen text on iPad
+
+[33mcommit f2fa146609e54451e123aca21b7b7c4bb0338d4e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Feb 2 23:27:46 2024 -0500
+
+    added text to welcome and fixed cache issue
+
+[33mcommit 6dcf604f2a32b72c6e164807ef613fe418919de8[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 02:55:10 2024 -0500
+
+    ios changes
+
+[33mcommit 4a64cf4502ef32228c8b0ee96a3be18e3797cf6d[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 02:33:21 2024 -0500
+
+    Recs was being set to cost
+
+[33mcommit eb28f52141307353e5f2a0d3bddeb9839279464d[m
+Merge: 045b052 e3513d6
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 02:30:59 2024 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 045b052c10f668307e1c9caa9c5d47ddfe350a3d[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 02:30:53 2024 -0500
+
+    Fixed recs bug
+
+[33mcommit e3513d678b7f4916500fce3186a48eae5766adcf[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 02:07:02 2024 -0500
+
+    statusbar fix for iphone
+
+[33mcommit e07a606b671c2c3267c9e2024ec8a5eaed1db5bf[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 02:00:47 2024 -0500
+
+    Welcome page ui fix
+
+[33mcommit 70b031f566fe902abac5dcf9d7db6c6e9fdf368e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 01:58:54 2024 -0500
+
+    Axiosapi change to skies.green
+
+[33mcommit 1fb5f95ce21b46e6a80734a0abdeecffcb0bce5c[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 01:56:18 2024 -0500
+
+    Aircraft Type and private commercial price tag
+
+[33mcommit 0af775e651748c172dd3ef61c2eb49e06a80eecf[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 00:35:59 2024 -0500
+
+    ui fix for ipad
+
+[33mcommit 20025121601571126153390547c1a79c0f02e7e2[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Jan 21 00:25:33 2024 -0500
+
+    fix dynamic text sizing and flighttype button sizing
+
+[33mcommit 13efc40d7e49ae413b7d4f9ffd9332b3a4640558[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sat Jan 20 23:59:29 2024 -0500
+
+    fix flight type toggle buttons
+
+[33mcommit c694bb44e48cdc9901d60eba81f62d0bf10db628[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sat Jan 20 23:48:37 2024 -0500
+
+    zindex fix for backbutton ios
+
+[33mcommit cfe42986835b8055a19f3a912c928c7bec181816[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Jan 20 01:43:56 2024 -0500
+
+    removed go back button
+
+[33mcommit f541d95152be14a876dabba5ec16559884abbf9d[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Jan 20 01:41:24 2024 -0500
+
+    added go back everywhere, made total amount more obvious
+
+[33mcommit f5d6fd83d8308c3307c16af7270c20ddb5ffb7c2[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Jan 20 01:09:20 2024 -0500
+
+    rework Flight Details and add a learn more popup
+
+[33mcommit f17c61d226a56ed78cef85de1766229e2852027f[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Jan 20 00:29:00 2024 -0500
+
+    yes
+
+[33mcommit 792de9f62696cbd04ed4cca076292c5602faec49[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Jan 20 00:27:43 2024 -0500
+
+    fixed
+
+[33mcommit 3d2a9b91cda7f4f0599708759e4794d5922896bc[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Jan 20 00:26:42 2024 -0500
+
+    fixed
+
+[33mcommit 05929041dda2ddf427016055582bd0ad626591b1[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Jan 20 00:25:48 2024 -0500
+
+    toggle
+
+[33mcommit e31e694dac773ab09eb70e1cdd92c1dacc9fdb93[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Jan 20 00:23:21 2024 -0500
+
+    added toggle
+
+[33mcommit 7b0543de0f5b31856bb2d31f8e18fe7433aa926c[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Jan 20 00:19:09 2024 -0500
+
+    new viewport fix
+
+[33mcommit f23b5ca65d1cf3e6ed7ab4e9b3e4d6e15e2d766f[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Fri Jan 19 23:47:28 2024 -0500
+
+    Rename section.jsx to Section.jsx
+
+[33mcommit 11e11e19b40ca931d8731101189fb7a965b3dd9a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 23:17:43 2024 -0500
+
+    fix flight display scrolling
+
+[33mcommit cb5dd0636d50577fb5be54de52fe31f1aad50c19[m
+Merge: 954b05f cac7d13
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 23:11:10 2024 -0500
+
+    back button in progress
+
+[33mcommit 954b05f96faba94ebfb70ec4f45f149511a5c3d3[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 23:09:45 2024 -0500
+
+    back button in progress
+
+[33mcommit cac7d134f5cfb86560043110914d6dfe2a1b9e01[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 20:44:53 2024 -0500
+
+    fight type toggle lets go!
+
+[33mcommit 48c890f396fd86671410e068a38e3196a53782fd[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 20:26:28 2024 -0500
+
+    cool addition of homepage stuff
+
+[33mcommit b21229576483f393d2f91417d8f9731283bf2473[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 20:14:33 2024 -0500
+
+    added this fire toggle thing
+
+[33mcommit 4f640f4baf3850102dbd685a05999b2153184288[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 19:35:18 2024 -0500
+
+    added new styles for flight type toggle
+
+[33mcommit ce7b56518302034ff67d4a087f74d32a8509735f[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 19:35:18 2024 -0500
+
+    added new styles for flight type toggle
+
+[33mcommit f11733b964ba7796ab3b18429947d0879b3214f1[m
+Merge: 1ef66b7 b502eb7
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Fri Jan 19 19:17:57 2024 -0500
+
+    Merge pull request #1 from igor024/greenskies
+    
+    Greenskies
+
+[33mcommit b502eb70ba9b26c805b75888482a31bff3dba167[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 19:14:41 2024 -0500
+
+    side toggle
+
+[33mcommit de94dc68ebe258ffaae98b967371dd1159bde0a5[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 18:42:57 2024 -0500
+
+    dynamic typing fix
+
+[33mcommit 33086962ddc2e1bbaf81e0ca5624874ea6484276[m
+Merge: a91289c 33067fa
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 18:28:34 2024 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit a91289c50a671dd0ceb79c86d0a5b584ffc36b05[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 18:28:30 2024 -0500
+
+    removed tail description
+
+[33mcommit 33067fa1c8ea138f0f569ed0e4af1210aebbfc78[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 18:27:52 2024 -0500
+
+    ios latest cahnges
+
+[33mcommit 62ea4d79c07ae8c794751906e5f19377ca72142d[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 17:40:47 2024 -0500
+
+    ios changes
+
+[33mcommit c4e7db6cb82177d37b4145dce16ae66b27ff2ff0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 17:37:33 2024 -0500
+
+    section changes
+
+[33mcommit df7cc242d9f9651a6b06c0fead9e54c14ac764f4[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 16:40:52 2024 -0500
+
+    changes
+
+[33mcommit fdbd12b6f00d06fdefd4a363bb9ffb4e47761bdb[m
+Merge: 9748317 1324018
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 13:39:29 2024 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 974831719adf0cbae3471c3c111571af8f57f1a0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 13:39:27 2024 -0500
+
+    section in progress
+
+[33mcommit 13240188f366589f6324486bf894aec42fe879b5[m
+Merge: d447869 4a80d70
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 13:37:45 2024 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit d44786953d7ac7c3010d34f22ed04de99f5c93ad[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 13:37:34 2024 -0500
+
+    password reveal (CREATE ACC ONLY)
+
+[33mcommit 4a80d705f805cc95d8805853bfd20441363f26c1[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 12:48:33 2024 -0500
+
+    status bar clipping fix
+
+[33mcommit 43f9afbaa9476815928417fb94f94f0b1168f19f[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Jan 19 12:37:25 2024 -0500
+
+    status bar clipping fix
+
+[33mcommit 5e0d01ed7687cabd32b8d44d894dcd51347cb2fd[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jan 19 11:54:50 2024 -0500
+
+    added new images for icons
+
+[33mcommit 213cac155c88a7ce84a2c933394884d01bdf1222[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Jan 9 22:55:51 2024 -0500
+
+    payment history
+
+[33mcommit 88db2a46c180b0f653206f708cf45759408e1abf[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Thu Dec 28 01:22:48 2023 -0500
+
+    Klarna support
+
+[33mcommit 56f144230cb150dbfcf970ef2cf0c4b7619b73f3[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Dec 28 00:47:08 2023 -0500
+
+    Reset Password bug fix
+
+[33mcommit 70fb5080161d96517cb7ef275bc57344119d3ff6[m
+Merge: 4e21e34 ed10c7a
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Dec 27 22:31:20 2023 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 4e21e34080e0cd51f3c93427cde71d81fc8fd8e9[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Dec 27 22:31:16 2023 -0500
+
+    ios ui changes
+
+[33mcommit ed10c7a20068a8d323356da9dea4558de55def3f[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Dec 27 22:16:58 2023 -0500
+
+    fixed payment key fetch spam
+
+[33mcommit 5c5c683158c787767e86ac739e22de4e40cc48b1[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Mon Dec 25 23:01:22 2023 -0500
+
+    axiosAPI use server
+
+[33mcommit 5463244224d8ee6194db783a8710638a5f8b6c56[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Mon Dec 25 22:57:18 2023 -0500
+
+    xcodeproj
+
+[33mcommit 5d2b3eaeeb743da940ffc4284d1e1ddde31c7211[m
+Merge: 5f678c7 85f079a
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Mon Dec 25 22:57:02 2023 -0500
+
+    IOS merge
+
+[33mcommit 85f079a970aa43aae221a9d84c05b1200fd37ef4[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Dec 25 22:52:14 2023 -0500
+
+    Delete account fix, change password fix. scanqr fix. verification fix.
+
+[33mcommit 2103f51cc57941a0bcf3724a4ac8341ad527fdd6[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Dec 24 22:18:18 2023 -0500
+
+    Reset Password fix, logs out after change password, password strength feature
+
+[33mcommit 119ed7f415b3f1c39bf6e38e4c7099286af3aff0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Dec 21 23:56:47 2023 -0500
+
+    bug fixes
+
+[33mcommit 5f678c7cc97b09312d6f3f8052e0c2a8b4663b0f[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sat Dec 16 12:59:13 2023 -0500
+
+    ui changes for ipad
+
+[33mcommit 31e0818c442c9d32c5e70c041daa31f921049a6a[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Dec 15 23:34:03 2023 -0500
+
+    account page fixes
+
+[33mcommit 34ff959397757c2cc813798abf6a618e7a7c56f8[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Dec 15 23:33:36 2023 -0500
+
+    account page fixes
+
+[33mcommit 831c85b40267782c7e8c254a0d48ba4a21893592[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Dec 15 22:51:21 2023 -0500
+
+    delete account finished
+
+[33mcommit da58e9ce9659f091ea936c8772ae7e08a3d80c2b[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Dec 14 23:08:56 2023 -0500
+
+    Delete account
+
+[33mcommit c7de5e320c7ecee7480c72e7fb7e71d99bf75ffe[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Thu Dec 14 21:56:40 2023 -0500
+
+    ios
+
+[33mcommit 30079c77a7775bbda21f6f7e9d52fa3b5c0f57ce[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Wed Dec 13 22:37:35 2023 -0500
+
+    ios changes
+
+[33mcommit c2680748dd47fe27d7fd074788d8f5604289f4fa[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Dec 10 22:49:06 2023 -0500
+
+    distance works with multiple flight points
+
+[33mcommit fe9432a26b35776f885e0693aa75e90d64f38b94[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Dec 9 23:36:00 2023 -0500
+
+    top bar support for android
+
+[33mcommit 67a4de08585c8dfd622e0365c5d94cc840f68024[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Dec 9 20:17:32 2023 -0500
+
+    multiple flight paths
+
+[33mcommit e08851658a844b16aeeda38fca98888bd9e6c18b[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Thu Dec 7 21:14:43 2023 -0500
+
+    ios changes
+
+[33mcommit 7d40f840770ffeab92fde53d1566cf339d3a675f[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Dec 3 15:43:56 2023 -0500
+
+    privacy-policy
+
+[33mcommit e3f2214f287a48b65e5e27ea74ea3df9244215f9[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sun Dec 3 15:33:44 2023 -0500
+
+    ui support for ipad
+
+[33mcommit 6232321ffed567bcd633900a0e8629f23584e8c3[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Dec 2 01:21:42 2023 -0500
+
+    assistive data was causing an error when null
+
+[33mcommit 7b80583055af2a6f5e537fdab1fb74d99a01460a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Dec 2 01:08:03 2023 -0500
+
+    use server
+
+[33mcommit 5ba5282620ca495ec87a6ffbfeb23362aa748bba[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Dec 2 01:06:18 2023 -0500
+
+    custom flight workflow updates
+
+[33mcommit 41ae5e5fbb6d1c1676dfb3b8763e034087e297d0[m
+Merge: 2c62748 0c203d6
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Nov 30 23:14:25 2023 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 2c627485212952de379b86dbb1f5798d7e457cd5[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Nov 30 23:14:13 2023 -0500
+
+    custom flight workflow
+
+[33mcommit 0c203d6bb2dadd80aec8a49ac6b75132e68e23e3[m
+Merge: 79842b8 3e7a5df
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Thu Nov 30 21:29:07 2023 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+    
+    Need to commit some old ios UI changes
+
+[33mcommit 79842b8c356a6e4fc6e7c67bdb46ec54b6a7f0ca[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Thu Nov 30 21:23:05 2023 -0500
+
+    ios ui change
+
+[33mcommit 2b3eb811bc4be40e6a14df0f5559250bcde0ab00[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Thu Nov 30 21:22:31 2023 -0500
+
+    ios fixes
+
+[33mcommit 3e7a5dff3357f62e45dcfa4a1b656fc3e98ca446[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Nov 24 13:52:01 2023 -0500
+
+    fixed camera bug
+
+[33mcommit a9ebd1bf0631b5f0f82226cae29ddfe5bc025acc[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Nov 23 19:38:37 2023 -0500
+
+    greenskies button takes u to homepage, navbutton greater touchable radius
+
+[33mcommit 431a4980a86167c49f1a9a5763294746b7b39877[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Nov 22 20:51:58 2023 -0500
+
+    better ui, better custom flight
+
+[33mcommit a96094bb59961c848da53dd3fb81441dd83055db[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Nov 20 22:10:09 2023 -0500
+
+    pushed
+
+[33mcommit a449ee4fcfc1473856969dae121b4b9fce21e714[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Nov 18 17:07:12 2023 -0500
+
+    welcome screen update, help!
+
+[33mcommit 48fcf24d99b9a2f6abb26a72a7f48690e419eccc[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Nov 12 19:46:53 2023 -0500
+
+    progress'
+
+[33mcommit 2afd6a491653bee683f893b1f708faa6d123ae9d[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Nov 10 22:51:14 2023 -0500
+
+    ios deep linking complete
+
+[33mcommit 35c6df06a6dadd6403383605ebe4456c1cf41d4b[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Nov 10 22:50:02 2023 -0500
+
+    ios deep linking
+
+[33mcommit 2a3173b08dadffa97334a4e6f09f31efb58775cb[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Fri Nov 10 21:57:09 2023 -0500
+
+    old ios fixes
+
+[33mcommit b91ec947dabf65c5bb2607b77b75c274b68a8278[m
+Merge: 1e9566e f1d12ce
+Author: Alex Rabochii <cdx9933@gmail.com>
+Date:   Tue Nov 7 14:32:07 2023 -0500
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 1e9566e1f423d892ede27bde9fb927e998e3843b[m
+Author: Alex Rabochii <cdx9933@gmail.com>
+Date:   Tue Nov 7 14:32:00 2023 -0500
+
+    test qr code button
+
+[33mcommit f1d12cea735fc4727f0a586f502dc3db5dbdf970[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Tue Nov 7 14:20:17 2023 -0500
+
+    ios fixes
+
+[33mcommit 271a57bcb8ad2b08d5692de7922fc2ddbd2fb4d1[m
+Author: igor023 <thedarthdot@gmail.com>
+Date:   Sat Nov 4 12:43:04 2023 -0400
+
+    ios app
+
+[33mcommit 4de02da06839b2d36d5eca3155039ca5493f2bdf[m
+Author: test <test@tests-MacBook-Pro.local>
+Date:   Sat Nov 4 12:40:26 2023 -0400
+
+    ios fixes
+
+[33mcommit 99da7d945e91acecf40aa46765162bfeb36b8f2f[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Oct 30 21:37:28 2023 -0400
+
+    custom payment amount + publishable key is pulled from server
+
+[33mcommit 5e775360680e01a1d76338d24d6240df2e07add0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Oct 29 23:30:32 2023 -0400
+
+    fixed?? maybe??
+
+[33mcommit 1645c54f3088d02b0a3214c5702ad97551bb68b2[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Oct 29 22:32:47 2023 -0400
+
+    payment v1
+
+[33mcommit 36948fc0e4bcd788034d553d3e505724b47cf579[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Oct 24 23:02:15 2023 -0400
+
+    Stripe implementation v1
+
+[33mcommit 8731a7f3d91e44a45740adb449362a25a2291647[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Oct 17 23:04:48 2023 -0400
+
+    changes regarding payment, forgot password, and styles.xml
+
+[33mcommit 9f5fe2498d8ffd1be5fc2eceb789855fc4ddd196[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Oct 17 23:04:41 2023 -0400
+
+    changes regarding payment, forgot password, and styles.xml
+
+[33mcommit 20037467c8b3de124726692d07171927a5a2f4ce[m
+Merge: e66e13c 3fddfe8
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Oct 7 18:41:15 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit e66e13c03fb974156e3d2c46428eddd680aed28a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Oct 7 18:41:06 2023 -0400
+
+    forgot password page(s)
+
+[33mcommit 3fddfe8e1c3d756fc89c474d384262bd3d85ce33[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Oct 7 16:46:09 2023 -0400
+
+    deep linknig nice
+
+[33mcommit dd2bcc6b7a880b7b7dcf394d4744a1efb45300ab[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Oct 7 16:36:09 2023 -0400
+
+    deep linking worksnpx react-native start --reset-cache!
+
+[33mcommit 5a3e510a88d5d4ba323f7e9aaf867e98c8e76e1b[m
+Merge: cb19925 e76b9c0
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Oct 4 22:40:15 2023 -0400
+
+    yes
+
+[33mcommit cb1992517812841ad0fc5c9a7b585f432d72c712[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Oct 4 22:37:23 2023 -0400
+
+    changes
+
+[33mcommit e76b9c03c7e4cea4f7ccd4487e71c9af41532917[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Oct 1 17:58:35 2023 -0400
+
+    website
+
+[33mcommit c05a056536319d06063866b848f00434d5679b8d[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Oct 1 17:49:46 2023 -0400
+
+    H
+
+[33mcommit d4d7f53d53ceacd67fe5efa378892503998cfb0e[m
+Merge: 616c880 fef2a81
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Sep 25 16:19:15 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit fef2a8186a816a9b53364f3baf8b71421f5e1d28[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Sep 25 14:05:00 2023 -0400
+
+    tail picture
+
+[33mcommit 3fb10360ebe7937fd0dd3c8ba2ab11e7092a6742[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Sep 25 12:55:43 2023 -0400
+
+    fine app
+
+[33mcommit b39ea742b292c6312760acad3371eaadeff7b912[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Sep 24 23:53:07 2023 -0400
+
+    nice
+
+[33mcommit d27250d7ba8872f3c4391f06e3a9e3f851da2a65[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Sep 24 19:51:53 2023 -0400
+
+    added some stuff
+
+[33mcommit 616c880915562ff50419cc6465b40266bbc3b52a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Sep 24 17:11:25 2023 -0400
+
+    quick fixes to scanqr
+
+[33mcommit e8440d37e92dec015ec500a858415aec67b89b94[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Sep 24 16:07:50 2023 -0400
+
+    more custom flight changes
+
+[33mcommit 2831d400dbfdc4659cce1eb7837ad387b2bc2728[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Sep 24 14:41:47 2023 -0400
+
+    custom flights
+
+[33mcommit f2fbd7238f9a264fcf45ec222b5b34ebea890661[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Sep 22 23:32:54 2023 -0400
+
+    commit
+
+[33mcommit 1451aabd6b9ea950dbb12d65e8ee050439584900[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Sep 22 23:32:21 2023 -0400
+
+    yessir
+
+[33mcommit bb43be67efada37a983be306bf65f9fa7c5da868[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Sep 18 22:50:15 2023 -0400
+
+    oh ok
+
+[33mcommit 3816ef7995508c9c5ec2cc508a238d5ed6b6198b[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Sep 16 20:46:03 2023 -0400
+
+    new page
+
+[33mcommit 9aef850fd77a2f6d75c87a5d4dfe997379034e78[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Sep 16 20:23:33 2023 -0400
+
+    nice work
+
+[33mcommit 81a40652db88e0953169679747e499f2908ff687[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Sep 16 20:17:59 2023 -0400
+
+    added new odule to clean up the code, it has the lookup function
+
+[33mcommit fd76d9289a672caa1059baa7c8df921bc7cdd868[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Sep 4 16:23:43 2023 -0400
+
+    fixed some formatting stuff
+
+[33mcommit fdb6e40326181537e3f00ebeeb13cff019ac01bd[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Sep 2 22:51:40 2023 -0400
+
+    android manifest update
+
+[33mcommit 40df0130c26f522593d85d3d4daebf8ff66fb9e4[m
+Author: test <test@tests-MacBook-Pro.local>
+Date:   Sat Sep 2 17:50:17 2023 -0700
+
+    more ios changes
+
+[33mcommit 97d5af6b7e679a6adea418bf9eca25e5269fe7fa[m
+Author: test <test@tests-MacBook-Pro.local>
+Date:   Sat Sep 2 17:48:38 2023 -0700
+
+    ios changes
+
+[33mcommit a72eea0cf7f5d4562623dc8e928b502b3ee292fc[m
+Author: test <test@tests-MacBook-Pro.local>
+Date:   Sat Sep 2 17:13:08 2023 -0700
+
+    custom status bar for ios
+
+[33mcommit 0d1da763d9fac8c8257f6b9b2be364f79cb37c3f[m
+Author: test <test@tests-MacBook-Pro.local>
+Date:   Sat Sep 2 16:20:57 2023 -0700
+
+    had to remove stripe
+
+[33mcommit 7a83de38f90c288ed1fb8f686d3acd75c67de44a[m
+Author: test <test@tests-MacBook-Pro.local>
+Date:   Sat Sep 2 16:18:58 2023 -0700
+
+    fixes for ios
+
+[33mcommit 681948c21cec137569c00ed00f4a3eef40b67971[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Sep 2 14:00:20 2023 -0400
+
+    recs and offset cost
+
+[33mcommit f90d7ddd3eac7b82056342140cc68fdfaf147a21[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Sep 1 22:31:28 2023 -0400
+
+    Co-authored-by: igor023 <igor024@users.noreply.github.com>
+
+[33mcommit 1871054a207379d8141c131433f85b9d9813ed26[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Aug 27 20:56:13 2023 -0400
+
+    added constants.js and started work on notificaitions module"
+
+[33mcommit 286bc8cac38882fe5c54e7688c1434128a063d4f[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Aug 25 17:04:06 2023 -0400
+
+    email authentication
+
+[33mcommit 104378d01536ce2d274dfc6ee89eaf07ae9780ec[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Aug 23 10:56:03 2023 -0400
+
+    new
+
+[33mcommit aae8c6c7595b2772311ada119f78d80d8171d57a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Aug 22 21:05:38 2023 -0400
+
+    learn more and stuff
+
+[33mcommit ced97100550888d970cc27ec72f3a8b075ecc9ff[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Aug 21 23:27:42 2023 -0400
+
+    gotten unrealistic
+
+[33mcommit 3c338b84a1f30f5dc637085d0660e396d9a1ff2e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Aug 20 17:08:10 2023 -0400
+
+    hey
+
+[33mcommit 5d5df5e333e4c2e5c3591c1f0390184f6548fe89[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Aug 20 14:29:48 2023 -0400
+
+    caching
+
+[33mcommit b39a37cd277d9782eb82618c112b21d3cc50bf1c[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sun Aug 20 14:03:24 2023 -0400
+
+    capitalized Scan QR
+
+[33mcommit 90bce3cc60c552e7af3a7caf84f9e90fd7028626[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Sat Aug 19 23:15:40 2023 -0400
+
+    capitalized guest and added comma in hi {name}
+
+[33mcommit 52a4a7a0af690e9684e74f6fefea28b18e163159[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 19 21:20:13 2023 -0400
+
+    working icons
+
+[33mcommit 51d3fa29f27d772815afdc92e09e2595e6817aef[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 19 00:17:44 2023 -0400
+
+    tons of ui changes, fixes, and also new icons for android and ios
+
+[33mcommit d22e2995a9a8fd099030c783343e8c172d6b01fc[m
+Merge: 74b4036 bdc3a0d
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Aug 17 18:07:24 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 74b4036cc36b71ec0f821399ea3f8cabfa54535e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Aug 17 18:07:11 2023 -0400
+
+    lil commit
+
+[33mcommit bdc3a0dc910c6064ed34545c99e653129b9385c6[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Thu Aug 17 14:15:22 2023 -0400
+
+    added caching
+
+[33mcommit f5228551c10e9e657bd32cf3392212d9503ef096[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Aug 17 13:35:56 2023 -0400
+
+    lil update
+
+[33mcommit c92e8c9e8edbefc7f6d0dd29b9664c50ba5f004e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Aug 16 23:55:03 2023 -0400
+
+    some ui updates regarding login
+
+[33mcommit 4ff25c7574e35060178947cb0d7e9c21745b3d11[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Aug 15 13:35:58 2023 -0400
+
+    caching
+
+[33mcommit 9e222d197ffbcacd0406fad41f91d641cf068522[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Aug 11 12:30:31 2023 -0400
+
+    lil push
+
+[33mcommit 460c22a6a68f93fe8b1696fae9799f8c0750f39c[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Aug 11 12:25:09 2023 -0400
+
+    flashlight update
+
+[33mcommit 12eccb2f051746221e27d6220a7c724de9b638d9[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Aug 11 12:22:01 2023 -0400
+
+    qrcode page auto updates when perms given
+
+[33mcommit e500ea7e2bda408f3f89821040e5817d274537ed[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Aug 11 11:40:09 2023 -0400
+
+    camera info text
+
+[33mcommit d3ba116b02be58bba4c21da3e08c7078f518f392[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Aug 11 10:30:45 2023 -0400
+
+    working qr
+
+[33mcommit 9a62b857bd055654799aa618f738d51e9d8a8c6e[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Aug 11 00:02:43 2023 -0400
+
+    ur mom
+
+[33mcommit 89a6a1a0b32363bed507ccf65e53de62371e8a74[m
+Merge: 0deb29d dd353f8
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Aug 10 18:20:35 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 0deb29d8d31140c766b4a93cc888cbeac5ea53e3[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Aug 10 18:20:22 2023 -0400
+
+    working camera
+
+[33mcommit dd353f8d472da1332cfe1829528c06eb2a507dd7[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Thu Aug 10 17:59:14 2023 -0400
+
+    Update README.md
+
+[33mcommit 8051f78140bb916277739ba9fc8eb18b9e23a00c[m
+Merge: 947cb19 c283fdd
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Aug 9 23:57:00 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 947cb1946d74b0d8482a204909e55172295383fe[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Aug 9 23:56:56 2023 -0400
+
+    react native vision camera patch
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit c283fdd87d7ea753ca06ed8383ce0b7ffba8f5bd[m
+Merge: ecfda6d abdfe59
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Aug 9 14:29:27 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit ecfda6dd5131e8f7a7f4921bc9efdf780802839e[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Wed Aug 9 14:28:53 2023 -0400
+
+    fixed time converting issue
+
+[33mcommit abdfe59d2b71ce1ae0507ae384f5faeb255b6fb7[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Aug 8 22:48:42 2023 -0400
+
+    added nodewatcher fix to readme v2
+
+[33mcommit a8b77b3f7e483adf27dde730a3eba2c366e6038c[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Aug 8 22:36:10 2023 -0400
+
+    added nodewatcher fix to readme
+
+[33mcommit ebc910619955838825cc6316d450c0f9a5ea9a60[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Aug 8 21:37:39 2023 -0400
+
+    bugfix/metro-file-map fixed a nodewatcher bug causing eperm errors
+
+[33mcommit 8e7d45b5a85b9c9e04542aec6d3f5e87f55975ef[m
+Merge: 367d8d8 d0778b2
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Aug 8 21:32:40 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 367d8d8a73f11ff162a37c59f72bc4bca9c2fa81[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Tue Aug 8 21:32:28 2023 -0400
+
+    bugfix/metro-file-map fixed a nodewatcher bug causing eperm errors
+
+[33mcommit d0778b27dcb4a210ab2f5010b6bdb9d01c4a785e[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Aug 8 20:52:27 2023 -0400
+
+    nice cook
+
+[33mcommit 750e21daf7fcee295fce11374406ef8bf491ce65[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Tue Aug 8 20:41:33 2023 -0400
+
+    sus
+
+[33mcommit 066ce3e6df9ad3fff5bd80fec71f2b8005e73a6a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Aug 7 14:31:36 2023 -0400
+
+    fixed syntax error
+
+[33mcommit 4b26585fa62563adf795d61cfd764cf02bec7240[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Aug 7 14:28:34 2023 -0400
+
+    nice
+
+[33mcommit 8988a47b220dc71ef358ee466fb937ad9b5495f4[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Aug 7 12:51:18 2023 -0400
+
+    git massive push
+
+[33mcommit f583b4967d6680593550f7741f458c84e2003557[m
+Author: alexfinger21 <61606770+alexfinger21@users.noreply.github.com>
+Date:   Sun Aug 6 12:41:31 2023 -0400
+
+    Update README.md
+
+[33mcommit 67a0d64700ce798fd332a0145e0f8ed57f051d22[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 22:29:02 2023 -0400
+
+    changed the readme
+
+[33mcommit e954f0c75ebf2e7e80f25daf693267d210f6870c[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 22:27:56 2023 -0400
+
+    changed the readme
+
+[33mcommit 0e2320efb199d8c6c3e03ad8e1cbf830e16c3bb9[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 22:16:07 2023 -0400
+
+    changed the readme
+
+[33mcommit 111542b8537456ac3b2ca0b5cb4ebf367e551daf[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 22:14:53 2023 -0400
+
+    added stuff to the readme
+
+[33mcommit 14b2caed1f6a8cc272d1125c9829e8f20417d23b[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 21:56:33 2023 -0400
+
+    new readme
+
+[33mcommit 8eaad8e28b29b54a7640e631a1908cda4c839df7[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 21:56:06 2023 -0400
+
+    removed readme
+
+[33mcommit cd04316eae1d21dcbf305cdefb441a5491128db6[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 21:54:33 2023 -0400
+
+    readme added
+
+[33mcommit 663a3d4dd58179f83f809bb8e69b596c7004743a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 21:00:26 2023 -0400
+
+    android building to apk works, fixed all bugs, version is complete as of now
+
+[33mcommit 0ccddcb310673e26a2081c1b20ffe4b25d001c60[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sat Aug 5 16:05:03 2023 -0400
+
+    git commit crime
+
+[33mcommit 8b03cbca7d2ae7e8603881911d721c93918765f7[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Aug 4 13:40:33 2023 -0400
+
+    fixed rememberMe
+
+[33mcommit f7e520629efdad0cab13681da82801706994f37e[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Thu Aug 3 14:00:25 2023 -0400
+
+    added logout
+
+[33mcommit d3111e8a81a384d7a33dca531b217f5294f3b6d3[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Wed Aug 2 23:02:42 2023 -0400
+
+    yes
+
+[33mcommit 0915d1dcb1b3068717ba6276e4fab1bf699aebda[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Wed Aug 2 14:02:45 2023 -0400
+
+    create acc
+
+[33mcommit 7e3daa6eefdc61cd7c79e6d0e9a2e2d6f5b87817[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Mon Jul 31 13:48:42 2023 -0400
+
+    yes
+
+[33mcommit 2cbc1c311a08ee0825fd65b0b0bf9b19a07b0b93[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Mon Jul 31 12:38:45 2023 -0400
+
+    lil push
+
+[33mcommit fdcaea64f4d22da671695753ea0de5289209bacc[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Fri Jul 28 15:29:24 2023 -0400
+
+    added percentage display to the flight details page
+
+[33mcommit d27d36c76a53bbf793da0a5a70439a8b9219606b[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Fri Jul 28 13:54:47 2023 -0400
+
+    among
+
+[33mcommit 97cb669970f0234dd1a753306ecf36d4594bb16b[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Fri Jul 28 11:27:24 2023 -0400
+
+    flight display and flight details
+
+[33mcommit d4fa5f3e79b834347e123cfe54b3875c7708ba25[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Fri Jul 28 10:51:23 2023 -0400
+
+    new method to display time
+
+[33mcommit 39c4238efd67ac2785a94cddb26c4de035496373[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Fri Jul 28 10:41:50 2023 -0400
+
+    port change in axiosapi
+
+[33mcommit fdcc3360d50780be7565927a21e3663b7bb44205[m
+Merge: af035f4 a876ef9
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Thu Jul 27 22:48:41 2023 -0400
+
+    merge please
+
+[33mcommit af035f4435e524b1cdc0b5f94c2293916da945c4[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Thu Jul 27 22:47:33 2023 -0400
+
+    merge pls
+
+[33mcommit f0de0ee12b445291c2f06fcc87ca64f4f82177c6[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Thu Jul 27 22:45:38 2023 -0400
+
+    git gangnam style
+
+[33mcommit a876ef93a0cbe03e404e5c419d73d856ba263c53[m
+Author: alexfinger21 <cdx9933@gmail.com>
+Date:   Thu Jul 27 22:42:17 2023 -0400
+
+    very nice
+
+[33mcommit aec20814d159d6b50f6d1a23f423e0704ac169f0[m
+Author: Igor96 <thedarthdot@gmail.com>
+Date:   Wed Jul 26 15:22:48 2023 -0400
+
+    made everything smaller + header update
+
+[33mcommit c89f424cb538db414625df94458cc3830e09182c[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Tue Jul 25 13:08:47 2023 -0400
+
+    added logout
+
+[33mcommit 15699a44b2fea5fb58377f10a4ab8dd8eb6662d0[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Mon Jul 24 13:47:35 2023 -0400
+
+    veyr nice
+
+[33mcommit 351a46a8d83fd26c95147cb27b0256688e83699a[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Sun Jul 23 18:28:09 2023 -0400
+
+    sessions work
+
+[33mcommit 6c984a49a5bf536ad97ca306eeac12a95ba6c43a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jul 23 17:16:23 2023 -0400
+
+    git not pushing p
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit 46de66da23a994c64d90494d7dcb1b109fc6fad2[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jul 23 15:34:59 2023 -0400
+
+    session checking complete
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit 69fa9099c37cea8beaf7a284c4dd331d88c4e9a0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jul 21 12:05:20 2023 -0400
+
+    whoa
+
+[33mcommit 0fcc9cee02a23e2c09c9fb5fab7b6278d245e095[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Fri Jul 21 11:39:20 2023 -0400
+
+    yes
+
+[33mcommit bc7bf3c1b9bd10c6b978ba5abb2168539984bcf7[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Fri Jul 21 11:28:03 2023 -0400
+
+    navigation to home page
+
+[33mcommit 41bd7e7151f9646f536484c761437772f2d2a7cf[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Jul 20 15:16:12 2023 -0400
+
+    login complete
+
+[33mcommit 126d344435e94542be12310ee8fcf5d42a7af3a2[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Thu Jul 20 14:43:37 2023 -0400
+
+    made the form errors seperate for user and password
+
+[33mcommit b03968d549f05dfe7ceb84177de63b4142e151e4[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Jul 20 13:57:10 2023 -0400
+
+    git c
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit 3a714d39fdbea25cee447b9a8847dd9eed44b7a0[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Jul 20 12:34:04 2023 -0400
+
+    jjked
+
+[33mcommit 2b292314769a201d851f87fc741ed23e61493367[m
+Merge: 3243f26 fbb0a10
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Jul 20 11:06:27 2023 -0400
+
+    Merge branch 'greenskies' of https://github.com/igor024/carbon into greenskies
+
+[33mcommit 3243f26a9c48cd6ad73becd78fa461d3638616a6[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Jul 20 11:04:49 2023 -0400
+
+    API works what the HHHH!!!
+
+[33mcommit fbb0a10fa565b1693a5549aecda2ebb552a7c49e[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Wed Jul 19 16:35:46 2023 -0400
+
+    regex for username
+
+[33mcommit c83250e11fe542067c794b23b436b715aae213ae[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Jul 19 15:29:09 2023 -0400
+
+    gar push
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit 66cd956693dce58364ae6b1785865a2648ec124b[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Jul 19 13:28:29 2023 -0400
+
+    making login work
+
+[33mcommit 0094828883184c525cc5c80d736d8f6106a6a51a[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Jul 19 12:40:06 2023 -0400
+
+    WIP
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit 5bd1ce77c5e73357e3c5ea9504e3ccac3eacb6e1[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Jul 19 12:29:10 2023 -0400
+
+    navigation
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit 7bcb7dad7a6f7cde429cb22ac4058a4243884cc8[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Jul 19 12:03:31 2023 -0400
+
+    secure text entry
+
+[33mcommit 71f0a977da52fd55cd66b642b8a1685b70af5060[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Wed Jul 19 11:54:58 2023 -0400
+
+    login page complete
+
+[33mcommit 65f1630f25447db740f02c59425ebaf693f1d4fd[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Jul 17 17:20:42 2023 -0400
+
+    checkbox
+
+[33mcommit 1aec31ee889c4185f0c0d8a7da5cb875d6d3c61f[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Jul 17 15:14:06 2023 -0400
+
+    yes sire
+
+[33mcommit baa44efc043d6a3dc4168fe134dba703e6da324d[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Sun Jul 16 16:37:25 2023 -0400
+
+    yes sir first ui
+
+[33mcommit 49aef50bb3b788dde5b4e8835fe5dd62d6bfd7cc[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Tue Jul 11 14:45:21 2023 -0400
+
+    removed useless style
+
+[33mcommit 3817bd1ebef19ff667e7535c75af512dbd39a2d9[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Tue Jul 11 14:31:59 2023 -0400
+
+    added some form and component stuff
+
+[33mcommit d20502054a3db302bad42700907695f2c796f23c[m
+Author: BuildTools <unconfigured@null.spigotmc.org>
+Date:   Mon Jul 10 23:58:14 2023 -0400
+
+    nice
+
+[33mcommit 7e89af8ab83a5eb4ca3348c4bc2acccd0c58e4ec[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Jul 10 16:45:28 2023 -0400
+
+    npc addition
+
+[33mcommit b4bdad1f40bea37de0e21ebc3a53945c7b810b95[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Jul 10 16:41:21 2023 -0400
+
+    gar gar
+
+[33mcommit 1ef66b731ac07afb1268a8ba88138cf5e2cdc816[m[33m ([m[1;32mmain[m[33m)[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Mon Jul 10 16:37:24 2023 -0400
+
+    git pushing p
+    
+    Co-authored-by: alexfinger21 <alexfinger21@users.noreply.github.com>
+
+[33mcommit e807d7a90b0c24f7f1b4c9c5a124bbc2df3b2a24[m
+Author: Igor024 <thedarthdot@gmail.com>
+Date:   Thu Jun 29 12:49:00 2023 -0400
+
+    first commit
